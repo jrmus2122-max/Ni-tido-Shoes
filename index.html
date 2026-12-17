@@ -1380,13 +1380,14 @@
         <div class="user-pill">
           <span id="headerCaracasClock" class="clock-chip">🇻🇪 Caracas --:--:--</span>
           <button id="topbarUserPhotoBtn" type="button" class="user-photo-only" aria-label="Foto de perfil" title="Foto de perfil"></button>
+          <button id="openSettingsModalBtn" type="button" class="btn-settings">⚙️ Ajustes</button>
           <button id="logoutBtn" type="button" class="btn-danger">Cerrar sesión</button>
         </div>
       </div>
     </header>
 
     <main class="app-container">
-      <!-- COLUMNA 1: CALENDARIO + BOTÓN AJUSTES + FORMULARIO DE CITA -->
+      <!-- COLUMNA 1: CALENDARIO + CANTIDAD DE ZAPATOS + FORMULARIO DE CITA -->
       <div>
         <div class="panel">
           <div class="panel-head">
@@ -1394,7 +1395,6 @@
               <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
               <div class="panel-sub">Los números marcados indican días con horas ya asignadas</div>
             </div>
-            <button id="openSettingsModalBtn" type="button" class="btn-settings">⚙️ Ajustes</button>
           </div>
 
           <div class="caracas-clock-bar">
@@ -1426,7 +1426,7 @@
             </div>
           </div>
 
-          <!-- BOTÓN / SELECTOR DE CANTIDAD DE ZAPATOS A LAVAR -->
+          <!-- BOTÓN / SELECTOR CANTIDAD DE ZAPATOS A LAVAR -->
           <div class="shoe-qty-box">
             <div class="shoe-qty-top">
               <span class="shoe-qty-label">👟 Cantidad de zapatos a lavar</span>
@@ -1502,8 +1502,8 @@
         </div>
       </div>
 
-      <!-- COLUMNA 2: IA AUTOMÁTICA — VANESSA SHOES -->
-      <div>
+      <!-- COLUMNA 2: IA AUTOMÁTICA — VANESSA SHOES (SOLO INTERFAZ DE AGENDA) -->
+      <div id="agendaVanessaAiColumn">
         <div class="panel">
           <div class="panel-head">
             <div>
@@ -2128,6 +2128,7 @@
         motionBackgroundLayer: document.getElementById("motionBackgroundLayer"),
         authView: document.getElementById("authView"),
         appView: document.getElementById("appView"),
+        agendaVanessaAiColumn: document.getElementById("agendaVanessaAiColumn"),
         tabLogin: document.getElementById("tabLogin"),
         tabRegister: document.getElementById("tabRegister"),
         loginForm: document.getElementById("loginForm"),
@@ -3534,6 +3535,9 @@
       function renderAuth() {
         stopCaracasClock();
         els.appView.classList.add("hidden");
+        if (els.agendaVanessaAiColumn) {
+          els.agendaVanessaAiColumn.classList.add("hidden");
+        }
         els.authView.classList.remove("hidden");
         setMotionBackgroundVisible(true);
         updateAuthMetaBadge();
@@ -3549,6 +3553,9 @@
         setMotionBackgroundVisible(false);
         els.authView.classList.add("hidden");
         els.appView.classList.remove("hidden");
+        if (els.agendaVanessaAiColumn) {
+          els.agendaVanessaAiColumn.classList.remove("hidden");
+        }
         renderTopbarUserPhotoOnly(user);
 
         startCaracasClock();
