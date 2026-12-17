@@ -290,6 +290,32 @@
       font-weight: 600;
     }
 
+    .btn-whatsapp {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    .wa-inline-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #86efac;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .auth-footer-actions {
       margin-top: 14px;
       display: flex;
@@ -384,6 +410,17 @@
       font-size: 0.82rem;
     }
 
+    .clock-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     .guest-chip {
       border-color: rgba(168, 85, 247, 0.45);
       background: rgba(168, 85, 247, 0.14);
@@ -395,7 +432,7 @@
       margin: 0 auto;
       padding: 22px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr 0.95fr;
+      grid-template-columns: 1.1fr 0.98fr 0.92fr;
       gap: 20px;
       align-items: start;
     }
@@ -434,6 +471,155 @@
       color: var(--muted);
     }
 
+    /* ==================== CALENDARIO MENSUAL INTERACTIVO ==================== */
+    .caracas-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .caracas-clock-bar strong {
+      color: #7dd3fc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-month-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .cal-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day-btn {
+      position: relative;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .cal-day-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .cal-day-btn.has-bookings {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+
+    .cal-day-btn.full-day {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+    }
+
+    .cal-day-btn.selected-day {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.36));
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .cal-day-btn.past-day {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cal-day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-top: 3px;
+      background: var(--warning);
+    }
+
+    .cal-day-btn.full-day .cal-day-dot {
+      background: var(--danger);
+    }
+
+    .cal-legend {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
     /* ==================== AVAILABILITY & SMART NOTIFICATIONS ==================== */
     .avail-banner {
       padding: 13px 14px;
@@ -451,17 +637,17 @@
 
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
       margin: 10px 0 14px;
     }
 
     .slot-btn {
-      padding: 9px 8px;
+      padding: 9px 6px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: rgba(2, 6, 23, 0.65);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-align: center;
     }
@@ -478,10 +664,10 @@
     }
 
     .slot-btn.booked {
-      opacity: 0.55;
+      opacity: 0.6;
       cursor: not-allowed;
-      border-color: rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
       text-decoration: line-through;
     }
@@ -534,7 +720,7 @@
     }
 
     .chat-box {
-      height: 360px;
+      height: 390px;
       overflow-y: auto;
       padding: 12px;
       border-radius: 14px;
@@ -769,6 +955,9 @@
       .row-2, .hero-grid {
         grid-template-columns: 1fr;
       }
+      .slots-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -782,17 +971,17 @@
       <p class="slogan">Sneaker Care &amp; Spa</p>
       <p class="hero-desc">
         Limpieza profunda, restauración de suelas, desodorización con ozono y protección hidrofóbica para tus sneakers.
-        Agenda tu cita en segundos con nuestro asistente automático, consulta días ocupados y disponibles, y protege tu cuenta con resguardo individual de seguridad.
+        Agenda tu cita en segundos con nuestra asistente IA <strong>Vanessa Shoes</strong>, consulta el calendario con los días ya asignados y protege tu cuenta con resguardo individual de seguridad.
       </p>
 
       <div class="hero-grid">
         <div class="hero-feat">
-          <strong>🤖 IA Automática de Dudas y Citas</strong>
-          <p>Responde precios, tiempos, materiales (gamuza, cuero, mesh, nubuck) y agenda al instante.</p>
+          <strong>🤖 IA Automática — Vanessa Shoes</strong>
+          <p>Responde precios, tiempos, materiales (gamuza, cuero, mesh, nubuck) y agenda al instante de 8:00 AM a 7:00 PM.</p>
         </div>
         <div class="hero-feat">
-          <strong>📅 Días Ocupados vs. Disponibles</strong>
-          <p>Notificación en tiempo real de fechas saturadas y horarios libres por día y hora.</p>
+          <strong>📅 Calendario Hora Caracas (UTC-4)</strong>
+          <p>Días marcados automáticamente cuando ya tienen horas asignadas para visibilidad de todos los usuarios.</p>
         </div>
         <div class="hero-feat">
           <strong>🛡️ Resguardo de Seguridad Individual</strong>
@@ -854,9 +1043,15 @@
             <input id="regPin" class="input" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="Ej. 4829" required />
           </div>
         </div>
-        <div class="form-group">
-          <label for="regQuestion">Pregunta secreta de resguardo</label>
-          <input id="regQuestion" class="input" type="text" placeholder="Ej. ¿Modelo de mis primeros sneakers?" required />
+        <div class="row-2">
+          <div class="form-group">
+            <label for="regQuestion">Pregunta secreta de resguardo</label>
+            <input id="regQuestion" class="input" type="text" placeholder="Ej. ¿Modelo de mis primeros sneakers?" required />
+          </div>
+          <div class="form-group">
+            <label for="regAnswer">Respuesta secreta</label>
+            <input id="regAnswer" class="input" type="text" placeholder="Tu respuesta clave" required />
+          </div>
         </div>
         <button type="submit" class="btn-primary">Registrarme y Activar Resguardo</button>
       </form>
@@ -883,11 +1078,12 @@
           <div class="logo-mark">NS</div>
           <div>
             <h1>NITIDOS SHOES <span style="color: var(--accent); font-weight: 600;">— Sneaker Care &amp; Spa</span></h1>
-            <p>Asistente Virtual de Agenda • Disponibilidad en Tiempo Real • Resguardo por Usuario</p>
+            <p>Asistente Virtual Vanessa Shoes • Calendario en Vivo • WhatsApp 0424-1995544</p>
           </div>
         </div>
 
         <div class="user-pill">
+          <span id="headerCaracasClock" class="clock-chip">🇻🇪 Caracas --:--:--</span>
           <span id="currentUserChip" class="user-chip"></span>
           <button id="openSecurityModalBtn" type="button" class="btn-secondary">🛡️ Resguardo</button>
           <button id="logoutBtn" type="button" class="btn-danger">Cerrar sesión</button>
@@ -896,13 +1092,42 @@
     </header>
 
     <main class="app-container">
-      <!-- COLUMNA 1: DISPONIBILIDAD + FORMULARIO DE CITA -->
+      <!-- COLUMNA 1: CALENDARIO + DISPONIBILIDAD + FORMULARIO DE CITA -->
       <div>
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">📅 Disponibilidad y Agendamiento</div>
-              <div class="panel-sub">Selecciona fecha y hora libre para tu servicio de lavado</div>
+              <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
+              <div class="panel-sub">Los números marcados indican días con horas ya asignadas</div>
+            </div>
+          </div>
+
+          <div class="caracas-clock-bar">
+            <span>🕒 Hora real en <strong>Caracas, Venezuela (UTC-4)</strong></span>
+            <strong id="agendaCaracasClock">--/--/---- --:--:--</strong>
+          </div>
+
+          <!-- CALENDARIO MENSUAL INTERACTIVO -->
+          <div class="calendar-card">
+            <div class="calendar-header">
+              <button id="calPrevBtn" type="button" class="cal-nav-btn" aria-label="Mes anterior">◀</button>
+              <span id="calMonthLabel" class="cal-month-label">Diciembre 2026</span>
+              <button id="calNextBtn" type="button" class="cal-nav-btn" aria-label="Mes siguiente">▶</button>
+            </div>
+            <div class="cal-weekdays">
+              <div class="cal-weekday">Lun</div>
+              <div class="cal-weekday">Mar</div>
+              <div class="cal-weekday">Mié</div>
+              <div class="cal-weekday">Jue</div>
+              <div class="cal-weekday">Vie</div>
+              <div class="cal-weekday">Sáb</div>
+              <div class="cal-weekday">Dom</div>
+            </div>
+            <div id="calDaysGrid" class="cal-days"></div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: rgba(56,189,248,0.65);"></span>Seleccionado</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.75);"></span>Con horas asignadas</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: rgba(239,68,68,0.8);"></span>Día lleno</span>
             </div>
           </div>
 
@@ -925,7 +1150,7 @@
           </div>
 
           <div class="form-group">
-            <label>Horarios del día seleccionado (ocupados bloqueados automáticamente)</label>
+            <label>Horarios disponibles (8:00 AM a 7:00 PM — ocupados bloqueados)</label>
             <div id="slotsGrid" class="slots-grid"></div>
           </div>
 
@@ -950,7 +1175,7 @@
             <input id="apptNotes" class="input" type="text" placeholder="Ej. Manchas en puntera y suela amarilla" />
           </div>
 
-          <button id="createApptBtn" type="button" class="btn-primary">Confirmar Cita en NITIDOS SHOES</button>
+          <button id="createApptBtn" type="button" class="btn-primary">Confirmar Cita y Enviar a WhatsApp</button>
           <div id="bookingAlert" class="alert-box hidden"></div>
 
           <div style="margin-top: 14px;">
@@ -966,7 +1191,7 @@
           <div class="panel-head">
             <div>
               <div class="panel-title">🧾 Agenda de Citas</div>
-              <div class="panel-sub">Filtra tus citas personales o revisa la ocupación global del spa</div>
+              <div class="panel-sub">Comprobantes directos a WhatsApp 0424-1995544</div>
             </div>
             <div style="display:flex; gap:6px;">
               <button id="filterMineBtn" type="button" class="btn-secondary">Mis citas</button>
@@ -977,13 +1202,13 @@
         </div>
       </div>
 
-      <!-- COLUMNA 2: IA AUTOMÁTICA PARA DUDAS Y RESERVAS -->
+      <!-- COLUMNA 2: IA AUTOMÁTICA — VANESSA SHOES -->
       <div>
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">🤖 Asistente IA Automático — NitidoBot</div>
-              <div class="panel-sub">Responde dudas al instante y agenda citas por lenguaje natural</div>
+              <div class="panel-title">🤖 Asistente IA Automático — Vanessa Shoes</div>
+              <div class="panel-sub">Responde dudas al instante y agenda citas de 8:00 AM a 7:00 PM</div>
             </div>
             <button id="clearChatBtn" type="button" class="btn-secondary">Limpiar</button>
           </div>
@@ -991,6 +1216,7 @@
           <div class="quick-prompts">
             <button class="q-chip" data-q="¿Qué precios y servicios tienen?" type="button">💲 Precios y servicios</button>
             <button class="q-chip" data-q="¿Qué días están ocupados y qué días hay cupo?" type="button">📅 Días ocupados/libres</button>
+            <button class="q-chip" data-q="¿Cuál es el horario de atención en Caracas?" type="button">🕒 Horario Caracas</button>
             <button class="q-chip" data-q="¿Cómo limpian gamuza y nubuck?" type="button">👞 Gamuza y Nubuck</button>
             <button class="q-chip" data-q="¿Cuánto tarda el servicio y cómo es la entrega?" type="button">⏱️ Tiempos y entrega</button>
             <button class="q-chip" data-q="Agéndame un Deep Spa & Ozone mañana a las 11:00" type="button">⚡ Agendar con IA</button>
@@ -999,7 +1225,7 @@
           <div id="chatBox" class="chat-box"></div>
 
           <form id="chatForm" class="chat-form">
-            <input id="chatInput" class="input" type="text" placeholder="Escribe tu duda o pide agendar (ej. 'agendar Express Clean mañana a las 10:00')..." required />
+            <input id="chatInput" class="input" type="text" placeholder="Pregúntale a Vanessa Shoes o pide agendar (ej. 'agendar hoy a las 15:00')..." required />
             <button type="submit" class="btn-primary" style="width: auto; padding: 0 18px;">Enviar</button>
           </form>
         </div>
@@ -1034,7 +1260,7 @@
           <div class="kpi-strip">
             <div class="kpi-box">
               <div id="kpiUsers" class="kpi-num">0</div>
-              <div class="kpi-lbl">Usuarios</div>
+              <div class="kpi-lbl">Cuentas</div>
             </div>
             <div class="kpi-box">
               <div id="kpiAppts" class="kpi-num">0</div>
@@ -1067,6 +1293,10 @@
     (() => {
       "use strict";
 
+      const CARACAS_TZ = "America/Caracas";
+      // Número fijo del taller/negocio en formato internacional de Venezuela (0424-1995544 -> 584241995544)
+      const SHOP_WHATSAPP_NUMBER = "584241995544";
+
       const STORAGE_KEYS = {
         USERS: "nitidos_shoes_users_v1",
         SESSION: "nitidos_shoes_session_v1",
@@ -1074,7 +1304,12 @@
         GUEST_SESSION: "nitidos_shoes_guest_session_v1"
       };
 
-      const TIME_SLOTS = ["09:00", "10:00", "11:00", "13:00", "14:30", "16:00"];
+      // Horarios de atención: 8:00 AM (08:00) a 7:00 PM (19:00)
+      const TIME_SLOTS = [
+        "08:00", "09:00", "10:00", "11:00",
+        "12:00", "13:00", "14:00", "15:00",
+        "16:00", "17:00", "18:00", "19:00"
+      ];
 
       const SERVICES_CATALOG = [
         { name: "Express Clean ($12)", price: 12, duration: "35 min", desc: "Limpieza superior, suela lateral, cordones y desodorizado rápido." },
@@ -1083,9 +1318,32 @@
         { name: "Midsole & Restoration ($35)", price: 35, duration: "2 horas", desc: "Desoxidación de suelas amarillentas, retoque de bordes y tratamiento spa completo." }
       ];
 
-      // ==================== UTILIDADES ====================
+      // ==================== UTILIDADES ZONA HORARIA CARACAS ====================
       function pad2(n) {
         return String(n).padStart(2, "0");
+      }
+
+      function getCaracasDateParts(dateObj = new Date()) {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: CARACAS_TZ,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        const parts = {};
+        for (const p of fmt.formatToParts(dateObj)) {
+          parts[p.type] = p.value;
+        }
+        return parts;
+      }
+
+      function getTodayISO() {
+        const p = getCaracasDateParts(new Date());
+        return `${p.year}-${p.month}-${p.day}`;
       }
 
       function formatLocalDate(dateObj) {
@@ -1098,15 +1356,35 @@
         return formatLocalDate(dt);
       }
 
-      function getTodayISO() {
-        return formatLocalDate(new Date());
+      function parseFlexibleDateToISO(rawText, todayISO) {
+        const q = rawText.toLowerCase();
+        if (/\bpasado\s+mañana\b|\bpasado\s+manana\b/.test(q)) {
+          return addDaysISO(todayISO, 2);
+        }
+        if (/\bmañana\b|\bmanana\b/.test(q)) {
+          return addDaysISO(todayISO, 1);
+        }
+        if (/\bhoy\b/.test(q)) {
+          return todayISO;
+        }
+        const isoMatch = rawText.match(/\b(202\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b/);
+        if (isoMatch) return isoMatch[1];
+
+        const dmyMatch = rawText.match(/\b([0-2]?\d|3[01])[\/\-](0?\d|1[0-2])[\/\-](202\d)\b/);
+        if (dmyMatch) {
+          const day = pad2(Number(dmyMatch[1]));
+          const month = pad2(Number(dmyMatch[2]));
+          const year = dmyMatch[3];
+          return `${year}-${month}-${day}`;
+        }
+        return null;
       }
 
       function formatReadableDate(isoDate) {
         if (!isoDate) return "";
         const [y, m, d] = isoDate.split("-").map(Number);
-        const dt = new Date(y, m - 1, d);
-        return dt.toLocaleDateString("es-ES", {
+        const dt = new Date(y, m - 1, d, 12, 0, 0);
+        return dt.toLocaleDateString("es-VE", {
           weekday: "short",
           day: "2-digit",
           month: "short",
@@ -1114,16 +1392,31 @@
         });
       }
 
+      function formatTime12h(hhmm) {
+        const [hStr, mStr] = hhmm.split(":");
+        let h = Number(hStr);
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
+
       function nowTimeStr() {
-        return new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        return new Date().toLocaleTimeString("es-VE", {
+          timeZone: CARACAS_TZ,
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
       }
 
       function nowFullStamp() {
-        return new Date().toLocaleString("es-ES", {
+        return new Date().toLocaleString("es-VE", {
+          timeZone: CARACAS_TZ,
           day: "2-digit",
           month: "short",
           hour: "2-digit",
-          minute: "2-digit"
+          minute: "2-digit",
+          hour12: true
         });
       }
 
@@ -1170,15 +1463,94 @@
           .replace(/'/g, "&#39;");
       }
 
+      // ==================== WHATSAPP 0424-1995544 ====================
+      function buildWhatsAppUrl(appt, user) {
+        const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
+        const message = [
+          "👟 *NUEVA CITA — NITIDOS SHOES (Sneaker Care & Spa)*",
+          `📌 *Estado:* ${appt.status}`,
+          `👤 *Cliente:* ${appt.userName}`,
+          `📞 *Teléfono cliente:* ${userPhone}`,
+          `👞 *Calzado:* ${appt.sneaker} (${appt.material})`,
+          `✨ *Servicio:* ${appt.service}`,
+          `📅 *Fecha:* ${formatReadableDate(appt.date)}`,
+          `🕒 *Hora (Caracas):* ${formatTime12h(appt.time)}`,
+          `📝 *Nota:* ${appt.notes || "Sin notas extra"}`
+        ].join("\n");
+
+        return `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      function openWhatsAppForAppointment(appt, user) {
+        const waUrl = buildWhatsAppUrl(appt, user);
+        const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (user) {
+          appendUserSecurityLog(
+            user.id,
+            `Comprobante de cita (${appt.sneaker}, ${formatReadableDate(appt.date)} ${formatTime12h(appt.time)}) enviado a WhatsApp 0424-1995544.`
+          );
+        }
+        return { waUrl, opened: Boolean(win) };
+      }
+
+      // ==================== RELOJ EN VIVO DE CARACAS ====================
+      let clockIntervalId = null;
+
+      function updateCaracasClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("es-VE", {
+          timeZone: CARACAS_TZ,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+        const dateTimeStr = now.toLocaleString("es-VE", {
+          timeZone: CARACAS_TZ,
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+
+        const headerEl = document.getElementById("headerCaracasClock");
+        const agendaEl = document.getElementById("agendaCaracasClock");
+        if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${timeStr}`;
+        if (agendaEl) agendaEl.textContent = dateTimeStr;
+      }
+
+      function startCaracasClock() {
+        updateCaracasClock();
+        if (clockIntervalId) clearInterval(clockIntervalId);
+        clockIntervalId = setInterval(updateCaracasClock, 1000);
+      }
+
+      function stopCaracasClock() {
+        if (clockIntervalId) {
+          clearInterval(clockIntervalId);
+          clockIntervalId = null;
+        }
+      }
+
       // ==================== MODO INVITADO (SESIÓN TEMPORAL) ====================
       let runtimeGuestUser = null;
 
       function loadGuestSession() {
+        if (runtimeGuestUser && runtimeGuestUser.isGuest) {
+          return runtimeGuestUser;
+        }
         try {
           const raw = sessionStorage.getItem(STORAGE_KEYS.GUEST_SESSION);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          return parsed && parsed.isGuest ? parsed : null;
+          if (parsed && parsed.isGuest) {
+            runtimeGuestUser = parsed;
+            return parsed;
+          }
+          return null;
         } catch {
           return null;
         }
@@ -1193,7 +1565,7 @@
             sessionStorage.removeItem(STORAGE_KEYS.GUEST_SESSION);
           }
         } catch {
-          // Fallback en memoria si sessionStorage está restringido
+          // Mantiene runtimeGuestUser en memoria si sessionStorage está restringido
         }
       }
 
@@ -1222,7 +1594,7 @@
           chatHistory: [
             {
               sender: "bot",
-              text: "¡Hola! Entraste como Invitado a NITIDOS SHOES — Sneaker Care & Spa.\n\nPuedes consultar días ocupados/libres, resolver dudas sobre precios y materiales, o agendar citas de prueba al instante.",
+              text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nEntraste como Invitado. Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) y enviamos tus reservas al WhatsApp 0424-1995544. Pregúntame o pídeme agendar tu cita.",
               time: nowTimeStr()
             }
           ]
@@ -1261,7 +1633,7 @@
             chatHistory: [
               {
                 sender: "bot",
-                text: "¡Hola! Soy NitidoBot, la IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nPuedo resolver tus dudas sobre precios, tiempos, materiales o mostrarte qué días están ocupados y cuáles tienen cupo. También puedes pedirme que agende tu cita directamente.",
+                text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas). Las citas agendadas se envían al WhatsApp 0424-1995544. Puedo responder tus dudas sobre precios, tiempos, materiales o días ocupados/libres.",
                 time: nowTimeStr()
               }
             ]
@@ -1289,7 +1661,7 @@
               userId: "usr-demo-01",
               userName: "Camila Mendoza (Demo VIP)",
               date: today,
-              time: "14:30",
+              time: "14:00",
               service: "Deep Spa & Ozone ($22)",
               sneaker: "Adidas Campus 00s",
               material: "Gamuza / Nubuck",
@@ -1353,9 +1725,8 @@
       }
 
       function getCurrentUser() {
-        const guest = runtimeGuestUser || loadGuestSession();
+        const guest = loadGuestSession();
         if (guest && guest.isGuest) {
-          runtimeGuestUser = guest;
           return guest;
         }
         const id = getSessionUserId();
@@ -1389,6 +1760,9 @@
       // ==================== ESTADO DE UI ====================
       let selectedSlot = null;
       let apptFilterMode = "mine"; // "mine" | "all"
+      const initialTodayParts = getTodayISO().split("-").map(Number);
+      let calViewYear = initialTodayParts[0];
+      let calViewMonth = initialTodayParts[1] - 1; // 0-indexed
 
       const els = {
         authView: document.getElementById("authView"),
@@ -1405,6 +1779,11 @@
         currentUserChip: document.getElementById("currentUserChip"),
         logoutBtn: document.getElementById("logoutBtn"),
         openSecurityModalBtn: document.getElementById("openSecurityModalBtn"),
+
+        calPrevBtn: document.getElementById("calPrevBtn"),
+        calNextBtn: document.getElementById("calNextBtn"),
+        calMonthLabel: document.getElementById("calMonthLabel"),
+        calDaysGrid: document.getElementById("calDaysGrid"),
 
         dateNotificationBox: document.getElementById("dateNotificationBox"),
         apptDate: document.getElementById("apptDate"),
@@ -1453,8 +1832,24 @@
         els.authAlert.classList.add("hidden");
       }
 
-      function showBookingAlert(msg, isError = true) {
-        els.bookingAlert.textContent = msg;
+      function showBookingAlert(msg, isError = true, waUrl = null) {
+        els.bookingAlert.innerHTML = "";
+        const textSpan = document.createElement("span");
+        textSpan.textContent = msg;
+        els.bookingAlert.appendChild(textSpan);
+
+        if (waUrl) {
+          const br = document.createElement("br");
+          const link = document.createElement("a");
+          link.href = waUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "wa-inline-link";
+          link.textContent = "Abrir mensaje en WhatsApp (0424-1995544)";
+          els.bookingAlert.appendChild(br);
+          els.bookingAlert.appendChild(link);
+        }
+
         els.bookingAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
         els.bookingAlert.classList.remove("hidden");
       }
@@ -1558,6 +1953,7 @@
         const password = document.getElementById("regPassword").value;
         const pin = document.getElementById("regPin").value.trim();
         const question = document.getElementById("regQuestion").value.trim();
+        const answer = document.getElementById("regAnswer").value.trim().toLowerCase();
 
         if (!/^\d{4,6}$/.test(pin)) {
           showAuthAlert("El PIN del resguardo debe tener entre 4 y 6 dígitos numéricos.");
@@ -1580,7 +1976,7 @@
             vaultId: generateVaultId(false),
             pinHash: hashSecret(pin),
             securityQuestion: question,
-            securityAnswerHash: hashSecret(question.toLowerCase()),
+            securityAnswerHash: hashSecret(answer),
             pinRotatedAt: nowFullStamp(),
             lastDevice: getDeviceFingerprint(),
             failedAttempts: 0,
@@ -1595,7 +1991,7 @@
           chatHistory: [
             {
               sender: "bot",
-              text: `¡Bienvenido/a a NITIDOS SHOES — Sneaker Care & Spa, ${name}! Tu resguardo de seguridad ya está activo.\n\nPregúntame sobre servicios, precios, tiempos o qué días están ocupados/libres, o pídeme agendar una cita.`,
+              text: `¡Bienvenido/a a NITIDOS SHOES — Sneaker Care & Spa, ${name}! Soy Vanessa Shoes, tu asistente IA automática.\n\nAtendemos de 8:00 AM a 7:00 PM (hora de Caracas) y enviamos tus reservas al WhatsApp 0424-1995544. Pregúntame o pídeme agendar una cita.`,
               time: nowTimeStr()
             }
           ]
@@ -1636,7 +2032,7 @@
         renderAuth();
       });
 
-      // ==================== DISPONIBILIDAD DE DÍAS Y HORAS ====================
+      // ==================== DISPONIBILIDAD Y CALENDARIO MENSUAL ====================
       function getBookedSlotsForDate(dateStr, ignoreApptId = null) {
         const appts = loadAppointments();
         return appts
@@ -1644,7 +2040,7 @@
           .map((a) => a.time);
       }
 
-      function getAvailabilityOverview(daysAhead = 10) {
+      function getAvailabilityOverview(daysAhead = 14) {
         const today = getTodayISO();
         const busyDays = [];
         const freeDays = [];
@@ -1662,15 +2058,111 @@
         return { busyDays, freeDays };
       }
 
-      function renderAvailabilityAndSlots() {
-        const selectedDate = els.apptDate.value || getTodayISO();
-        if (!els.apptDate.value) {
-          els.apptDate.value = selectedDate;
+      function renderCalendar() {
+        const todayISO = getTodayISO();
+        const selectedDate = els.apptDate.value || todayISO;
+        const firstDayOfMonth = new Date(calViewYear, calViewMonth, 1);
+        const monthName = firstDayOfMonth.toLocaleDateString("es-VE", {
+          month: "long",
+          year: "numeric"
+        });
+        els.calMonthLabel.textContent = monthName;
+
+        let startWeekday = firstDayOfMonth.getDay() - 1;
+        if (startWeekday < 0) startWeekday = 6;
+
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        els.calDaysGrid.innerHTML = "";
+
+        for (let i = 0; i < startWeekday; i++) {
+          const empty = document.createElement("div");
+          els.calDaysGrid.appendChild(empty);
         }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${calViewYear}-${pad2(calViewMonth + 1)}-${pad2(day)}`;
+          const booked = getBookedSlotsForDate(iso);
+          const isPast = iso < todayISO;
+          const isFull = booked.length >= TIME_SLOTS.length;
+          const hasBookings = booked.length > 0 && !isFull;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day-btn";
+          btn.textContent = String(day);
+
+          if (isPast) {
+            btn.classList.add("past-day");
+            btn.disabled = true;
+          }
+          if (hasBookings) {
+            btn.classList.add("has-bookings");
+            btn.title = `${booked.length} hora(s) asignada(s)`;
+          }
+          if (isFull) {
+            btn.classList.add("full-day");
+            btn.title = "Día completamente ocupado";
+          }
+          if (iso === selectedDate) {
+            btn.classList.add("selected-day");
+          }
+
+          if (hasBookings || isFull) {
+            const dot = document.createElement("span");
+            dot.className = "cal-day-dot";
+            btn.appendChild(dot);
+          }
+
+          if (!isPast) {
+            btn.addEventListener("click", () => {
+              els.apptDate.value = iso;
+              selectedSlot = null;
+              hideBookingAlert();
+              renderAvailabilityAndSlots();
+            });
+          }
+
+          els.calDaysGrid.appendChild(btn);
+        }
+      }
+
+      els.calPrevBtn.addEventListener("click", () => {
+        calViewMonth -= 1;
+        if (calViewMonth < 0) {
+          calViewMonth = 11;
+          calViewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      els.calNextBtn.addEventListener("click", () => {
+        calViewMonth += 1;
+        if (calViewMonth > 11) {
+          calViewMonth = 0;
+          calViewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      function renderAvailabilityAndSlots() {
+        const todayISO = getTodayISO();
+        els.apptDate.min = todayISO;
+
+        let selectedDate = els.apptDate.value || todayISO;
+        if (selectedDate < todayISO) {
+          selectedDate = todayISO;
+        }
+        els.apptDate.value = selectedDate;
+
+        const [selY, selM] = selectedDate.split("-").map(Number);
+        calViewYear = selY;
+        calViewMonth = selM - 1;
+
+        renderCalendar();
 
         const bookedSlots = getBookedSlotsForDate(selectedDate);
         const freeSlots = TIME_SLOTS.filter((s) => !bookedSlots.includes(s));
-        const overview = getAvailabilityOverview(10);
+        const overview = getAvailabilityOverview(14);
 
         if (selectedSlot && bookedSlots.includes(selectedSlot)) {
           selectedSlot = null;
@@ -1683,17 +2175,15 @@
             <strong>⛔ Día OCUPADO (${formatReadableDate(selectedDate)}):</strong> Todos los horarios (${TIME_SLOTS.length}/${TIME_SLOTS.length}) están reservados.
             ${
               nextFree
-                ? `<br><span style="color:#fde68a;">Próximo día disponible: <strong>${formatReadableDate(nextFree.date)}</strong> (${nextFree.freeSlots.join(", ")}).</span>`
+                ? `<br><span style="color:#fde68a;">Próximo día disponible: <strong>${formatReadableDate(nextFree.date)}</strong> (${nextFree.freeSlots.slice(0, 4).map(formatTime12h).join(", ")}...).</span>`
                 : ""
             }
           `;
         } else {
           els.dateNotificationBox.className = "avail-banner";
           els.dateNotificationBox.innerHTML = `
-            <strong>✅ ${formatReadableDate(selectedDate)}:</strong> ${freeSlots.length} horario(s) libre(s) de ${TIME_SLOTS.length}.
-            <br><span style="color:#cbd5e1;">Horas disponibles: <strong>${freeSlots.join(" • ")}</strong>${
-              bookedSlots.length ? ` | Ocupadas: ${bookedSlots.join(", ")}` : ""
-            }</span>
+            <strong>✅ ${formatReadableDate(selectedDate)}:</strong> ${freeSlots.length} hora(s) libre(s) de ${TIME_SLOTS.length}.
+            <br><span style="color:#cbd5e1;">Ocupadas: <strong>${bookedSlots.length ? bookedSlots.map(formatTime12h).join(", ") : "Ninguna"}</strong></span>
           `;
         }
 
@@ -1702,16 +2192,18 @@
           const isBooked = bookedSlots.includes(slot);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.textContent = isBooked ? `${slot} (Ocupado)` : slot;
+          btn.textContent = isBooked ? `${formatTime12h(slot)} ✖` : formatTime12h(slot);
           btn.className = "slot-btn";
           if (isBooked) {
             btn.classList.add("booked");
             btn.disabled = true;
+            btn.title = "Hora ya asignada";
           } else {
             btn.classList.add("free");
             if (selectedSlot === slot) btn.classList.add("selected");
             btn.addEventListener("click", () => {
               selectedSlot = slot;
+              hideBookingAlert();
               renderAvailabilityAndSlots();
             });
           }
@@ -1722,7 +2214,7 @@
           ? overview.busyDays
               .map((b) => `<span class="pill-busy">${formatReadableDate(b.date)} (${b.bookedCount}/${TIME_SLOTS.length})</span>`)
               .join("")
-          : `<span class="panel-sub">Ningún día está al 100% ocupado en los próximos 10 días.</span>`;
+          : `<span class="panel-sub">Ningún día está al 100% ocupado en los próximos 14 días.</span>`;
 
         els.freeDaysList.innerHTML = overview.freeDays
           .slice(0, 5)
@@ -1750,19 +2242,23 @@
 
       // ==================== CREAR / REPROGRAMAR / CANCELAR CITAS ====================
       function createAppointment({ date, time, service, sneaker, material, notes }, currentUser) {
+        const todayISO = getTodayISO();
         if (!date || !time || !sneaker.trim()) {
-          return { ok: false, error: "Completa fecha, horario y modelo de calzado." };
+          return { ok: false, error: "Selecciona una fecha, toca un horario libre e indica el modelo del calzado." };
+        }
+        if (date < todayISO) {
+          return { ok: false, error: "No se pueden agendar citas en fechas pasadas." };
         }
         if (!TIME_SLOTS.includes(time)) {
-          return { ok: false, error: `Horario inválido. Usa uno de: ${TIME_SLOTS.join(", ")}.` };
+          return { ok: false, error: "Horario inválido. Atendemos de 8:00 AM a 7:00 PM." };
         }
         const booked = getBookedSlotsForDate(date);
         if (booked.includes(time)) {
           const free = TIME_SLOTS.filter((s) => !booked.includes(s));
           return {
             ok: false,
-            error: `El horario ${time} del ${formatReadableDate(date)} ya está ocupado. ${
-              free.length ? `Horas libres ese día: ${free.join(", ")}.` : "Ese día está completamente lleno."
+            error: `El horario ${formatTime12h(time)} del ${formatReadableDate(date)} ya está ocupado. ${
+              free.length ? `Horas libres ese día: ${free.map(formatTime12h).join(", ")}.` : "Ese día está completamente lleno."
             }`
           };
         }
@@ -1785,7 +2281,7 @@
 
         appendUserSecurityLog(
           currentUser.id,
-          `Cita agendada: ${appt.service} (${appt.sneaker}) el ${formatReadableDate(appt.date)} a las ${appt.time}.`
+          `Cita agendada: ${appt.service} (${appt.sneaker}) el ${formatReadableDate(appt.date)} a las ${formatTime12h(appt.time)}.`
         );
 
         return { ok: true, appt };
@@ -1813,9 +2309,11 @@
           return;
         }
 
+        const waInfo = openWhatsAppForAppointment(res.appt, user);
         showBookingAlert(
-          `Cita confirmada para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${res.appt.time}.`,
-          false
+          `Cita confirmada para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Se preparó el mensaje para WhatsApp 0424-1995544.`,
+          false,
+          waInfo.waUrl
         );
         els.apptSneaker.value = "";
         els.apptNotes.value = "";
@@ -1839,7 +2337,7 @@
         if (user) {
           appendUserSecurityLog(
             user.id,
-            `Cita cancelada: ${removed.sneaker} (${formatReadableDate(removed.date)} ${removed.time}).`
+            `Cita cancelada: ${removed.sneaker} (${formatReadableDate(removed.date)} ${formatTime12h(removed.time)}).`
           );
         }
 
@@ -1850,22 +2348,23 @@
       }
 
       function openRescheduleModal(appt) {
+        const todayISO = getTodayISO();
         els.modalTitle.textContent = `Reprogramar: ${appt.sneaker}`;
         const booked = getBookedSlotsForDate(appt.date, appt.id);
         const optionsHtml = TIME_SLOTS.map((slot) => {
           const isBusy = booked.includes(slot);
           return `<option value="${slot}" ${isBusy ? "disabled" : ""} ${slot === appt.time && !isBusy ? "selected" : ""}>
-            ${slot} ${isBusy ? "(Ocupado)" : "(Disponible)"}
+            ${formatTime12h(slot)} ${isBusy ? "(Ocupado)" : "(Disponible)"}
           </option>`;
         }).join("");
 
         els.modalBody.innerHTML = `
           <div class="form-group">
             <label for="reschDate">Nueva fecha</label>
-            <input id="reschDate" class="input" type="date" value="${appt.date}" />
+            <input id="reschDate" class="input" type="date" min="${todayISO}" value="${escapeHTML(appt.date)}" />
           </div>
           <div class="form-group">
-            <label for="reschTime">Nuevo horario</label>
+            <label for="reschTime">Nuevo horario (8:00 AM – 7:00 PM)</label>
             <select id="reschTime" class="select">${optionsHtml}</select>
           </div>
           <div id="reschAlert" class="alert-box hidden"></div>
@@ -1884,7 +2383,7 @@
           const b = getBookedSlotsForDate(dateInput.value, appt.id);
           timeSelect.innerHTML = TIME_SLOTS.map((slot) => {
             const busy = b.includes(slot);
-            return `<option value="${slot}" ${busy ? "disabled" : ""}>${slot} ${busy ? "(Ocupado)" : "(Disponible)"}</option>`;
+            return `<option value="${slot}" ${busy ? "disabled" : ""}>${formatTime12h(slot)} ${busy ? "(Ocupado)" : "(Disponible)"}</option>`;
           }).join("");
         });
 
@@ -1894,8 +2393,8 @@
           const newTime = timeSelect.value;
           const resAlert = document.getElementById("reschAlert");
 
-          if (!newDate || !newTime) {
-            resAlert.textContent = "Selecciona fecha y hora válidas.";
+          if (!newDate || !newTime || newDate < getTodayISO()) {
+            resAlert.textContent = "Selecciona una fecha válida (hoy o posterior) y un horario libre.";
             resAlert.className = "alert-box alert-error";
             resAlert.classList.remove("hidden");
             return;
@@ -1903,7 +2402,7 @@
 
           const checkBusy = getBookedSlotsForDate(newDate, appt.id);
           if (checkBusy.includes(newTime)) {
-            resAlert.textContent = `Ese horario (${newTime}) ya fue tomado el ${formatReadableDate(newDate)}.`;
+            resAlert.textContent = `Ese horario (${formatTime12h(newTime)}) ya fue tomado el ${formatReadableDate(newDate)}.`;
             resAlert.className = "alert-box alert-error";
             resAlert.classList.remove("hidden");
             return;
@@ -1921,7 +2420,7 @@
             if (currentUser) {
               appendUserSecurityLog(
                 currentUser.id,
-                `Cita reprogramada (${appt.sneaker}) para ${formatReadableDate(newDate)} a las ${newTime}.`
+                `Cita reprogramada (${appt.sneaker}) para ${formatReadableDate(newDate)} a las ${formatTime12h(newTime)}.`
               );
             }
           }
@@ -1967,7 +2466,7 @@
         if (!appts.length) {
           els.appointmentsList.innerHTML = `
             <div class="vault-box" style="text-align:center; color:var(--muted);">
-              No hay citas registradas en esta vista. Usa el formulario o pide ayuda a NitidoBot.
+              No hay citas registradas en esta vista. Usa el calendario o pide ayuda a Vanessa Shoes.
             </div>
           `;
           return;
@@ -1981,7 +2480,7 @@
                 <div class="appt-top">
                   <div>
                     <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--accent);">${escapeHTML(a.service)}</span></div>
-                    <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${escapeHTML(a.time)} • 🧵 ${escapeHTML(a.material)}</div>
+                    <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 🧵 ${escapeHTML(a.material)}</div>
                   </div>
                   <span class="status-tag">${escapeHTML(a.status)}</span>
                 </div>
@@ -1989,8 +2488,9 @@
                 ${
                   canManage
                     ? `<div class="appt-actions">
-                        <button type="button" class="btn-secondary" data-resch-id="${a.id}">Reprogramar</button>
-                        <button type="button" class="btn-danger" data-cancel-id="${a.id}">Cancelar cita</button>
+                        <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
+                        <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
+                        <button type="button" class="btn-danger" data-cancel-id="${escapeHTML(a.id)}">Cancelar cita</button>
                       </div>`
                     : ""
                 }
@@ -1998,6 +2498,17 @@
             `;
           })
           .join("");
+
+        els.appointmentsList.querySelectorAll("[data-wa-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = loadAppointments().find((x) => x.id === btn.getAttribute("data-wa-id"));
+            if (!found) return;
+            const user = getCurrentUser();
+            openWhatsAppForAppointment(found, user);
+            renderSecurityVault();
+            renderAiReport();
+          });
+        });
 
         els.appointmentsList.querySelectorAll("[data-resch-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2013,7 +2524,7 @@
         });
       }
 
-      // ==================== IA AUTOMÁTICA (NITIDOBOT) ====================
+      // ==================== IA AUTOMÁTICA: VANESSA SHOES ====================
       function saveUserChat(messages) {
         const user = getCurrentUser();
         if (!user) return;
@@ -2051,18 +2562,15 @@
       function generateAutomatedAiReply(rawPrompt, user) {
         const q = rawPrompt.toLowerCase();
         const today = getTodayISO();
-        const overview = getAvailabilityOverview(10);
+        const overview = getAvailabilityOverview(14);
 
         const wantsBooking = /(agend|reserv|cita|apart|program)/.test(q);
         if (wantsBooking) {
-          let targetDate = today;
-          if (q.includes("pasado mañana")) {
-            targetDate = addDaysISO(today, 2);
-          } else if (q.includes("mañana") || q.includes("manana")) {
-            targetDate = addDaysISO(today, 1);
-          } else {
-            const isoMatch = rawPrompt.match(/\b(202\d-\d{2}-\d{2})\b/);
-            if (isoMatch) targetDate = isoMatch[1];
+          const parsedDate = parseFlexibleDateToISO(rawPrompt, today);
+          const targetDate = parsedDate || today;
+
+          if (targetDate < today) {
+            return `Soy Vanessa Shoes 😊 No puedo agendar en una fecha pasada (${formatReadableDate(targetDate)}). Dime una fecha desde hoy (${formatReadableDate(today)}) en adelante.`;
           }
 
           const timeMatch = rawPrompt.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/);
@@ -2071,12 +2579,12 @@
 
           let chosenTime = null;
           if (timeMatch) {
-            const normTime = timeMatch[0].padStart(5, "0");
+            const normTime = `${timeMatch[1].padStart(2, "0")}:00`;
             if (!TIME_SLOTS.includes(normTime)) {
-              return `El horario ${normTime} no está dentro de nuestra jornada (${TIME_SLOTS.join(", ")}). Para el ${formatReadableDate(targetDate)} tenemos libre: ${free.length ? free.join(", ") : "ninguno (día lleno)"}.`;
+              return `Nuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas). Para el ${formatReadableDate(targetDate)} tenemos libre: ${free.length ? free.map(formatTime12h).join(", ") : "ninguno (día lleno)"}.`;
             }
             if (booked.includes(normTime)) {
-              return `⚠️ El ${formatReadableDate(targetDate)} a las ${normTime} ya está OCUPADO.\nHoras disponibles ese día: ${free.length ? free.join(", ") : "ninguna (día lleno)"}.`;
+              return `⚠️ El ${formatReadableDate(targetDate)} a las ${formatTime12h(normTime)} ya está OCUPADO.\nHoras disponibles ese día: ${free.length ? free.map(formatTime12h).join(", ") : "ninguna (día lleno)"}.`;
             }
             chosenTime = normTime;
           } else if (free.length > 0) {
@@ -2085,7 +2593,7 @@
             const nextFree = overview.freeDays[0];
             return `⛔ El día ${formatReadableDate(targetDate)} está 100% OCUPADO.${
               nextFree
-                ? `\nTe sugiero el ${formatReadableDate(nextFree.date)} a las ${nextFree.freeSlots[0]}. Escríbeme: "agendar el ${nextFree.date} a las ${nextFree.freeSlots[0]}" para confirmarlo.`
+                ? `\nTe sugiero el ${formatReadableDate(nextFree.date)} a las ${formatTime12h(nextFree.freeSlots[0])}. Escríbeme: "agendar el ${nextFree.date} a las ${nextFree.freeSlots[0]}" para confirmarlo.`
                 : ""
             }`;
           }
@@ -2099,8 +2607,14 @@
             chosenService = SERVICES_CATALOG[3].name;
           }
 
-          const sneakerMatch = rawPrompt.match(/(?:para|mis|unos|un)\s+([a-zA-Z0-9\s]{3,28}?)(?:\s+(?:mañana|manana|hoy|el\s+202|a\s+las)|$)/i);
-          const sneakerName = sneakerMatch ? sneakerMatch[1].trim() : "Sneakers Seleccionados";
+          const sneakerMatch = rawPrompt.match(
+            /(?:para|mis|unos|un)\s+([\p{L}\p{N}\s\-]{2,28}?)(?=\s+(?:mañana|manana|pasado|hoy|el\s+\d|a\s+las)|$)/iu
+          );
+          const candidateSneaker = sneakerMatch ? sneakerMatch[1].trim() : "";
+          const sneakerName =
+            candidateSneaker && !/^(deep|express|suede|midsole|spa|clean|ozono)/i.test(candidateSneaker)
+              ? candidateSneaker
+              : "Sneakers Seleccionados";
 
           const created = createAppointment(
             {
@@ -2109,33 +2623,38 @@
               service: chosenService,
               sneaker: sneakerName,
               material: chosenService.includes("Suede") ? "Gamuza / Nubuck" : "Cuero / Sintético",
-              notes: "Agendado automáticamente vía NitidoBot IA"
+              notes: "Agendado automáticamente vía Vanessa Shoes IA"
             },
             user
           );
 
           if (created.ok) {
+            const waInfo = openWhatsAppForAppointment(created.appt, user);
             els.apptDate.value = targetDate;
             renderAvailabilityAndSlots();
             renderAppointments();
             renderSecurityVault();
             renderAiReport();
-            return `✅ ¡Cita agendada automáticamente en NITIDOS SHOES!\n• Servicio: ${chosenService}\n• Calzado: ${sneakerName}\n• Fecha: ${formatReadableDate(targetDate)}\n• Hora: ${chosenTime}\n\nQuedó guardada en tu agenda y registrada en tu resguardo de seguridad.`;
+            return `✅ ¡Listo! Agendé tu cita en NITIDOS SHOES (Vanessa Shoes):\n• Servicio: ${chosenService}\n• Calzado: ${sneakerName}\n• Fecha: ${formatReadableDate(targetDate)}\n• Hora: ${formatTime12h(chosenTime)} (Caracas)\n• WhatsApp destino: 0424-1995544\n\nEnlace directo: ${waInfo.waUrl}`;
           }
           return `No pude completar la reserva: ${created.error}`;
+        }
+
+        if (/(horario|caracas|abierto|cierran|abren|zona)/.test(q)) {
+          return `🕒 Horario de atención — NITIDOS SHOES (Caracas, Venezuela UTC-4):\n• Lunes a Domingo de 8:00 AM a 7:00 PM.\n• Hora actual en Caracas: ${nowTimeStr()}.`;
         }
 
         if (/(ocupad|lleno|disponib|libre|cupo|fecha|dia|día|hora)/.test(q)) {
           const busyText = overview.busyDays.length
             ? overview.busyDays.map((b) => `• ${formatReadableDate(b.date)} (100% ocupado)`).join("\n")
-            : "• Ningún día está completamente lleno en los próximos 10 días.";
+            : "• Ningún día está completamente lleno en los próximos 14 días.";
 
           const freeText = overview.freeDays
             .slice(0, 5)
-            .map((f) => `• ${formatReadableDate(f.date)} → Libres: ${f.freeSlots.join(", ")}`)
+            .map((f) => `• ${formatReadableDate(f.date)} → ${f.freeSlots.length} horas libres (${formatTime12h(f.freeSlots[0])} – ${formatTime12h(f.freeSlots[f.freeSlots.length - 1])})`)
             .join("\n");
 
-          return `📅 Estado de Agenda — NITIDOS SHOES:\n\n⛔ Días OCUPADOS:\n${busyText}\n\n✅ Próximos días CON CUPO:\n${freeText}`;
+          return `📅 Estado del Calendario — Vanessa Shoes:\n\n⛔ Días OCUPADOS:\n${busyText}\n\n✅ Próximos días CON CUPO:\n${freeText}`;
         }
 
         if (/(precio|costo|cuanto|cuánto|tarifa|paquete|servicio|plan|spa)/.test(q)) {
@@ -2149,11 +2668,11 @@
           return `🧵 Cuidado por Material:\n• Gamuza y Nubuck: Cepillado en seco, borrador especial y repelente sin empapar.\n• Cuero y Sintético: Limpieza de poros, acondicionamiento y brillo equilibrado.\n• Mesh / Tejido: Espuma controlada y secado natural sin calor directo que despegue suelas.\n• Suelas amarillentas: Tratamiento Midsole & Restoration.`;
         }
 
-        if (/(tiempo|tarda|demora|duracion|duración|seguridad|resguardo|pin|cuenta|invitado)/.test(q)) {
-          return `⏱️ Tiempos y Resguardo:\n• Duración por par: desde 35 min (Express Clean) hasta 2 horas (Midsole & Restoration).\n• Seguridad y Modo Invitado: Puedes usar la app de inmediato como Invitado o registrar una cuenta con PIN individual y bitácora propia.`;
+        if (/(tiempo|tarda|demora|duracion|duración|seguridad|resguardo|pin|cuenta|invitado|whatsapp|numero|número)/.test(q)) {
+          return `⏱️ Tiempos y Contacto:\n• Duración por par: desde 35 min (Express Clean) hasta 2 horas (Midsole & Restoration).\n• WhatsApp oficial de reservas: 0424-1995544.\n• Seguridad y Modo Invitado: Puedes usar la app de inmediato como Invitado o registrar una cuenta con PIN individual y bitácora propia.`;
         }
 
-        return `🤖 Entendido. En NITIDOS SHOES (Sneaker Care & Spa) manejamos 4 paquetes desde $12 hasta $35 y horarios de ${TIME_SLOTS[0]} a ${TIME_SLOTS[TIME_SLOTS.length - 1]}.\n\nSi quieres que te diga qué días están ocupados, pregúntame "¿qué días están ocupados?". Si quieres reservar, dime por ejemplo: "Agéndame un Deep Spa & Ozone mañana a las 10:00 para mis Jordan 1".`;
+        return `🤖 ¡Hola! Soy Vanessa Shoes, tu asistente IA de NITIDOS SHOES (Sneaker Care & Spa). Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) con 4 paquetes desde $12 hasta $35 y envío de citas al WhatsApp 0424-1995544.\n\nPuedes preguntarme "¿qué días están ocupados?", "¿cuáles son los precios?", o decirme "Agéndame un Deep Spa & Ozone mañana a las 11:00 para mis Jordan 1".`;
       }
 
       els.chatForm.addEventListener("submit", (e) => {
@@ -2188,7 +2707,7 @@
         const fresh = [
           {
             sender: "bot",
-            text: "Historial de chat reiniciado. ¿En qué te ayudo hoy con tus sneakers o tu agenda?",
+            text: "Historial de chat reiniciado. Soy Vanessa Shoes, ¿en qué te ayudo hoy con tus sneakers o tu agenda?",
             time: nowTimeStr()
           }
         ];
@@ -2206,6 +2725,7 @@
           <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId)}</span></div>
           <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}</span></div>
           <div class="kv-row"><span class="kv-label">Tipo de acceso</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : escapeHTML(user.email)}</span></div>
+          <div class="kv-row"><span class="kv-label">WhatsApp destino</span><span class="kv-val">0424-1995544</span></div>
           <div class="kv-row"><span class="kv-label">Dispositivo / Sesión</span><span class="kv-val">${escapeHTML(v.lastDevice)}</span></div>
           <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt)}</span></div>
           <div class="kv-row"><span class="kv-label">Estado de bóveda</span><span class="kv-val" style="color:${user.isGuest ? "var(--warning)" : "var(--success)"};">${user.isGuest ? "● Resguardo Invitado Activo" : "● Protegida (PIN + Hash)"}</span></div>
@@ -2307,6 +2827,7 @@
           <div class="vault-box">
             <div class="kv-row"><span class="kv-label">ID Bóveda</span><span class="kv-val">${escapeHTML(v.vaultId)}</span></div>
             <div class="kv-row"><span class="kv-label">Modo</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : "Cuenta registrada"}</span></div>
+            <div class="kv-row"><span class="kv-label">WhatsApp destino</span><span class="kv-val">0424-1995544</span></div>
             <div class="kv-row"><span class="kv-label">Pregunta de resguardo</span><span class="kv-val">${escapeHTML(v.securityQuestion || "Configurada")}</span></div>
             <div class="kv-row"><span class="kv-label">Último dispositivo</span><span class="kv-val">${escapeHTML(v.lastDevice)}</span></div>
             <div class="kv-row"><span class="kv-label">Intentos fallidos</span><span class="kv-val">${Number(v.failedAttempts || 0)}</span></div>
@@ -2325,10 +2846,9 @@
         const users = loadUsers();
         const current = getCurrentUser();
         const appts = loadAppointments();
-        const overview = getAvailabilityOverview(10);
+        const overview = getAvailabilityOverview(14);
 
-        const totalAccountsDisplayed = users.length + (current && current.isGuest ? 1 : 0);
-        els.kpiUsers.textContent = String(totalAccountsDisplayed);
+        els.kpiUsers.textContent = String(users.length);
         els.kpiAppts.textContent = String(appts.length);
         els.kpiBusyDays.textContent = String(overview.busyDays.length);
 
@@ -2351,23 +2871,24 @@
           (u) => `• ${u.name} (${u.email}) — Resguardo ${u.securityVault?.vaultId || "N/A"}`
         );
         if (current && current.isGuest) {
-          usersListLines.push(`• ${current.name} [Sesión temporal] — Resguardo ${current.securityVault.vaultId}`);
+          usersListLines.push(`• ${current.name} [Sesión temporal activa] — Resguardo ${current.securityVault.vaultId}`);
         }
 
         const busyNotice = overview.busyDays.length
           ? `Días 100% ocupados: ${overview.busyDays.map((d) => formatReadableDate(d.date)).join(", ")}.`
-          : "No hay días saturados al 100% en los próximos 10 días.";
+          : "No hay días saturados al 100% en los próximos 14 días.";
 
         const nextFree = overview.freeDays[0];
         const freeNotice = nextFree
-          ? `Próxima ventana libre: ${formatReadableDate(nextFree.date)} (${nextFree.freeSlots.join(", ")}).`
-          : "Agenda completa en los próximos 10 días.";
+          ? `Próxima ventana libre: ${formatReadableDate(nextFree.date)} (${formatTime12h(nextFree.freeSlots[0])} – ${formatTime12h(nextFree.freeSlots[nextFree.freeSlots.length - 1])}).`
+          : "Agenda completa en los próximos 14 días.";
 
         els.aiReportOutput.textContent =
-          `🧠 REPORTE IA DE REGISTRO Y SEGURIDAD (${nowFullStamp()})\n\n` +
-          `1) Cuentas y Sesiones (${totalAccountsDisplayed}):\n${usersListLines.join("\n") || "• Ninguna"}\n\n` +
-          `2) Actividad de Agenda:\n` +
+          `🧠 REPORTE IA DE REGISTRO Y SEGURIDAD (${nowFullStamp()} Caracas)\n\n` +
+          `1) Cuentas Registradas (${users.length}):\n${usersListLines.join("\n") || "• Ninguna"}\n\n` +
+          `2) Actividad de Agenda (8:00 AM – 7:00 PM):\n` +
           `• Citas confirmadas/activas: ${appts.length}\n` +
+          `• WhatsApp de recepción: 0424-1995544\n` +
           `• Servicio más solicitado: ${topService}\n` +
           `• ${busyNotice}\n` +
           `• ${freeNotice}\n\n` +
@@ -2379,6 +2900,7 @@
 
       // ==================== RENDER GENERAL ====================
       function renderAuth() {
+        stopCaracasClock();
         els.appView.classList.add("hidden");
         els.authView.classList.remove("hidden");
         updateAuthMetaBadge();
@@ -2398,6 +2920,7 @@
           ? `👋 ${user.name} • 🛡️ ${user.securityVault.vaultId}`
           : `👤 ${user.name} • 🛡️ ${user.securityVault.vaultId}`;
 
+        startCaracasClock();
         renderAvailabilityAndSlots();
         renderAppointments();
         renderChat();
@@ -2415,4 +2938,4 @@
     })();
   </script>
 </body>
-</html> 
+</html>
