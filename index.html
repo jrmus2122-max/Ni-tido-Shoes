@@ -43,6 +43,7 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.45;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -65,8 +66,174 @@
       display: none !important;
     }
 
+    /* ==================== MOTION GRAPHICS DE FONDO EN INICIO ==================== */
+    .motion-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .motion-grid-overlay {
+      position: absolute;
+      inset: -10%;
+      background-image:
+        linear-gradient(to right, rgba(215, 216, 223, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 216, 223, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(900px) rotateX(12deg) scale(1.06);
+      animation: gridDrift 22s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% {
+        background-position: 0px 0px, 0px 0px;
+      }
+      100% {
+        background-position: 128px 64px, 128px 64px;
+      }
+    }
+
+    .motion-isotipo {
+      position: absolute;
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      width: var(--size, 150px);
+      height: auto;
+      opacity: var(--op, 0.14);
+      filter: drop-shadow(0 16px 32px rgba(10, 14, 18, 0.45));
+      will-change: transform, opacity;
+      animation:
+        mgFloat var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate,
+        mgSpin var(--spin-dur, 34s) linear var(--delay, 0s) infinite;
+    }
+
+    .motion-isotipo.mg-pulse {
+      animation:
+        mgFloatPulse var(--dur, 16s) ease-in-out var(--delay, 0s) infinite alternate,
+        mgSpinReverse var(--spin-dur, 38s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes mgFloat {
+      0% {
+        translate: -24px -18px;
+        scale: 0.92;
+      }
+      50% {
+        translate: 22px 14px;
+        scale: 1.06;
+      }
+      100% {
+        translate: -14px 26px;
+        scale: 0.98;
+      }
+    }
+
+    @keyframes mgFloatPulse {
+      0% {
+        translate: 18px 20px;
+        scale: 0.88;
+      }
+      50% {
+        translate: -26px -12px;
+        scale: 1.1;
+      }
+      100% {
+        translate: 14px -24px;
+        scale: 0.95;
+      }
+    }
+
+    @keyframes mgSpin {
+      from {
+        rotate: var(--rot-start, -12deg);
+      }
+      to {
+        rotate: calc(var(--rot-start, -12deg) + 360deg);
+      }
+    }
+
+    @keyframes mgSpinReverse {
+      from {
+        rotate: var(--rot-start, 18deg);
+      }
+      to {
+        rotate: calc(var(--rot-start, 18deg) - 360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-grid-overlay,
+      .motion-isotipo,
+      .motion-isotipo.mg-pulse {
+        animation: none !important;
+      }
+    }
+
+    /* ==================== LOGO NITIDO ==================== */
+    .nitido-hero-logo {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(25, 30, 35, 0.88);
+      border: 1px solid rgba(226, 255, 4, 0.35);
+      box-shadow: 0 12px 30px rgba(10, 13, 16, 0.45);
+    }
+
+    .nitido-topbar-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 14px;
+      background: rgba(25, 30, 35, 0.85);
+      border: 1px solid rgba(226, 255, 4, 0.28);
+    }
+
+    .nitido-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .nitido-wordmark {
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #f4f5f8;
+    }
+
+    .nitido-hero-logo .nitido-wordmark {
+      font-size: 1.55rem;
+    }
+
+    .nitido-topbar-logo .nitido-wordmark {
+      font-size: 1.02rem;
+    }
+
+    .nitido-submark {
+      font-weight: 700;
+      color: var(--volt);
+      letter-spacing: 0.02em;
+    }
+
+    .nitido-hero-logo .nitido-submark {
+      font-size: 0.82rem;
+      margin-top: 3px;
+    }
+
+    .nitido-topbar-logo .nitido-submark {
+      font-size: 0.68rem;
+      margin-top: 2px;
+    }
+
     /* ==================== AUTH PORTAL ==================== */
     .auth-shell {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -80,7 +247,8 @@
     .brand-hero {
       padding: 36px;
       border-radius: 26px;
-      background: linear-gradient(155deg, rgba(52, 60, 66, 0.96), rgba(37, 43, 49, 0.88));
+      background: linear-gradient(155deg, rgba(52, 60, 66, 0.88), rgba(37, 43, 49, 0.82));
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       position: relative;
@@ -113,8 +281,8 @@
     }
 
     .brand-title {
-      margin-top: 18px;
-      font-size: clamp(2rem, 4vw, 3.25rem);
+      margin-top: 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
@@ -127,8 +295,8 @@
     }
 
     .slogan {
-      margin-top: 10px;
-      font-size: 1.05rem;
+      margin-top: 8px;
+      font-size: 1.02rem;
       color: var(--silver);
       font-weight: 600;
     }
@@ -136,7 +304,7 @@
     .hero-desc {
       margin-top: 14px;
       color: var(--silver);
-      opacity: 0.9;
+      opacity: 0.92;
       max-width: 58ch;
       font-size: 0.96rem;
     }
@@ -168,7 +336,8 @@
     }
 
     .auth-card {
-      background: var(--card);
+      background: rgba(52, 60, 66, 0.88);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 28px;
@@ -195,6 +364,31 @@
     }
 
     .tab-btn.active {
+      background: var(--royal);
+      color: #ffffff;
+    }
+
+    .settings-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(25, 30, 35, 0.85);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .settings-tab-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--silver);
+      text-align: center;
+    }
+
+    .settings-tab-btn.active {
       background: var(--royal);
       color: #ffffff;
     }
@@ -374,6 +568,11 @@
     }
 
     /* ==================== APP SHELL ==================== */
+    #appView {
+      position: relative;
+      z-index: 2;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -398,24 +597,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1rem;
-      background: var(--volt);
-      color: #161a1d;
-    }
-
-    .brand-mini h1 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      flex-wrap: wrap;
     }
 
     .brand-mini p {
@@ -430,7 +612,6 @@
       flex-wrap: wrap;
     }
 
-    /* SOLO LA FOTO DEL USUARIO EN LA INTERFAZ DE AGENDA */
     .user-photo-only {
       width: 42px;
       height: 42px;
@@ -883,7 +1064,7 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      padding: 5px 0;
+      padding: 6px 0;
       border-bottom: 1px dashed rgba(215, 216, 223, 0.14);
     }
 
@@ -971,7 +1152,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-soft);
@@ -1019,12 +1200,6 @@
       }
       .app-container > div:last-child {
         grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-      }
-      .app-container > div:last-child .panel {
-        margin-bottom: 0;
       }
     }
 
@@ -1037,12 +1212,6 @@
         grid-template-columns: 1fr;
         padding: 14px;
       }
-      .app-container > div:last-child {
-        display: block;
-      }
-      .app-container > div:last-child .panel {
-        margin-bottom: 18px;
-      }
       .row-2, .hero-grid {
         grid-template-columns: 1fr;
       }
@@ -1054,11 +1223,94 @@
 </head>
 <body>
 
+  <!-- ==================== FONDO MOTION GRAPHICS ISOTIPO (INTERFAZ DE INICIO) ==================== -->
+  <div id="motionBackgroundLayer" class="motion-bg-layer" aria-hidden="true">
+    <div class="motion-grid-overlay"></div>
+
+    <!-- Isotipo 1 -->
+    <svg class="motion-isotipo" style="--x: 6%; --y: 12%; --size: 150px; --op: 0.16; --dur: 17s; --spin-dur: 34s; --delay: -2s; --rot-start: -14deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 2 -->
+    <svg class="motion-isotipo mg-pulse" style="--x: 44%; --y: 8%; --size: 120px; --op: 0.12; --dur: 15s; --spin-dur: 40s; --delay: -6s; --rot-start: 22deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 3 -->
+    <svg class="motion-isotipo" style="--x: 82%; --y: 15%; --size: 165px; --op: 0.15; --dur: 19s; --spin-dur: 36s; --delay: -4s; --rot-start: 10deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 4 -->
+    <svg class="motion-isotipo mg-pulse" style="--x: 18%; --y: 48%; --size: 135px; --op: 0.11; --dur: 21s; --spin-dur: 44s; --delay: -9s; --rot-start: -28deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 5 -->
+    <svg class="motion-isotipo" style="--x: 54%; --y: 52%; --size: 180px; --op: 0.10; --dur: 23s; --spin-dur: 48s; --delay: -11s; --rot-start: 6deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 6 -->
+    <svg class="motion-isotipo mg-pulse" style="--x: 86%; --y: 56%; --size: 140px; --op: 0.14; --dur: 16s; --spin-dur: 32s; --delay: -3s; --rot-start: -19deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 7 -->
+    <svg class="motion-isotipo" style="--x: 9%; --y: 82%; --size: 160px; --op: 0.15; --dur: 18s; --spin-dur: 37s; --delay: -7s; --rot-start: 15deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+
+    <!-- Isotipo 8 -->
+    <svg class="motion-isotipo mg-pulse" style="--x: 74%; --y: 84%; --size: 150px; --op: 0.13; --dur: 20s; --spin-dur: 42s; --delay: -5s; --rot-start: -10deg;" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+      <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+    </svg>
+  </div>
+
   <!-- ==================== PORTAL DE INICIO DE SESIÓN / REGISTRO ==================== -->
   <section id="authView" class="auth-shell">
     <div class="brand-hero">
       <span class="badge">✦ ASISTENTE INTELIGENTE DE AGENDA</span>
-      <h1 class="brand-title">NITIDOS <span>SHOES</span></h1>
+
+      <div class="nitido-hero-logo" aria-label="Nítido Sneaker Care & Spa">
+        <svg width="56" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+          <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+        </svg>
+        <div class="nitido-brand-text">
+          <span class="nitido-wordmark">Nítido</span>
+          <span class="nitido-submark">Sneaker Care &amp; Spa</span>
+        </div>
+      </div>
+
+      <h2 class="brand-title">NITIDOS <span>SHOES</span></h2>
       <p class="slogan">Sneaker Care &amp; Spa</p>
       <p class="hero-desc">
         Limpieza profunda, restauración de suelas, desodorización con ozono y protección hidrofóbica para tus sneakers.
@@ -1076,11 +1328,11 @@
         </div>
         <div class="hero-feat">
           <strong>🛡️ Resguardo de Seguridad Individual</strong>
-          <p>Cada usuario cuenta con PIN personal, huella de sesión, rotación de PIN y bitácora propia.</p>
+          <p>Cada usuario cuenta con PIN personal, huella de sesión, rotación de PIN y bitácora propia en Ajustes.</p>
         </div>
         <div class="hero-feat">
           <strong>📊 Reporte IA de Registro</strong>
-          <p>Análisis automático de registros, ocupación del spa, paquetes preferidos y alertas de seguridad.</p>
+          <p>Auditoría automática de cuentas, reservas y disponibilidad accesible desde el menú de Ajustes.</p>
         </div>
       </div>
     </div>
@@ -1170,11 +1422,19 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-mini">
-          <div class="logo-mark">NS</div>
-          <div>
-            <h1>NITIDOS SHOES <span style="color: var(--volt); font-weight: 700;">— Sneaker Care &amp; Spa</span></h1>
-            <p>Asistente Virtual Vanessa Shoes • Calendario en Vivo • WhatsApp 0424-1995544</p>
+          <div class="nitido-topbar-logo" aria-label="Nítido Sneaker Care & Spa">
+            <svg width="34" height="34" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
+              <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
+            </svg>
+            <div class="nitido-brand-text">
+              <span class="nitido-wordmark">Nítido</span>
+              <span class="nitido-submark">Sneaker Care &amp; Spa</span>
+            </div>
           </div>
+          <p>Asistente Virtual Vanessa Shoes • Calendario en Vivo • WhatsApp 0424-1995544</p>
         </div>
 
         <div class="user-pill">
@@ -1186,7 +1446,7 @@
     </header>
 
     <main class="app-container">
-      <!-- COLUMNA 1: CALENDARIO + AJUSTES (PERFIL Y RESGUARDO) + FORMULARIO DE CITA -->
+      <!-- COLUMNA 1: CALENDARIO + BOTÓN AJUSTES + FORMULARIO DE CITA -->
       <div>
         <div class="panel">
           <div class="panel-head">
@@ -1280,21 +1540,6 @@
             <div id="freeDaysList" class="busy-days-list"></div>
           </div>
         </div>
-
-        <!-- AGENDA DE CITAS -->
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">🧾 Agenda de Citas</div>
-              <div class="panel-sub">Comprobantes directos a WhatsApp 0424-1995544</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button id="filterMineBtn" type="button" class="btn-secondary">Mis citas</button>
-              <button id="filterAllBtn" type="button" class="btn-secondary">Todas</button>
-            </div>
-          </div>
-          <div id="appointmentsList" class="appt-list"></div>
-        </div>
       </div>
 
       <!-- COLUMNA 2: IA AUTOMÁTICA — VANESSA SHOES -->
@@ -1326,54 +1571,26 @@
         </div>
       </div>
 
-      <!-- COLUMNA 3: RESGUARDO DE SEGURIDAD + REPORTE IA DE REGISTRO -->
+      <!-- COLUMNA 3: AGENDA DE CITAS -->
       <div>
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">🛡️ Resguardo de Seguridad del Usuario</div>
-              <div class="panel-sub">Bóveda privada por cuenta en almacenamiento local</div>
+              <div class="panel-title">🧾 Agenda de Citas</div>
+              <div class="panel-sub">Comprobantes directos a WhatsApp 0424-1995544</div>
             </div>
-            <button id="rotatePinBtn" type="button" class="btn-secondary">Rotar PIN</button>
-          </div>
-
-          <div id="securityVaultBox" class="vault-box"></div>
-
-          <div class="panel-sub"><strong>Bitácora de seguridad de tu cuenta:</strong></div>
-          <div id="securityLogList" class="log-list"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">📊 IA de Reporte de Registro y Spa</div>
-              <div class="panel-sub">Auditoría automática de cuentas, reservas y disponibilidad</div>
-            </div>
-            <button id="refreshAiReportBtn" type="button" class="btn-success">Actualizar IA</button>
-          </div>
-
-          <div class="kpi-strip">
-            <div class="kpi-box">
-              <div id="kpiUsers" class="kpi-num">0</div>
-              <div class="kpi-lbl">Cuentas</div>
-            </div>
-            <div class="kpi-box">
-              <div id="kpiAppts" class="kpi-num">0</div>
-              <div class="kpi-lbl">Citas activas</div>
-            </div>
-            <div class="kpi-box">
-              <div id="kpiBusyDays" class="kpi-num">0</div>
-              <div class="kpi-lbl">Días llenos</div>
+            <div style="display:flex; gap:6px;">
+              <button id="filterMineBtn" type="button" class="btn-secondary">Mis citas</button>
+              <button id="filterAllBtn" type="button" class="btn-secondary">Todas</button>
             </div>
           </div>
-
-          <div id="aiReportOutput" class="ai-report-card"></div>
+          <div id="appointmentsList" class="appt-list"></div>
         </div>
       </div>
     </main>
   </section>
 
-  <!-- ==================== MODAL REPROGRAMAR / AJUSTES PERFIL & RESGUARDO ==================== -->
+  <!-- ==================== MODAL AJUSTES / REPROGRAMAR / ROTAR PIN ==================== -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="panel-head">
@@ -1921,8 +2138,11 @@
       const initialTodayParts = getTodayISO().split("-").map(Number);
       let calViewYear = initialTodayParts[0];
       let calViewMonth = initialTodayParts[1] - 1;
+      let settingsActiveTab = "profile";
+      let modalReturnToSettings = false;
 
       const els = {
+        motionBackgroundLayer: document.getElementById("motionBackgroundLayer"),
         authView: document.getElementById("authView"),
         appView: document.getElementById("appView"),
         tabLogin: document.getElementById("tabLogin"),
@@ -1963,16 +2183,6 @@
         chatForm: document.getElementById("chatForm"),
         chatInput: document.getElementById("chatInput"),
         clearChatBtn: document.getElementById("clearChatBtn"),
-
-        securityVaultBox: document.getElementById("securityVaultBox"),
-        securityLogList: document.getElementById("securityLogList"),
-        rotatePinBtn: document.getElementById("rotatePinBtn"),
-
-        kpiUsers: document.getElementById("kpiUsers"),
-        kpiAppts: document.getElementById("kpiAppts"),
-        kpiBusyDays: document.getElementById("kpiBusyDays"),
-        aiReportOutput: document.getElementById("aiReportOutput"),
-        refreshAiReportBtn: document.getElementById("refreshAiReportBtn"),
 
         modalBackdrop: document.getElementById("modalBackdrop"),
         modalTitle: document.getElementById("modalTitle"),
@@ -2494,8 +2704,6 @@
         selectedSlot = null;
         renderAvailabilityAndSlots();
         renderAppointments();
-        renderSecurityVault();
-        renderAiReport();
       });
 
       function cancelAppointment(apptId) {
@@ -2517,11 +2725,10 @@
 
         renderAvailabilityAndSlots();
         renderAppointments();
-        renderSecurityVault();
-        renderAiReport();
       }
 
       function openRescheduleModal(appt) {
+        modalReturnToSettings = false;
         const todayISO = getTodayISO();
         els.modalTitle.textContent = `Reprogramar: ${appt.sneaker}`;
         const booked = getBookedSlotsForDate(appt.date, appt.id);
@@ -2602,76 +2809,227 @@
           closeModal();
           renderAvailabilityAndSlots();
           renderAppointments();
-          renderSecurityVault();
-          renderAiReport();
         });
       }
 
-      // ==================== AJUSTES: PERFIL COMPLETO + RESGUARDO DE SEGURIDAD ====================
-      function openSettingsAndProfileModal() {
+      function buildAiReportText() {
+        const users = loadUsers();
+        const current = getCurrentUser();
+        const appts = loadAppointments();
+        const overview = getAvailabilityOverview(14);
+
+        const serviceCounts = {};
+        appts.forEach((a) => {
+          serviceCounts[a.service] = (serviceCounts[a.service] || 0) + 1;
+        });
+
+        const topService =
+          Object.entries(serviceCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "Sin reservas aún";
+
+        const baseAuditEvents = users.reduce(
+          (acc, u) => acc + (u.securityVault?.auditLogs?.length || 0),
+          0
+        );
+        const guestAuditEvents = current && current.isGuest ? (current.securityVault?.auditLogs?.length || 0) : 0;
+        const totalAuditEvents = baseAuditEvents + guestAuditEvents;
+
+        const usersListLines = users.map(
+          (u) => `• ${u.name} (${u.email}) — Resguardo ${u.securityVault?.vaultId || "N/A"}`
+        );
+        if (current && current.isGuest) {
+          usersListLines.push(`• ${current.name} [Sesión temporal activa] — Resguardo ${current.securityVault.vaultId}`);
+        }
+
+        const busyNotice = overview.busyDays.length
+          ? `Días 100% ocupados: ${overview.busyDays.map((d) => formatReadableDate(d.date)).join(", ")}.`
+          : "No hay días saturados al 100% en los próximos 14 días.";
+
+        const nextFree = overview.freeDays[0];
+        const freeNotice = nextFree
+          ? `Próxima ventana libre: ${formatReadableDate(nextFree.date)} (${formatTime12h(nextFree.freeSlots[0])} – ${formatTime12h(nextFree.freeSlots[nextFree.freeSlots.length - 1])}).`
+          : "Agenda completa en los próximos 14 días.";
+
+        return {
+          usersCount: users.length,
+          apptsCount: appts.length,
+          busyDaysCount: overview.busyDays.length,
+          text:
+            `🧠 REPORTE IA DE REGISTRO Y SEGURIDAD (${nowFullStamp()} Caracas)\n\n` +
+            `1) Cuentas Registradas (${users.length}):\n${usersListLines.join("\n") || "• Ninguna"}\n\n` +
+            `2) Actividad de Agenda (8:00 AM – 7:00 PM):\n` +
+            `• Citas confirmadas/activas: ${appts.length}\n` +
+            `• WhatsApp de recepción: 0424-1995544\n` +
+            `• Servicio más solicitado: ${topService}\n` +
+            `• ${busyNotice}\n` +
+            `• ${freeNotice}\n\n` +
+            `3) Auditoría de Resguardo:\n` +
+            `• ${totalAuditEvents} eventos registrados en bóvedas de seguridad.`
+        };
+      }
+
+      function openSettingsAndProfileModal(initialTab = settingsActiveTab) {
         const user = getCurrentUser();
         if (!user) return;
+        settingsActiveTab = initialTab;
         const v = user.securityVault || {};
         let draftPhoto = user.photo || "";
 
-        els.modalTitle.textContent = "⚙️ Ajustes — Perfil y Resguardo de Seguridad";
+        els.modalTitle.textContent = "⚙️ Ajustes — Perfil, Resguardo y Reporte IA";
         els.modalBody.innerHTML = `
-          <div class="profile-avatar-row">
-            <div id="modalAvatarPreview" class="profile-avatar-preview">
-              ${draftPhoto ? `<img src="${escapeHTML(draftPhoto)}" alt="" />` : `<span>📷</span>`}
-            </div>
-            <div style="flex:1;">
-              <div style="font-weight:700; font-size:0.92rem; color:var(--volt);">Foto y Nombre del Perfil</div>
-              <div class="panel-sub" style="margin-bottom:8px;">En la agenda superior solo se mostrará tu foto.</div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <label class="btn-secondary" style="cursor:pointer;">
-                  Cambiar foto
-                  <input id="editPhotoInput" type="file" accept="image/*" class="hidden" />
-                </label>
-                <button id="removePhotoBtn" type="button" class="btn-danger">Quitar foto</button>
+          <div class="settings-tabs">
+            <button id="stabProfile" type="button" class="settings-tab-btn ${settingsActiveTab === "profile" ? "active" : ""}">👤 Perfil</button>
+            <button id="stabSecurity" type="button" class="settings-tab-btn ${settingsActiveTab === "security" ? "active" : ""}">🛡️ Resguardo</button>
+            <button id="stabReport" type="button" class="settings-tab-btn ${settingsActiveTab === "report" ? "active" : ""}">📊 Reporte IA</button>
+          </div>
+
+          <!-- PESTAÑA 1: PERFIL -->
+          <div id="spanelProfile" class="${settingsActiveTab === "profile" ? "" : "hidden"}">
+            <div class="profile-avatar-row">
+              <div id="modalAvatarPreview" class="profile-avatar-preview">
+                ${draftPhoto ? `<img src="${escapeHTML(draftPhoto)}" alt="" />` : `<span>📷</span>`}
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.92rem; color:var(--volt);">Foto y Nombre del Perfil</div>
+                <div class="panel-sub" style="margin-bottom:8px;">En la agenda superior solo se mostrará tu foto.</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <label class="btn-secondary" style="cursor:pointer;">
+                    Cambiar foto
+                    <input id="editPhotoInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button id="removePhotoBtn" type="button" class="btn-danger">Quitar foto</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="editProfileName">Nombre guardado</label>
-            <input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" required />
-          </div>
-
-          <div class="row-2">
             <div class="form-group">
-              <label for="editProfilePhone">Teléfono / WhatsApp</label>
-              <input id="editProfilePhone" class="input" type="text" value="${escapeHTML(user.phone || "")}" ${user.isGuest ? "disabled" : ""} />
+              <label for="editProfileName">Nombre guardado</label>
+              <input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" required />
             </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="editProfilePhone">Teléfono / WhatsApp</label>
+                <input id="editProfilePhone" class="input" type="text" value="${escapeHTML(user.phone || "")}" ${user.isGuest ? "disabled" : ""} />
+              </div>
+              <div class="form-group">
+                <label>Correo registrado</label>
+                <input class="input" type="text" value="${escapeHTML(user.email || "")}" disabled />
+              </div>
+            </div>
+
             <div class="form-group">
-              <label>Correo registrado</label>
-              <input class="input" type="text" value="${escapeHTML(user.email || "")}" disabled />
+              <label for="editSecurityQuestion">Pregunta secreta del resguardo</label>
+              <input id="editSecurityQuestion" class="input" type="text" value="${escapeHTML(v.securityQuestion || "")}" ${user.isGuest ? "disabled" : ""} />
+            </div>
+
+            <div id="settingsAlert" class="alert-box hidden"></div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap;">
+              <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
+              <button id="saveSettingsProfileBtn" type="button" class="btn-primary" style="width:auto;">Guardar Perfil y Resguardo</button>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="editSecurityQuestion">Pregunta secreta del resguardo</label>
-            <input id="editSecurityQuestion" class="input" type="text" value="${escapeHTML(v.securityQuestion || "")}" ${user.isGuest ? "disabled" : ""} />
+          <!-- PESTAÑA 2: RESGUARDO DE SEGURIDAD DEL USUARIO -->
+          <div id="spanelSecurity" class="${settingsActiveTab === "security" ? "" : "hidden"}">
+            <div class="panel-head" style="margin-bottom:10px;">
+              <div>
+                <div class="panel-title">🛡️ Resguardo de Seguridad del Usuario</div>
+                <div class="panel-sub">Bóveda privada por cuenta en almacenamiento local</div>
+              </div>
+              <button id="modalRotatePinBtn" type="button" class="btn-secondary">Rotar PIN</button>
+            </div>
+
+            <div class="vault-box">
+              <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
+              <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}${user.isGuest ? " (Invitado)" : " (Demo VIP)"}</span></div>
+              <div class="kv-row"><span class="kv-label">Tipo de acceso</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : escapeHTML(user.email)}</span></div>
+              <div class="kv-row"><span class="kv-label">WhatsApp destino</span><span class="kv-val">0424-1995544</span></div>
+              <div class="kv-row"><span class="kv-label">Dispositivo / Sesión</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
+              <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt || "N/A")}</span></div>
+              <div class="kv-row"><span class="kv-label">Estado de bóveda</span><span class="kv-val" style="color:${user.isGuest ? "var(--volt)" : "var(--success)"};">${user.isGuest ? "● Resguardo Invitado Activo" : "● Protegida (PIN + Hash)"}</span></div>
+            </div>
+
+            <div class="panel-sub"><strong>Bitácora de seguridad de tu cuenta:</strong></div>
+            <div class="log-list">
+              ${
+                (v.auditLogs || []).length
+                  ? (v.auditLogs || [])
+                      .map(
+                        (l) => `
+                          <div class="log-entry">
+                            <div style="color:var(--silver);">${escapeHTML(l.event)}</div>
+                            <div style="color:var(--silver); opacity:0.7; font-size:0.7rem; margin-top:2px;">${escapeHTML(l.time)}</div>
+                          </div>
+                        `
+                      )
+                      .join("")
+                  : `<div class="panel-sub">Sin eventos registrados aún.</div>`
+              }
+            </div>
           </div>
 
-          <div class="vault-box">
-            <div style="font-weight:700; color:var(--volt); margin-bottom:6px;">🛡️ Información Guardada del Resguardo</div>
-            <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
-            <div class="kv-row"><span class="kv-label">Modo de cuenta</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : "Cuenta registrada"}</span></div>
-            <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt || "N/A")}</span></div>
-            <div class="kv-row"><span class="kv-label">Dispositivo / Sesión</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
-            <div class="kv-row"><span class="kv-label">WhatsApp de reservas</span><span class="kv-val">0424-1995544</span></div>
-          </div>
+          <!-- PESTAÑA 3: IA DE REPORTE DE REGISTRO Y SPA -->
+          <div id="spanelReport" class="${settingsActiveTab === "report" ? "" : "hidden"}">
+            <div class="panel-head" style="margin-bottom:10px;">
+              <div>
+                <div class="panel-title">📊 IA de Reporte de Registro y Spa</div>
+                <div class="panel-sub">Auditoría automática de cuentas, reservas y disponibilidad</div>
+              </div>
+              <button id="modalRefreshAiReportBtn" type="button" class="btn-success">Actualizar IA</button>
+            </div>
 
-          <div id="settingsAlert" class="alert-box hidden"></div>
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div id="modalKpiUsers" class="kpi-num">0</div>
+                <div class="kpi-lbl">Cuentas</div>
+              </div>
+              <div class="kpi-box">
+                <div id="modalKpiAppts" class="kpi-num">0</div>
+                <div class="kpi-lbl">Citas activas</div>
+              </div>
+              <div class="kpi-box">
+                <div id="modalKpiBusyDays" class="kpi-num">0</div>
+                <div class="kpi-lbl">Días llenos</div>
+              </div>
+            </div>
 
-          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap;">
-            <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
-            <button id="saveSettingsProfileBtn" type="button" class="btn-primary" style="width:auto;">Guardar Perfil y Resguardo</button>
+            <div id="modalAiReportOutput" class="ai-report-card"></div>
           </div>
         `;
 
         els.modalBackdrop.classList.remove("hidden");
+
+        function syncReportTabView() {
+          const rep = buildAiReportText();
+          const kU = document.getElementById("modalKpiUsers");
+          const kA = document.getElementById("modalKpiAppts");
+          const kB = document.getElementById("modalKpiBusyDays");
+          const out = document.getElementById("modalAiReportOutput");
+          if (kU) kU.textContent = String(rep.usersCount);
+          if (kA) kA.textContent = String(rep.apptsCount);
+          if (kB) kB.textContent = String(rep.busyDaysCount);
+          if (out) out.textContent = rep.text;
+        }
+
+        function setSettingsTab(tabName) {
+          settingsActiveTab = tabName;
+          document.getElementById("stabProfile").classList.toggle("active", tabName === "profile");
+          document.getElementById("stabSecurity").classList.toggle("active", tabName === "security");
+          document.getElementById("stabReport").classList.toggle("active", tabName === "report");
+
+          document.getElementById("spanelProfile").classList.toggle("hidden", tabName !== "profile");
+          document.getElementById("spanelSecurity").classList.toggle("hidden", tabName !== "security");
+          document.getElementById("spanelReport").classList.toggle("hidden", tabName !== "report");
+
+          if (tabName === "report") {
+            syncReportTabView();
+          }
+        }
+
+        document.getElementById("stabProfile").addEventListener("click", () => setSettingsTab("profile"));
+        document.getElementById("stabSecurity").addEventListener("click", () => setSettingsTab("security"));
+        document.getElementById("stabReport").addEventListener("click", () => setSettingsTab("report"));
 
         const previewEl = document.getElementById("modalAvatarPreview");
         const photoInput = document.getElementById("editPhotoInput");
@@ -2730,12 +3088,112 @@
           closeModal();
           renderApp();
         });
+
+        document.getElementById("modalRotatePinBtn").addEventListener("click", () => {
+          openRotatePinModal(true);
+        });
+
+        document.getElementById("modalRefreshAiReportBtn").addEventListener("click", syncReportTabView);
+
+        if (settingsActiveTab === "report") {
+          syncReportTabView();
+        }
       }
 
-      els.openSettingsModalBtn.addEventListener("click", openSettingsAndProfileModal);
-      els.topbarUserPhotoBtn.addEventListener("click", openSettingsAndProfileModal);
+      function openRotatePinModal(returnToSecurityAfter = false) {
+        const user = getCurrentUser();
+        if (!user) return;
+        modalReturnToSettings = returnToSecurityAfter;
+        settingsActiveTab = "security";
+
+        if (user.isGuest) {
+          els.modalTitle.textContent = "Resguardo de Invitado";
+          els.modalBody.innerHTML = `
+            <p class="panel-sub">Estás en <strong>Modo Invitado</strong> (acceso rápido temporal). Si deseas conservar un PIN permanente entre sesiones, crea una cuenta o entra con Demo VIP.</p>
+            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+              <button id="closeGuestPinBtn" type="button" class="btn-primary" style="width:auto;">Entendido</button>
+            </div>
+          `;
+          els.modalBackdrop.classList.remove("hidden");
+          document.getElementById("closeGuestPinBtn").addEventListener("click", () => {
+            if (modalReturnToSettings) {
+              openSettingsAndProfileModal("security");
+            } else {
+              closeModal();
+            }
+          });
+          return;
+        }
+
+        els.modalTitle.textContent = "Rotar PIN del Resguardo de Seguridad";
+        els.modalBody.innerHTML = `
+          <div class="form-group">
+            <label for="currentPinInput">PIN actual</label>
+            <input id="currentPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN vigente" />
+          </div>
+          <div class="form-group">
+            <label for="newPinInput">Nuevo PIN (4 a 6 dígitos)</label>
+            <input id="newPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Nuevo PIN" />
+          </div>
+          <div id="pinModalAlert" class="alert-box hidden"></div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+            <button id="cancelPinBtn" type="button" class="btn-secondary">Cancelar</button>
+            <button id="confirmPinBtn" type="button" class="btn-primary" style="width:auto;">Actualizar PIN</button>
+          </div>
+        `;
+        els.modalBackdrop.classList.remove("hidden");
+
+        document.getElementById("cancelPinBtn").addEventListener("click", () => {
+          if (modalReturnToSettings) {
+            openSettingsAndProfileModal("security");
+          } else {
+            closeModal();
+          }
+        });
+
+        document.getElementById("confirmPinBtn").addEventListener("click", () => {
+          const curPin = document.getElementById("currentPinInput").value.trim();
+          const newPin = document.getElementById("newPinInput").value.trim();
+          const pinAlert = document.getElementById("pinModalAlert");
+
+          if (user.securityVault.pinHash !== hashSecret(curPin)) {
+            pinAlert.textContent = "El PIN actual no coincide.";
+            pinAlert.className = "alert-box alert-error";
+            pinAlert.classList.remove("hidden");
+            return;
+          }
+          if (!/^\d{4,6}$/.test(newPin)) {
+            pinAlert.textContent = "El nuevo PIN debe tener entre 4 y 6 dígitos.";
+            pinAlert.className = "alert-box alert-error";
+            pinAlert.classList.remove("hidden");
+            return;
+          }
+
+          const users = loadUsers();
+          const idx = users.findIndex((u) => u.id === user.id);
+          if (idx !== -1) {
+            users[idx].securityVault.pinHash = hashSecret(newPin);
+            users[idx].securityVault.pinRotatedAt = nowFullStamp();
+            users[idx].securityVault.auditLogs.unshift({
+              time: nowFullStamp(),
+              event: "PIN del resguardo de seguridad rotado correctamente."
+            });
+            saveUsers(users);
+          }
+
+          if (modalReturnToSettings) {
+            openSettingsAndProfileModal("security");
+          } else {
+            closeModal();
+          }
+        });
+      }
+
+      els.openSettingsModalBtn.addEventListener("click", () => openSettingsAndProfileModal(settingsActiveTab));
+      els.topbarUserPhotoBtn.addEventListener("click", () => openSettingsAndProfileModal("profile"));
 
       function closeModal() {
+        modalReturnToSettings = false;
         els.modalBackdrop.classList.add("hidden");
         els.modalBody.innerHTML = "";
       }
@@ -2807,8 +3265,6 @@
             if (!found) return;
             const user = getCurrentUser();
             openWhatsAppForAppointment(found, user);
-            renderSecurityVault();
-            renderAiReport();
           });
         });
 
@@ -2934,8 +3390,6 @@
             els.apptDate.value = targetDate;
             renderAvailabilityAndSlots();
             renderAppointments();
-            renderSecurityVault();
-            renderAiReport();
             return `✅ ¡Listo! Agendé tu cita en NITIDOS SHOES (Vanessa Shoes):\n• Servicio: ${chosenService}\n• Calzado: ${sneakerName}\n• Fecha: ${formatReadableDate(targetDate)}\n• Hora: ${formatTime12h(chosenTime)} (Caracas)\n• WhatsApp destino: 0424-1995544\n\nEnlace directo: ${waInfo.waUrl}`;
           }
           return `No pude completar la reserva: ${created.error}`;
@@ -2970,7 +3424,7 @@
         }
 
         if (/(tiempo|tarda|demora|duracion|duración|seguridad|resguardo|pin|cuenta|invitado|whatsapp|numero|número)/.test(q)) {
-          return `⏱️ Tiempos y Contacto:\n• Duración por par: desde 35 min (Express Clean) hasta 2 horas (Midsole & Restoration).\n• WhatsApp oficial de reservas: 0424-1995544.\n• Seguridad y Modo Invitado: Puedes usar la app de inmediato como Invitado o registrar una cuenta con PIN individual y bitácora propia.`;
+          return `⏱️ Tiempos y Contacto:\n• Duración por par: desde 35 min (Express Clean) hasta 2 horas (Midsole & Restoration).\n• WhatsApp oficial de reservas: 0424-1995544.\n• Seguridad y Modo Invitado: Puedes usar la app de inmediato como Invitado o registrar una cuenta con PIN individual y bitácora propia en Ajustes.`;
         }
 
         return `🤖 ¡Hola! Soy Vanessa Shoes, tu asistente IA de NITIDOS SHOES (Sneaker Care & Spa). Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) con 4 paquetes desde $12 hasta $35 y envío de citas al WhatsApp 0424-1995544.\n\nPuedes preguntarme "¿qué días están ocupados?", "¿cuáles son los precios?", o decirme "Agéndame un Deep Spa & Ozone mañana a las 11:00 para mis Jordan 1".`;
@@ -3016,168 +3470,16 @@
         renderChat();
       });
 
-      function renderSecurityVault() {
-        const user = getCurrentUser();
-        if (!user || !user.securityVault) return;
-        const v = user.securityVault;
-
-        els.securityVaultBox.innerHTML = `
-          <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId)}</span></div>
-          <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}</span></div>
-          <div class="kv-row"><span class="kv-label">Tipo de acceso</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : escapeHTML(user.email)}</span></div>
-          <div class="kv-row"><span class="kv-label">WhatsApp destino</span><span class="kv-val">0424-1995544</span></div>
-          <div class="kv-row"><span class="kv-label">Dispositivo / Sesión</span><span class="kv-val">${escapeHTML(v.lastDevice)}</span></div>
-          <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt)}</span></div>
-          <div class="kv-row"><span class="kv-label">Estado de bóveda</span><span class="kv-val" style="color:${user.isGuest ? "var(--volt)" : "var(--success)"};">${user.isGuest ? "● Resguardo Invitado Activo" : "● Protegida (PIN + Hash)"}</span></div>
-        `;
-
-        const logs = v.auditLogs || [];
-        els.securityLogList.innerHTML = logs.length
-          ? logs
-              .map(
-                (l) => `
-                  <div class="log-entry">
-                    <div style="color:var(--silver);">${escapeHTML(l.event)}</div>
-                    <div style="color:var(--silver); opacity:0.7; font-size:0.7rem; margin-top:2px;">${escapeHTML(l.time)}</div>
-                  </div>
-                `
-              )
-              .join("")
-          : `<div class="panel-sub">Sin eventos registrados aún.</div>`;
+      function setMotionBackgroundVisible(isVisible) {
+        if (!els.motionBackgroundLayer) return;
+        els.motionBackgroundLayer.classList.toggle("hidden", !isVisible);
       }
-
-      els.rotatePinBtn.addEventListener("click", () => {
-        const user = getCurrentUser();
-        if (!user) return;
-
-        if (user.isGuest) {
-          els.modalTitle.textContent = "Resguardo de Invitado";
-          els.modalBody.innerHTML = `
-            <p class="panel-sub">Estás en <strong>Modo Invitado</strong> (acceso rápido temporal). Si deseas conservar un PIN permanente entre sesiones, crea una cuenta o entra con Demo VIP.</p>
-            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-              <button id="closeGuestPinBtn" type="button" class="btn-primary" style="width:auto;">Entendido</button>
-            </div>
-          `;
-          els.modalBackdrop.classList.remove("hidden");
-          document.getElementById("closeGuestPinBtn").addEventListener("click", closeModal);
-          return;
-        }
-
-        els.modalTitle.textContent = "Rotar PIN del Resguardo de Seguridad";
-        els.modalBody.innerHTML = `
-          <div class="form-group">
-            <label for="currentPinInput">PIN actual</label>
-            <input id="currentPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN vigente" />
-          </div>
-          <div class="form-group">
-            <label for="newPinInput">Nuevo PIN (4 a 6 dígitos)</label>
-            <input id="newPinInput" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Nuevo PIN" />
-          </div>
-          <div id="pinModalAlert" class="alert-box hidden"></div>
-          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
-            <button id="cancelPinBtn" type="button" class="btn-secondary">Cancelar</button>
-            <button id="confirmPinBtn" type="button" class="btn-primary" style="width:auto;">Actualizar PIN</button>
-          </div>
-        `;
-        els.modalBackdrop.classList.remove("hidden");
-
-        document.getElementById("cancelPinBtn").addEventListener("click", closeModal);
-        document.getElementById("confirmPinBtn").addEventListener("click", () => {
-          const curPin = document.getElementById("currentPinInput").value.trim();
-          const newPin = document.getElementById("newPinInput").value.trim();
-          const pinAlert = document.getElementById("pinModalAlert");
-
-          if (user.securityVault.pinHash !== hashSecret(curPin)) {
-            pinAlert.textContent = "El PIN actual no coincide.";
-            pinAlert.className = "alert-box alert-error";
-            pinAlert.classList.remove("hidden");
-            return;
-          }
-          if (!/^\d{4,6}$/.test(newPin)) {
-            pinAlert.textContent = "El nuevo PIN debe tener entre 4 y 6 dígitos.";
-            pinAlert.className = "alert-box alert-error";
-            pinAlert.classList.remove("hidden");
-            return;
-          }
-
-          const users = loadUsers();
-          const idx = users.findIndex((u) => u.id === user.id);
-          if (idx !== -1) {
-            users[idx].securityVault.pinHash = hashSecret(newPin);
-            users[idx].securityVault.pinRotatedAt = nowFullStamp();
-            users[idx].securityVault.auditLogs.unshift({
-              time: nowFullStamp(),
-              event: "PIN del resguardo de seguridad rotado correctamente."
-            });
-            saveUsers(users);
-          }
-
-          closeModal();
-          renderSecurityVault();
-          renderAiReport();
-        });
-      });
-
-      function renderAiReport() {
-        const users = loadUsers();
-        const current = getCurrentUser();
-        const appts = loadAppointments();
-        const overview = getAvailabilityOverview(14);
-
-        els.kpiUsers.textContent = String(users.length);
-        els.kpiAppts.textContent = String(appts.length);
-        els.kpiBusyDays.textContent = String(overview.busyDays.length);
-
-        const serviceCounts = {};
-        appts.forEach((a) => {
-          serviceCounts[a.service] = (serviceCounts[a.service] || 0) + 1;
-        });
-
-        const topService =
-          Object.entries(serviceCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "Sin reservas aún";
-
-        const baseAuditEvents = users.reduce(
-          (acc, u) => acc + (u.securityVault?.auditLogs?.length || 0),
-          0
-        );
-        const guestAuditEvents = current && current.isGuest ? (current.securityVault?.auditLogs?.length || 0) : 0;
-        const totalAuditEvents = baseAuditEvents + guestAuditEvents;
-
-        const usersListLines = users.map(
-          (u) => `• ${u.name} (${u.email}) — Resguardo ${u.securityVault?.vaultId || "N/A"}`
-        );
-        if (current && current.isGuest) {
-          usersListLines.push(`• ${current.name} [Sesión temporal activa] — Resguardo ${current.securityVault.vaultId}`);
-        }
-
-        const busyNotice = overview.busyDays.length
-          ? `Días 100% ocupados: ${overview.busyDays.map((d) => formatReadableDate(d.date)).join(", ")}.`
-          : "No hay días saturados al 100% en los próximos 14 días.";
-
-        const nextFree = overview.freeDays[0];
-        const freeNotice = nextFree
-          ? `Próxima ventana libre: ${formatReadableDate(nextFree.date)} (${formatTime12h(nextFree.freeSlots[0])} – ${formatTime12h(nextFree.freeSlots[nextFree.freeSlots.length - 1])}).`
-          : "Agenda completa en los próximos 14 días.";
-
-        els.aiReportOutput.textContent =
-          `🧠 REPORTE IA DE REGISTRO Y SEGURIDAD (${nowFullStamp()} Caracas)\n\n` +
-          `1) Cuentas Registradas (${users.length}):\n${usersListLines.join("\n") || "• Ninguna"}\n\n` +
-          `2) Actividad de Agenda (8:00 AM – 7:00 PM):\n` +
-          `• Citas confirmadas/activas: ${appts.length}\n` +
-          `• WhatsApp de recepción: 0424-1995544\n` +
-          `• Servicio más solicitado: ${topService}\n` +
-          `• ${busyNotice}\n` +
-          `• ${freeNotice}\n\n` +
-          `3) Auditoría de Resguardo:\n` +
-          `• ${totalAuditEvents} eventos registrados en bóvedas de seguridad.`;
-      }
-
-      els.refreshAiReportBtn.addEventListener("click", renderAiReport);
 
       function renderAuth() {
         stopCaracasClock();
         els.appView.classList.add("hidden");
         els.authView.classList.remove("hidden");
+        setMotionBackgroundVisible(true);
         updateAuthMetaBadge();
       }
 
@@ -3188,6 +3490,7 @@
           return;
         }
 
+        setMotionBackgroundVisible(false);
         els.authView.classList.add("hidden");
         els.appView.classList.remove("hidden");
         renderTopbarUserPhotoOnly(user);
@@ -3196,8 +3499,6 @@
         renderAvailabilityAndSlots();
         renderAppointments();
         renderChat();
-        renderSecurityVault();
-        renderAiReport();
       }
 
       seedInitialDataIfNeeded();
