@@ -280,6 +280,24 @@
       border-color: var(--silver);
     }
 
+    .btn-settings {
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: rgba(226, 255, 4, 0.14);
+      border: 1px solid var(--volt);
+      color: var(--volt);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-settings:hover {
+      background: var(--volt);
+      color: #161a1d;
+    }
+
     .btn-danger {
       padding: 8px 12px;
       border-radius: 10px;
@@ -412,14 +430,32 @@
       flex-wrap: wrap;
     }
 
-    .user-chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(215, 216, 223, 0.12);
-      border: 1px solid var(--border);
-      color: var(--silver);
-      font-size: 0.82rem;
-      font-weight: 600;
+    /* SOLO LA FOTO DEL USUARIO EN LA INTERFAZ DE AGENDA */
+    .user-photo-only {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--volt);
+      background: var(--slate);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .user-photo-only img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-photo-fallback {
+      font-size: 1.05rem;
+      line-height: 1;
+      color: var(--volt);
     }
 
     .clock-chip {
@@ -431,12 +467,6 @@
       font-size: 0.8rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-    }
-
-    .guest-chip {
-      border-color: var(--volt);
-      background: rgba(226, 255, 4, 0.16);
-      color: var(--volt);
     }
 
     .app-container {
@@ -926,26 +956,61 @@
       color: var(--silver);
     }
 
-    /* ==================== MODAL ==================== */
+    /* ==================== MODAL & PERFIL EN AJUSTES ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 24, 28, 0.82);
+      background: rgba(20, 24, 28, 0.84);
       backdrop-filter: blur(6px);
       display: grid;
       place-items: center;
       padding: 16px;
       z-index: 50;
+      overflow-y: auto;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
       box-shadow: var(--shadow);
+    }
+
+    .profile-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(25, 30, 35, 0.82);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--volt);
+      background: var(--slate);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.6rem;
+      color: var(--volt);
+    }
+
+    .profile-avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     @media (max-width: 1180px) {
@@ -1049,6 +1114,10 @@
           <label for="regName">Nombre completo</label>
           <input id="regName" class="input" type="text" placeholder="Ej. Alejandro Rivas" required />
         </div>
+        <div class="form-group">
+          <label for="regPhoto">Foto de perfil (opcional)</label>
+          <input id="regPhoto" class="input" type="file" accept="image/*" />
+        </div>
         <div class="row-2">
           <div class="form-group">
             <label for="regEmail">Correo electrónico</label>
@@ -1110,15 +1179,14 @@
 
         <div class="user-pill">
           <span id="headerCaracasClock" class="clock-chip">🇻🇪 Caracas --:--:--</span>
-          <span id="currentUserChip" class="user-chip"></span>
-          <button id="openSecurityModalBtn" type="button" class="btn-secondary">🛡️ Resguardo</button>
+          <button id="topbarUserPhotoBtn" type="button" class="user-photo-only" aria-label="Foto de perfil" title="Foto de perfil"></button>
           <button id="logoutBtn" type="button" class="btn-danger">Cerrar sesión</button>
         </div>
       </div>
     </header>
 
     <main class="app-container">
-      <!-- COLUMNA 1: CALENDARIO + DISPONIBILIDAD + FORMULARIO DE CITA -->
+      <!-- COLUMNA 1: CALENDARIO + AJUSTES (PERFIL Y RESGUARDO) + FORMULARIO DE CITA -->
       <div>
         <div class="panel">
           <div class="panel-head">
@@ -1126,6 +1194,7 @@
               <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
               <div class="panel-sub">Los números marcados indican días con horas ya asignadas</div>
             </div>
+            <button id="openSettingsModalBtn" type="button" class="btn-settings">⚙️ Ajustes</button>
           </div>
 
           <div class="caracas-clock-bar">
@@ -1304,11 +1373,11 @@
     </main>
   </section>
 
-  <!-- ==================== MODAL REPROGRAMAR / DETALLES DE RESGUARDO ==================== -->
+  <!-- ==================== MODAL REPROGRAMAR / AJUSTES PERFIL & RESGUARDO ==================== -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="panel-head">
-        <div id="modalTitle" class="panel-title">Reprogramar cita</div>
+        <div id="modalTitle" class="panel-title">Ajustes</div>
         <button id="closeModalBtn" type="button" class="btn-secondary">✕</button>
       </div>
       <div id="modalBody"></div>
@@ -1486,6 +1555,27 @@
           .replace(/'/g, "&#39;");
       }
 
+      function readImageFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          if (!file) {
+            resolve("");
+            return;
+          }
+          if (!file.type.startsWith("image/")) {
+            reject(new Error("Selecciona un archivo de imagen válido."));
+            return;
+          }
+          if (file.size > 2.5 * 1024 * 1024) {
+            reject(new Error("La imagen no debe superar los 2.5 MB."));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+          reader.readAsDataURL(file);
+        });
+      }
+
       function buildWhatsAppUrl(appt, user) {
         const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
         const message = [
@@ -1594,7 +1684,8 @@
         const guest = {
           id: `usr-guest-${Date.now()}`,
           isGuest: true,
-          name: "Invitado (Por ahora)",
+          name: "Invitado",
+          photo: "",
           email: "invitado@temporal.local",
           phone: "Modo rápido temporal",
           securityVault: {
@@ -1631,7 +1722,8 @@
         if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
           const demoUser = {
             id: "usr-demo-01",
-            name: "Camila Mendoza (Demo VIP)",
+            name: "Camila Mendoza",
+            photo: "",
             email: "demo@nitidosshoes.com",
             phone: "+58 414-5550199",
             passwordHash: hashSecret("nitidos123"),
@@ -1664,7 +1756,7 @@
           const fullDayAppts = TIME_SLOTS.map((slot, idx) => ({
             id: `apt-seed-${idx + 1}`,
             userId: "usr-demo-01",
-            userName: "Camila Mendoza (Demo VIP)",
+            userName: "Camila Mendoza",
             date: tomorrow,
             time: slot,
             service: SERVICES_CATALOG[idx % SERVICES_CATALOG.length].name,
@@ -1678,7 +1770,7 @@
             {
               id: "apt-seed-today-1",
               userId: "usr-demo-01",
-              userName: "Camila Mendoza (Demo VIP)",
+              userName: "Camila Mendoza",
               date: today,
               time: "14:00",
               service: "Deep Spa & Ozone ($22)",
@@ -1690,7 +1782,7 @@
             {
               id: "apt-seed-day2-1",
               userId: "usr-demo-01",
-              userName: "Camila Mendoza (Demo VIP)",
+              userName: "Camila Mendoza",
               date: dayAfter,
               time: "10:00",
               service: "Express Clean ($12)",
@@ -1753,6 +1845,54 @@
         return loadUsers().find((u) => u.id === id) || null;
       }
 
+      function updateCurrentUserProfile({ name, photo, phone, securityQuestion }, logMessage) {
+        const current = getCurrentUser();
+        if (!current) return null;
+
+        if (current.isGuest) {
+          if (typeof name === "string" && name.trim()) current.name = name.trim();
+          if (typeof photo === "string") current.photo = photo;
+          if (typeof phone === "string" && phone.trim()) current.phone = phone.trim();
+          if (logMessage) {
+            current.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
+            current.securityVault.auditLogs = current.securityVault.auditLogs.slice(0, 25);
+          }
+          saveGuestSession(current);
+          return current;
+        }
+
+        const users = loadUsers();
+        const idx = users.findIndex((u) => u.id === current.id);
+        if (idx === -1) return null;
+
+        const oldName = users[idx].name;
+        if (typeof name === "string" && name.trim()) users[idx].name = name.trim();
+        if (typeof photo === "string") users[idx].photo = photo;
+        if (typeof phone === "string" && phone.trim()) users[idx].phone = phone.trim();
+        if (typeof securityQuestion === "string" && securityQuestion.trim()) {
+          users[idx].securityVault.securityQuestion = securityQuestion.trim();
+        }
+        if (logMessage) {
+          users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
+          users[idx].securityVault.auditLogs = users[idx].securityVault.auditLogs.slice(0, 25);
+        }
+        saveUsers(users);
+
+        if (users[idx].name !== oldName) {
+          const appts = loadAppointments();
+          let changed = false;
+          for (const a of appts) {
+            if (a.userId === users[idx].id) {
+              a.userName = users[idx].name;
+              changed = true;
+            }
+          }
+          if (changed) saveAppointments(appts);
+        }
+
+        return users[idx];
+      }
+
       function appendUserSecurityLog(userId, message) {
         const guest = getCurrentUser();
         if (guest && guest.isGuest && guest.id === userId) {
@@ -1794,9 +1934,9 @@
         authCountBadge: document.getElementById("authCountBadge"),
         authAlert: document.getElementById("authAlert"),
 
-        currentUserChip: document.getElementById("currentUserChip"),
+        topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
+        openSettingsModalBtn: document.getElementById("openSettingsModalBtn"),
         logoutBtn: document.getElementById("logoutBtn"),
-        openSecurityModalBtn: document.getElementById("openSecurityModalBtn"),
 
         calPrevBtn: document.getElementById("calPrevBtn"),
         calNextBtn: document.getElementById("calNextBtn"),
@@ -1839,6 +1979,15 @@
         modalBody: document.getElementById("modalBody"),
         closeModalBtn: document.getElementById("closeModalBtn")
       };
+
+      function renderTopbarUserPhotoOnly(user) {
+        if (!els.topbarUserPhotoBtn) return;
+        if (user && user.photo) {
+          els.topbarUserPhotoBtn.innerHTML = `<img src="${escapeHTML(user.photo)}" alt="" />`;
+        } else {
+          els.topbarUserPhotoBtn.innerHTML = `<span class="user-photo-fallback">📷</span>`;
+        }
+      }
 
       function showAuthAlert(msg, isError = true) {
         els.authAlert.textContent = msg;
@@ -1960,11 +2109,12 @@
         renderApp();
       });
 
-      els.registerForm.addEventListener("submit", (e) => {
+      els.registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAuthAlert();
 
         const name = document.getElementById("regName").value.trim();
+        const photoFile = document.getElementById("regPhoto").files?.[0] || null;
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const phone = document.getElementById("regPhone").value.trim();
         const password = document.getElementById("regPassword").value;
@@ -1983,9 +2133,18 @@
           return;
         }
 
+        let photoDataUrl = "";
+        try {
+          photoDataUrl = await readImageFileAsDataUrl(photoFile);
+        } catch (err) {
+          showAuthAlert(err.message || "No se pudo cargar la foto de perfil.");
+          return;
+        }
+
         const newUser = {
           id: `usr-${Date.now()}`,
           name,
+          photo: photoDataUrl,
           email,
           phone,
           passwordHash: hashSecret(password),
@@ -2448,6 +2607,134 @@
         });
       }
 
+      // ==================== AJUSTES: PERFIL COMPLETO + RESGUARDO DE SEGURIDAD ====================
+      function openSettingsAndProfileModal() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const v = user.securityVault || {};
+        let draftPhoto = user.photo || "";
+
+        els.modalTitle.textContent = "⚙️ Ajustes — Perfil y Resguardo de Seguridad";
+        els.modalBody.innerHTML = `
+          <div class="profile-avatar-row">
+            <div id="modalAvatarPreview" class="profile-avatar-preview">
+              ${draftPhoto ? `<img src="${escapeHTML(draftPhoto)}" alt="" />` : `<span>📷</span>`}
+            </div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:0.92rem; color:var(--volt);">Foto y Nombre del Perfil</div>
+              <div class="panel-sub" style="margin-bottom:8px;">En la agenda superior solo se mostrará tu foto.</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn-secondary" style="cursor:pointer;">
+                  Cambiar foto
+                  <input id="editPhotoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="removePhotoBtn" type="button" class="btn-danger">Quitar foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editProfileName">Nombre guardado</label>
+            <input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" required />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="editProfilePhone">Teléfono / WhatsApp</label>
+              <input id="editProfilePhone" class="input" type="text" value="${escapeHTML(user.phone || "")}" ${user.isGuest ? "disabled" : ""} />
+            </div>
+            <div class="form-group">
+              <label>Correo registrado</label>
+              <input class="input" type="text" value="${escapeHTML(user.email || "")}" disabled />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editSecurityQuestion">Pregunta secreta del resguardo</label>
+            <input id="editSecurityQuestion" class="input" type="text" value="${escapeHTML(v.securityQuestion || "")}" ${user.isGuest ? "disabled" : ""} />
+          </div>
+
+          <div class="vault-box">
+            <div style="font-weight:700; color:var(--volt); margin-bottom:6px;">🛡️ Información Guardada del Resguardo</div>
+            <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
+            <div class="kv-row"><span class="kv-label">Modo de cuenta</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : "Cuenta registrada"}</span></div>
+            <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt || "N/A")}</span></div>
+            <div class="kv-row"><span class="kv-label">Dispositivo / Sesión</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
+            <div class="kv-row"><span class="kv-label">WhatsApp de reservas</span><span class="kv-val">0424-1995544</span></div>
+          </div>
+
+          <div id="settingsAlert" class="alert-box hidden"></div>
+
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap;">
+            <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
+            <button id="saveSettingsProfileBtn" type="button" class="btn-primary" style="width:auto;">Guardar Perfil y Resguardo</button>
+          </div>
+        `;
+
+        els.modalBackdrop.classList.remove("hidden");
+
+        const previewEl = document.getElementById("modalAvatarPreview");
+        const photoInput = document.getElementById("editPhotoInput");
+        const removePhotoBtn = document.getElementById("removePhotoBtn");
+        const settingsAlert = document.getElementById("settingsAlert");
+
+        function updatePreview() {
+          previewEl.innerHTML = draftPhoto
+            ? `<img src="${escapeHTML(draftPhoto)}" alt="" />`
+            : `<span>📷</span>`;
+        }
+
+        photoInput.addEventListener("change", async () => {
+          const f = photoInput.files?.[0];
+          if (!f) return;
+          try {
+            draftPhoto = await readImageFileAsDataUrl(f);
+            updatePreview();
+            settingsAlert.classList.add("hidden");
+          } catch (err) {
+            settingsAlert.textContent = err.message || "Error al cargar la imagen.";
+            settingsAlert.className = "alert-box alert-error";
+            settingsAlert.classList.remove("hidden");
+          }
+        });
+
+        removePhotoBtn.addEventListener("click", () => {
+          draftPhoto = "";
+          if (photoInput) photoInput.value = "";
+          updatePreview();
+        });
+
+        document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+        document.getElementById("saveSettingsProfileBtn").addEventListener("click", () => {
+          const newName = document.getElementById("editProfileName").value.trim();
+          const newPhone = document.getElementById("editProfilePhone").value.trim();
+          const newQuestion = document.getElementById("editSecurityQuestion").value.trim();
+
+          if (!newName) {
+            settingsAlert.textContent = "El nombre del perfil no puede estar vacío.";
+            settingsAlert.className = "alert-box alert-error";
+            settingsAlert.classList.remove("hidden");
+            return;
+          }
+
+          updateCurrentUserProfile(
+            {
+              name: newName,
+              photo: draftPhoto,
+              phone: user.isGuest ? undefined : newPhone,
+              securityQuestion: user.isGuest ? undefined : newQuestion
+            },
+            "Perfil (nombre/foto/datos) actualizado desde Ajustes."
+          );
+
+          closeModal();
+          renderApp();
+        });
+      }
+
+      els.openSettingsModalBtn.addEventListener("click", openSettingsAndProfileModal);
+      els.topbarUserPhotoBtn.addEventListener("click", openSettingsAndProfileModal);
+
       function closeModal() {
         els.modalBackdrop.classList.add("hidden");
         els.modalBody.innerHTML = "";
@@ -2831,29 +3118,6 @@
         });
       });
 
-      els.openSecurityModalBtn.addEventListener("click", () => {
-        const user = getCurrentUser();
-        if (!user) return;
-        const v = user.securityVault;
-        els.modalTitle.textContent = "Ficha de Resguardo — NITIDOS SHOES";
-        els.modalBody.innerHTML = `
-          <div class="vault-box">
-            <div class="kv-row"><span class="kv-label">ID Bóveda</span><span class="kv-val">${escapeHTML(v.vaultId)}</span></div>
-            <div class="kv-row"><span class="kv-label">Modo</span><span class="kv-val">${user.isGuest ? "Invitado temporal" : "Cuenta registrada"}</span></div>
-            <div class="kv-row"><span class="kv-label">WhatsApp destino</span><span class="kv-val">0424-1995544</span></div>
-            <div class="kv-row"><span class="kv-label">Pregunta de resguardo</span><span class="kv-val">${escapeHTML(v.securityQuestion || "Configurada")}</span></div>
-            <div class="kv-row"><span class="kv-label">Último dispositivo</span><span class="kv-val">${escapeHTML(v.lastDevice)}</span></div>
-            <div class="kv-row"><span class="kv-label">Intentos fallidos</span><span class="kv-val">${Number(v.failedAttempts || 0)}</span></div>
-          </div>
-          <p class="panel-sub">Cada sesión mantiene un resguardo y bitácora de eventos para auditoría y control.</p>
-          <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-            <button id="okSecBtn" type="button" class="btn-primary" style="width:auto;">Entendido</button>
-          </div>
-        `;
-        els.modalBackdrop.classList.remove("hidden");
-        document.getElementById("okSecBtn").addEventListener("click", closeModal);
-      });
-
       function renderAiReport() {
         const users = loadUsers();
         const current = getCurrentUser();
@@ -2926,10 +3190,7 @@
 
         els.authView.classList.add("hidden");
         els.appView.classList.remove("hidden");
-        els.currentUserChip.classList.toggle("guest-chip", Boolean(user.isGuest));
-        els.currentUserChip.textContent = user.isGuest
-          ? `👋 ${user.name} • 🛡️ ${user.securityVault.vaultId}`
-          : `👤 ${user.name} • 🛡️ ${user.securityVault.vaultId}`;
+        renderTopbarUserPhotoOnly(user);
 
         startCaracasClock();
         renderAvailabilityAndSlots();
