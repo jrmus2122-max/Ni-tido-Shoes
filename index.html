@@ -172,18 +172,6 @@
     }
 
     /* ==================== LOGO NITIDO ==================== */
-    .nitido-hero-logo {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 18px;
-      border-radius: 18px;
-      background: rgba(25, 30, 35, 0.88);
-      border: 1px solid rgba(226, 255, 4, 0.35);
-      box-shadow: 0 12px 30px rgba(10, 13, 16, 0.45);
-    }
-
     .nitido-topbar-logo {
       display: inline-flex;
       align-items: center;
@@ -206,10 +194,6 @@
       color: #f4f5f8;
     }
 
-    .nitido-hero-logo .nitido-wordmark {
-      font-size: 1.55rem;
-    }
-
     .nitido-topbar-logo .nitido-wordmark {
       font-size: 1.02rem;
     }
@@ -218,11 +202,6 @@
       font-weight: 700;
       color: var(--volt);
       letter-spacing: 0.02em;
-    }
-
-    .nitido-hero-logo .nitido-submark {
-      font-size: 0.82rem;
-      margin-top: 3px;
     }
 
     .nitido-topbar-logo .nitido-submark {
@@ -235,107 +214,17 @@
       position: relative;
       z-index: 2;
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: 28px;
       max-width: 1280px;
       margin: 0 auto;
-      align-items: center;
-    }
-
-    .brand-hero {
-      padding: 36px;
-      border-radius: 26px;
-      background: linear-gradient(155deg, rgba(52, 60, 66, 0.88), rgba(37, 43, 49, 0.82));
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .brand-hero::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      right: -80px;
-      bottom: -80px;
-      background: radial-gradient(circle, rgba(36, 63, 247, 0.34), transparent 70%);
-      pointer-events: none;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--volt);
-      border: 1px solid var(--volt);
-      color: #161a1d;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .brand-title {
-      margin-top: 14px;
-      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-    }
-
-    .brand-title span {
-      background: linear-gradient(90deg, var(--volt), #7d91ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .slogan {
-      margin-top: 8px;
-      font-size: 1.02rem;
-      color: var(--silver);
-      font-weight: 600;
-    }
-
-    .hero-desc {
-      margin-top: 14px;
-      color: var(--silver);
-      opacity: 0.92;
-      max-width: 58ch;
-      font-size: 0.96rem;
-    }
-
-    .hero-grid {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .hero-feat {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(30, 36, 41, 0.72);
-      border: 1px solid var(--border);
-    }
-
-    .hero-feat strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-      color: var(--volt);
-    }
-
-    .hero-feat p {
-      font-size: 0.82rem;
-      color: var(--silver);
     }
 
     .auth-card {
+      width: 100%;
+      max-width: 520px;
       background: rgba(52, 60, 66, 0.88);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -694,7 +583,7 @@
       color: var(--silver);
     }
 
-    /* ==================== CALENDARIO MENSUAL INTERACTIVO ==================== */
+    /* ==================== CALENDARIO MENSUAL INTERACTIVO CENTRADO ==================== */
     .caracas-clock-bar {
       display: flex;
       align-items: center;
@@ -715,11 +604,13 @@
     }
 
     .calendar-card {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 14px;
       padding: 12px;
       border-radius: 14px;
       background: rgba(25, 30, 35, 0.78);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
     }
 
     .calendar-header {
@@ -734,6 +625,7 @@
       font-weight: 700;
       text-transform: capitalize;
       color: var(--silver);
+      text-align: center;
     }
 
     .cal-nav-btn {
@@ -830,6 +722,7 @@
     .cal-legend {
       margin-top: 10px;
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
       font-size: 0.72rem;
@@ -847,6 +740,97 @@
       height: 10px;
       border-radius: 3px;
       display: inline-block;
+    }
+
+    /* ==================== BOTÓN / SELECTOR CANTIDAD DE ZAPATOS ==================== */
+    .shoe-qty-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(25, 30, 35, 0.82);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .shoe-qty-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .shoe-qty-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--silver);
+    }
+
+    .shoe-qty-total {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--volt);
+    }
+
+    .shoe-qty-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .qty-step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--slate);
+      border: 1px solid var(--border);
+      color: var(--volt);
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-step-btn:hover {
+      border-color: var(--volt);
+      background: rgba(36, 63, 247, 0.4);
+    }
+
+    .qty-main-btn {
+      padding: 8px 16px;
+      border-radius: 11px;
+      background: var(--royal);
+      border: 1px solid var(--volt);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      min-width: 148px;
+      text-align: center;
+    }
+
+    .qty-quick-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qty-chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--slate);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .qty-chip-btn.active,
+    .qty-chip-btn:hover {
+      border-color: var(--volt);
+      color: var(--volt);
     }
 
     /* ==================== AVAILABILITY & SMART NOTIFICATIONS ==================== */
@@ -1205,14 +1189,13 @@
 
     @media (max-width: 860px) {
       .auth-shell {
-        grid-template-columns: 1fr;
         padding: 16px;
       }
       .app-container {
         grid-template-columns: 1fr;
         padding: 14px;
       }
-      .row-2, .hero-grid {
+      .row-2 {
         grid-template-columns: 1fr;
       }
       .slots-grid {
@@ -1294,49 +1277,6 @@
 
   <!-- ==================== PORTAL DE INICIO DE SESIÓN / REGISTRO ==================== -->
   <section id="authView" class="auth-shell">
-    <div class="brand-hero">
-      <span class="badge">✦ ASISTENTE INTELIGENTE DE AGENDA</span>
-
-      <div class="nitido-hero-logo" aria-label="Nítido Sneaker Care & Spa">
-        <svg width="56" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" />
-          <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="85" cy="40" r="8.5" fill="#243FF7" />
-        </svg>
-        <div class="nitido-brand-text">
-          <span class="nitido-wordmark">Nítido</span>
-          <span class="nitido-submark">Sneaker Care &amp; Spa</span>
-        </div>
-      </div>
-
-      <h2 class="brand-title">NITIDOS <span>SHOES</span></h2>
-      <p class="slogan">Sneaker Care &amp; Spa</p>
-      <p class="hero-desc">
-        Limpieza profunda, restauración de suelas, desodorización con ozono y protección hidrofóbica para tus sneakers.
-        Agenda tu cita en segundos con nuestra asistente IA <strong>Vanessa Shoes</strong>, consulta el calendario con los días ya asignados y protege tu cuenta con resguardo individual de seguridad.
-      </p>
-
-      <div class="hero-grid">
-        <div class="hero-feat">
-          <strong>🤖 IA Automática — Vanessa Shoes</strong>
-          <p>Responde precios, tiempos, materiales (gamuza, cuero, mesh, nubuck) y agenda al instante de 8:00 AM a 7:00 PM.</p>
-        </div>
-        <div class="hero-feat">
-          <strong>📅 Calendario Hora Caracas (UTC-4)</strong>
-          <p>Días marcados automáticamente cuando ya tienen horas asignadas para visibilidad de todos los usuarios.</p>
-        </div>
-        <div class="hero-feat">
-          <strong>🛡️ Resguardo de Seguridad Individual</strong>
-          <p>Cada usuario cuenta con PIN personal, huella de sesión, rotación de PIN y bitácora propia en Ajustes.</p>
-        </div>
-        <div class="hero-feat">
-          <strong>📊 Reporte IA de Registro</strong>
-          <p>Auditoría automática de cuentas, reservas y disponibilidad accesible desde el menú de Ajustes.</p>
-        </div>
-      </div>
-    </div>
-
     <div class="auth-card">
       <div class="tabs">
         <button id="tabLogin" class="tab-btn active" type="button">Iniciar Sesión</button>
@@ -1462,7 +1402,7 @@
             <strong id="agendaCaracasClock">--/--/---- --:--:--</strong>
           </div>
 
-          <!-- CALENDARIO MENSUAL INTERACTIVO -->
+          <!-- CALENDARIO MENSUAL INTERACTIVO CENTRADO -->
           <div class="calendar-card">
             <div class="calendar-header">
               <button id="calPrevBtn" type="button" class="cal-nav-btn" aria-label="Mes anterior">◀</button>
@@ -1486,6 +1426,26 @@
             </div>
           </div>
 
+          <!-- BOTÓN / SELECTOR DE CANTIDAD DE ZAPATOS A LAVAR -->
+          <div class="shoe-qty-box">
+            <div class="shoe-qty-top">
+              <span class="shoe-qty-label">👟 Cantidad de zapatos a lavar</span>
+              <span id="shoeQtyTotalBadge" class="shoe-qty-total">Total estimado: $12</span>
+            </div>
+            <div class="shoe-qty-controls">
+              <button id="shoeQtyMinusBtn" type="button" class="qty-step-btn" aria-label="Disminuir cantidad">−</button>
+              <button id="shoeQtyCycleBtn" type="button" class="qty-main-btn" title="Clic para cambiar cantidad">1 par de zapatos</button>
+              <button id="shoeQtyPlusBtn" type="button" class="qty-step-btn" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <div class="qty-quick-row" id="shoeQtyQuickRow">
+              <button type="button" class="qty-chip-btn active" data-qty="1">1 par</button>
+              <button type="button" class="qty-chip-btn" data-qty="2">2 pares</button>
+              <button type="button" class="qty-chip-btn" data-qty="3">3 pares</button>
+              <button type="button" class="qty-chip-btn" data-qty="4">4 pares</button>
+              <button type="button" class="qty-chip-btn" data-qty="5">5 pares</button>
+            </div>
+          </div>
+
           <div id="dateNotificationBox" class="avail-banner"></div>
 
           <div class="row-2">
@@ -1494,7 +1454,7 @@
               <input id="apptDate" class="input" type="date" />
             </div>
             <div class="form-group">
-              <label for="apptService">Servicio / Paquete</label>
+              <label for="apptService">Servicio / Paquete (por par)</label>
               <select id="apptService" class="select">
                 <option value="Express Clean ($12)" data-price="12">Express Clean — $12 (35 min)</option>
                 <option value="Deep Spa & Ozone ($22)" data-price="22">Deep Spa &amp; Ozone — $22 (75 min)</option>
@@ -1607,6 +1567,7 @@
 
       const CARACAS_TZ = "America/Caracas";
       const SHOP_WHATSAPP_NUMBER = "584241995544";
+      const MAX_SHOE_PAIRS = 10;
 
       const STORAGE_KEYS = {
         USERS: "nitidos_shoes_users_v1",
@@ -1772,6 +1733,18 @@
           .replace(/'/g, "&#39;");
       }
 
+      function getServiceUnitPrice(serviceName) {
+        const found = SERVICES_CATALOG.find((s) => s.name === serviceName);
+        if (found) return found.price;
+        const m = String(serviceName || "").match(/\$(\d+)/);
+        return m ? Number(m[1]) : 12;
+      }
+
+      function formatPairsLabel(qty) {
+        const n = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(qty) || 1));
+        return n === 1 ? "1 par de zapatos" : `${n} pares de zapatos`;
+      }
+
       function readImageFileAsDataUrl(file) {
         return new Promise((resolve, reject) => {
           if (!file) {
@@ -1795,13 +1768,16 @@
 
       function buildWhatsAppUrl(appt, user) {
         const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
+        const shoeCount = appt.shoeCount || 1;
+        const totalEst = appt.estimatedTotal || shoeCount * getServiceUnitPrice(appt.service);
         const message = [
           "👟 *NUEVA CITA — NITIDOS SHOES (Sneaker Care & Spa)*",
           `📌 *Estado:* ${appt.status}`,
           `👤 *Cliente:* ${appt.userName}`,
           `📞 *Teléfono cliente:* ${userPhone}`,
           `👞 *Calzado:* ${appt.sneaker} (${appt.material})`,
-          `✨ *Servicio:* ${appt.service}`,
+          `👟 *Cantidad a lavar:* ${formatPairsLabel(shoeCount)}`,
+          `✨ *Servicio:* ${appt.service} — *Total est.:* $${totalEst}`,
           `📅 *Fecha:* ${formatReadableDate(appt.date)}`,
           `🕒 *Hora (Caracas):* ${formatTime12h(appt.time)}`,
           `📝 *Nota:* ${appt.notes || "Sin notas extra"}`
@@ -1816,7 +1792,7 @@
         if (user) {
           appendUserSecurityLog(
             user.id,
-            `Comprobante de cita (${appt.sneaker}, ${formatReadableDate(appt.date)} ${formatTime12h(appt.time)}) enviado a WhatsApp 0424-1995544.`
+            `Comprobante de cita (${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}, ${formatReadableDate(appt.date)} ${formatTime12h(appt.time)}) enviado a WhatsApp 0424-1995544.`
           );
         }
         return { waUrl, opened: Boolean(win) };
@@ -1977,6 +1953,8 @@
             date: tomorrow,
             time: slot,
             service: SERVICES_CATALOG[idx % SERVICES_CATALOG.length].name,
+            shoeCount: 1,
+            estimatedTotal: SERVICES_CATALOG[idx % SERVICES_CATALOG.length].price,
             sneaker: idx % 2 === 0 ? "Jordan 1 Retro High" : "New Balance 550",
             material: idx % 3 === 0 ? "Gamuza / Nubuck" : "Cuero / Sintético",
             notes: "Reserva registrada en agenda",
@@ -1991,6 +1969,8 @@
               date: today,
               time: "14:00",
               service: "Deep Spa & Ozone ($22)",
+              shoeCount: 1,
+              estimatedTotal: 22,
               sneaker: "Adidas Campus 00s",
               material: "Gamuza / Nubuck",
               notes: "Limpieza profunda y ozono",
@@ -2003,6 +1983,8 @@
               date: dayAfter,
               time: "10:00",
               service: "Express Clean ($12)",
+              shoeCount: 1,
+              estimatedTotal: 12,
               sneaker: "Vans Old Skool",
               material: "Lona / Canvas",
               notes: "Bordes blancos",
@@ -2134,6 +2116,7 @@
       }
 
       let selectedSlot = null;
+      let selectedShoeCount = 1;
       let apptFilterMode = "mine";
       const initialTodayParts = getTodayISO().split("-").map(Number);
       let calViewYear = initialTodayParts[0];
@@ -2163,6 +2146,12 @@
         calMonthLabel: document.getElementById("calMonthLabel"),
         calDaysGrid: document.getElementById("calDaysGrid"),
 
+        shoeQtyMinusBtn: document.getElementById("shoeQtyMinusBtn"),
+        shoeQtyCycleBtn: document.getElementById("shoeQtyCycleBtn"),
+        shoeQtyPlusBtn: document.getElementById("shoeQtyPlusBtn"),
+        shoeQtyQuickRow: document.getElementById("shoeQtyQuickRow"),
+        shoeQtyTotalBadge: document.getElementById("shoeQtyTotalBadge"),
+
         dateNotificationBox: document.getElementById("dateNotificationBox"),
         apptDate: document.getElementById("apptDate"),
         apptService: document.getElementById("apptService"),
@@ -2189,6 +2178,58 @@
         modalBody: document.getElementById("modalBody"),
         closeModalBtn: document.getElementById("closeModalBtn")
       };
+
+      function syncShoeQuantityUI() {
+        selectedShoeCount = Math.max(1, Math.min(MAX_SHOE_PAIRS, selectedShoeCount));
+        if (els.shoeQtyCycleBtn) {
+          els.shoeQtyCycleBtn.textContent = formatPairsLabel(selectedShoeCount);
+        }
+        const unitPrice = getServiceUnitPrice(els.apptService?.value);
+        const totalEst = selectedShoeCount * unitPrice;
+        if (els.shoeQtyTotalBadge) {
+          els.shoeQtyTotalBadge.textContent = `Total estimado: $${totalEst}`;
+        }
+        if (els.shoeQtyQuickRow) {
+          els.shoeQtyQuickRow.querySelectorAll("[data-qty]").forEach((btn) => {
+            const qVal = Number(btn.getAttribute("data-qty"));
+            btn.classList.toggle("active", qVal === selectedShoeCount);
+          });
+        }
+      }
+
+      if (els.shoeQtyMinusBtn) {
+        els.shoeQtyMinusBtn.addEventListener("click", () => {
+          selectedShoeCount = selectedShoeCount > 1 ? selectedShoeCount - 1 : MAX_SHOE_PAIRS;
+          syncShoeQuantityUI();
+        });
+      }
+
+      if (els.shoeQtyPlusBtn) {
+        els.shoeQtyPlusBtn.addEventListener("click", () => {
+          selectedShoeCount = selectedShoeCount < MAX_SHOE_PAIRS ? selectedShoeCount + 1 : 1;
+          syncShoeQuantityUI();
+        });
+      }
+
+      if (els.shoeQtyCycleBtn) {
+        els.shoeQtyCycleBtn.addEventListener("click", () => {
+          selectedShoeCount = selectedShoeCount < MAX_SHOE_PAIRS ? selectedShoeCount + 1 : 1;
+          syncShoeQuantityUI();
+        });
+      }
+
+      if (els.shoeQtyQuickRow) {
+        els.shoeQtyQuickRow.querySelectorAll("[data-qty]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedShoeCount = Number(btn.getAttribute("data-qty")) || 1;
+            syncShoeQuantityUI();
+          });
+        });
+      }
+
+      if (els.apptService) {
+        els.apptService.addEventListener("change", syncShoeQuantityUI);
+      }
 
       function renderTopbarUserPhotoOnly(user) {
         if (!els.topbarUserPhotoBtn) return;
@@ -2544,6 +2585,7 @@
         calViewMonth = selM - 1;
 
         renderCalendar();
+        syncShoeQuantityUI();
 
         const bookedSlots = getBookedSlotsForDate(selectedDate);
         const freeSlots = TIME_SLOTS.filter((s) => !bookedSlots.includes(s));
@@ -2625,7 +2667,7 @@
         renderAvailabilityAndSlots();
       });
 
-      function createAppointment({ date, time, service, sneaker, material, notes }, currentUser) {
+      function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, notes }, currentUser) {
         const todayISO = getTodayISO();
         if (!date || !time || !sneaker.trim()) {
           return { ok: false, error: "Selecciona una fecha, toca un horario libre e indica el modelo del calzado." };
@@ -2647,6 +2689,10 @@
           };
         }
 
+        const normalizedCount = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1));
+        const unitPrice = getServiceUnitPrice(service);
+        const estimatedTotal = normalizedCount * unitPrice;
+
         const appts = loadAppointments();
         const appt = {
           id: `apt-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -2655,6 +2701,8 @@
           date,
           time,
           service,
+          shoeCount: normalizedCount,
+          estimatedTotal,
           sneaker: sneaker.trim(),
           material,
           notes: (notes || "Sin notas extra").trim(),
@@ -2665,7 +2713,7 @@
 
         appendUserSecurityLog(
           currentUser.id,
-          `Cita agendada: ${appt.service} (${appt.sneaker}) el ${formatReadableDate(appt.date)} a las ${formatTime12h(appt.time)}.`
+          `Cita agendada: ${formatPairsLabel(normalizedCount)} — ${appt.service} ($${estimatedTotal} est., ${appt.sneaker}) el ${formatReadableDate(appt.date)} a las ${formatTime12h(appt.time)}.`
         );
 
         return { ok: true, appt };
@@ -2681,6 +2729,7 @@
             date: els.apptDate.value,
             time: selectedSlot,
             service: els.apptService.value,
+            shoeCount: selectedShoeCount,
             sneaker: els.apptSneaker.value,
             material: els.apptMaterial.value,
             notes: els.apptNotes.value
@@ -2695,13 +2744,14 @@
 
         const waInfo = openWhatsAppForAppointment(res.appt, user);
         showBookingAlert(
-          `Cita confirmada para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Se preparó el mensaje para WhatsApp 0424-1995544.`,
+          `Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total estimado: $${res.appt.estimatedTotal}. Se preparó el mensaje para WhatsApp 0424-1995544.`,
           false,
           waInfo.waUrl
         );
         els.apptSneaker.value = "";
         els.apptNotes.value = "";
         selectedSlot = null;
+        selectedShoeCount = 1;
         renderAvailabilityAndSlots();
         renderAppointments();
       });
@@ -3235,16 +3285,18 @@
         els.appointmentsList.innerHTML = appts
           .map((a) => {
             const canManage = a.userId === currentUserId;
+            const shoeCount = a.shoeCount || 1;
+            const totalEst = a.estimatedTotal || shoeCount * getServiceUnitPrice(a.service);
             return `
               <div class="appt-item">
                 <div class="appt-top">
                   <div>
                     <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--volt);">${escapeHTML(a.service)}</span></div>
-                    <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 🧵 ${escapeHTML(a.material)}</div>
+                    <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(shoeCount))} ($${totalEst} est.)</div>
                   </div>
                   <span class="status-tag">${escapeHTML(a.status)}</span>
                 </div>
-                <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • Nota: ${escapeHTML(a.notes)}</div>
+                <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)} • Nota: ${escapeHTML(a.notes)}</div>
                 ${
                   canManage
                     ? `<div class="appt-actions">
@@ -3373,11 +3425,15 @@
               ? candidateSneaker
               : "Sneakers Seleccionados";
 
+          const pairMatch = q.match(/\b([1-9]|10)\s*(?:par|pares|zapato|zapatos|sneaker|sneakers)\b/);
+          const aiShoeCount = pairMatch ? Number(pairMatch[1]) : selectedShoeCount;
+
           const created = createAppointment(
             {
               date: targetDate,
               time: chosenTime,
               service: chosenService,
+              shoeCount: aiShoeCount,
               sneaker: sneakerName,
               material: chosenService.includes("Suede") ? "Gamuza / Nubuck" : "Cuero / Sintético",
               notes: "Agendado automáticamente vía Vanessa Shoes IA"
@@ -3390,7 +3446,7 @@
             els.apptDate.value = targetDate;
             renderAvailabilityAndSlots();
             renderAppointments();
-            return `✅ ¡Listo! Agendé tu cita en NITIDOS SHOES (Vanessa Shoes):\n• Servicio: ${chosenService}\n• Calzado: ${sneakerName}\n• Fecha: ${formatReadableDate(targetDate)}\n• Hora: ${formatTime12h(chosenTime)} (Caracas)\n• WhatsApp destino: 0424-1995544\n\nEnlace directo: ${waInfo.waUrl}`;
+            return `✅ ¡Listo! Agendé tu cita en NITIDOS SHOES (Vanessa Shoes):\n• Cantidad: ${formatPairsLabel(created.appt.shoeCount)}\n• Servicio: ${chosenService} (Total est.: $${created.appt.estimatedTotal})\n• Calzado: ${sneakerName}\n• Fecha: ${formatReadableDate(targetDate)}\n• Hora: ${formatTime12h(chosenTime)} (Caracas)\n• WhatsApp destino: 0424-1995544\n\nEnlace directo: ${waInfo.waUrl}`;
           }
           return `No pude completar la reserva: ${created.error}`;
         }
@@ -3416,7 +3472,7 @@
           const list = SERVICES_CATALOG.map(
             (s) => `• ${s.name} (${s.duration}): ${s.desc}`
           ).join("\n");
-          return `💲 Servicios y Tarifas — Sneaker Care & Spa:\n\n${list}`;
+          return `💲 Servicios y Tarifas por par — Sneaker Care & Spa:\n\n${list}`;
         }
 
         if (/(gamuza|suede|nubuck|cuero|piel|mesh|malla|lona|mancha|material)/.test(q)) {
@@ -3427,7 +3483,7 @@
           return `⏱️ Tiempos y Contacto:\n• Duración por par: desde 35 min (Express Clean) hasta 2 horas (Midsole & Restoration).\n• WhatsApp oficial de reservas: 0424-1995544.\n• Seguridad y Modo Invitado: Puedes usar la app de inmediato como Invitado o registrar una cuenta con PIN individual y bitácora propia en Ajustes.`;
         }
 
-        return `🤖 ¡Hola! Soy Vanessa Shoes, tu asistente IA de NITIDOS SHOES (Sneaker Care & Spa). Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) con 4 paquetes desde $12 hasta $35 y envío de citas al WhatsApp 0424-1995544.\n\nPuedes preguntarme "¿qué días están ocupados?", "¿cuáles son los precios?", o decirme "Agéndame un Deep Spa & Ozone mañana a las 11:00 para mis Jordan 1".`;
+        return `🤖 ¡Hola! Soy Vanessa Shoes, tu asistente IA de NITIDOS SHOES (Sneaker Care & Spa). Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) con 4 paquetes desde $12 hasta $35 por par y envío de citas al WhatsApp 0424-1995544.\n\nPuedes preguntarme "¿qué días están ocupados?", "¿cuáles son los precios?", o decirme "Agéndame un Deep Spa & Ozone mañana a las 11:00 para mis Jordan 1".`;
       }
 
       els.chatForm.addEventListener("submit", (e) => {
