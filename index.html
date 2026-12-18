@@ -50,13 +50,665 @@
     button:active { transform: scale(0.98); }
     .hidden { display: none !important; }
 
-    /* ... [AQUÍ VA TODO EL CSS SIN CAMBIOS, igual al que compartiste] ... */
+    /* ==================== MOTION GRAPHICS DE FONDO ==================== */
+    .motion-bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .motion-grid-overlay {
+      position: absolute; inset: -10%;
+      background-image:
+        linear-gradient(to right, rgba(215, 216, 223, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 216, 223, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(900px) rotateX(12deg) scale(1.06);
+      animation: gridDrift 22s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0px 0px, 0px 0px; }
+      100% { background-position: 128px 64px, 128px 64px; }
+    }
+    .motion-isotipo {
+      position: absolute; left: var(--x, 50%); top: var(--y, 50%);
+      width: var(--size, 150px); height: auto; opacity: var(--op, 0.14);
+      filter: drop-shadow(0 16px 32px rgba(10, 14, 18, 0.45));
+      will-change: transform, opacity;
+      animation:
+        mgFloat var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate,
+        mgSpin var(--spin-dur, 34s) linear var(--delay, 0s) infinite;
+    }
+    .motion-isotipo.mg-pulse {
+      animation:
+        mgFloatPulse var(--dur, 16s) ease-in-out var(--delay, 0s) infinite alternate,
+        mgSpinReverse var(--spin-dur, 38s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes mgFloat {
+      0% { translate: -24px -18px; scale: 0.92; }
+      50% { translate: 22px 14px; scale: 1.06; }
+      100% { translate: -14px 26px; scale: 0.98; }
+    }
+    @keyframes mgFloatPulse {
+      0% { translate: 18px 20px; scale: 0.88; }
+      50% { translate: -26px -12px; scale: 1.1; }
+      100% { translate: 14px -24px; scale: 0.95; }
+    }
+    @keyframes mgSpin {
+      from { rotate: var(--rot-start, -12deg); }
+      to { rotate: calc(var(--rot-start, -12deg) + 360deg); }
+    }
+    @keyframes mgSpinReverse {
+      from { rotate: var(--rot-start, 18deg); }
+      to { rotate: calc(var(--rot-start, 18deg) - 360deg); }
+    }
 
+    /* ==================== LOGO NITIDO ==================== */
+    .nitido-topbar-logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 4px 10px 4px 6px; border-radius: 14px;
+      background: rgba(25, 30, 35, 0.85); border: 1px solid rgba(226, 255, 4, 0.28);
+    }
+    .nitido-brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .nitido-wordmark { font-weight: 900; letter-spacing: -0.03em; color: #f4f5f8; font-size: 1.02rem; }
+    .nitido-submark { font-weight: 700; color: var(--volt); letter-spacing: 0.02em; font-size: 0.68rem; margin-top: 2px; }
+
+    /* ==================== AUTH PORTAL ==================== */
+    .auth-shell {
+      position: relative; z-index: 2; min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      padding: 28px; max-width: 1280px; margin: 0 auto;
+    }
+    .auth-card {
+      width: 100%; max-width: 520px; background: rgba(52, 60, 66, 0.88);
+      backdrop-filter: blur(12px); border: 1px solid var(--border);
+      border-radius: 26px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(25, 30, 35, 0.85); padding: 5px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .tab-btn { padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; color: var(--silver); }
+    .tab-btn.active { background: var(--royal); color: #ffffff; }
+
+    .settings-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(25, 30, 35, 0.85); padding: 5px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .settings-tab-btn { padding: 8px 10px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; color: var(--silver); text-align: center; }
+    .settings-tab-btn.active { background: var(--royal); color: #ffffff; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--silver); margin-bottom: 6px; font-weight: 600; }
+    .input, .select, .textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      background: rgba(25, 30, 35, 0.88); border: 1px solid var(--border);
+      color: var(--text); outline: none; transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--volt); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--royal), #182cd6);
+      border: 1px solid rgba(215, 216, 223, 0.25); color: #ffffff;
+      font-weight: 700; font-size: 0.94rem; box-shadow: 0 10px 24px rgba(36, 63, 247, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); border-color: var(--volt); }
+    .btn-guest {
+      width: 100%; margin-top: 10px; padding: 11px 16px; border-radius: 12px;
+      background: var(--volt); border: 1px solid var(--volt); color: #161a1d;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .btn-guest:hover { filter: brightness(0.95); }
+    .btn-secondary {
+      padding: 10px 14px; border-radius: 12px; background: rgba(215, 216, 223, 0.12);
+      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--silver);
+    }
+    .btn-secondary:hover { background: rgba(215, 216, 223, 0.2); border-color: var(--silver); }
+    .btn-settings {
+      padding: 8px 13px; border-radius: 11px; background: rgba(226, 255, 4, 0.14);
+      border: 1px solid var(--volt); color: var(--volt); font-size: 0.82rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-settings:hover { background: var(--volt); color: #161a1d; }
+    .btn-danger {
+      padding: 8px 12px; border-radius: 10px; background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; font-size: 0.8rem; font-weight: 600;
+    }
+    .btn-whatsapp {
+      padding: 8px 12px; border-radius: 10px; background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.5); color: #dcfce7;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wa-inline-link { display: inline-block; margin-top: 6px; color: var(--volt); font-weight: 700; text-decoration: underline; }
+    .auth-footer-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .alert-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; border: 1px solid transparent; }
+    .alert-error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.42); color: #fecaca; }
+    .alert-ok { background: rgba(36, 63, 247, 0.22); border-color: var(--volt); color: var(--silver); }
+
+    /* ==================== APP SHELL ==================== */
+    #appView { position: relative; z-index: 2; padding-bottom: 92px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(30, 36, 41, 0.9); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-mini p { font-size: 0.76rem; color: var(--silver); }
+    .user-pill { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .user-photo-only {
+      width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--volt); background: var(--slate);
+      display: grid; place-items: center; flex-shrink: 0; padding: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .user-photo-only img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .user-photo-fallback { font-size: 1.05rem; line-height: 1; color: var(--volt); }
+    .clock-chip {
+      padding: 7px 12px; border-radius: 999px; background: var(--royal);
+      border: 1px solid rgba(215, 216, 223, 0.35); color: #ffffff;
+      font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+
+    /* CONTENEDOR CENTRADO PARA EL CALENDARIO */
+    .app-container {
+      max-width: 780px; margin: 0 auto; padding: 22px;
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .panel-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .panel-sub { font-size: 0.78rem; color: var(--silver); }
+
+    /* ==================== CALENDARIO CENTRADO ==================== */
+    .caracas-clock-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 13px; border-radius: 12px; background: rgba(25, 30, 35, 0.82);
+      border: 1px solid var(--border); margin-bottom: 12px; font-size: 0.82rem; color: var(--silver);
+    }
+    .caracas-clock-bar strong { color: var(--volt); font-variant-numeric: tabular-nums; }
+    .calendar-card {
+      width: 100%; max-width: 440px; margin: 0 auto 14px; padding: 12px;
+      border-radius: 14px; background: rgba(25, 30, 35, 0.78); border: 1px solid var(--border);
+    }
+    .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cal-month-label { font-size: 0.92rem; font-weight: 700; text-transform: capitalize; color: var(--silver); text-align: center; }
+    .cal-nav-btn {
+      width: 30px; height: 30px; border-radius: 9px; background: rgba(215, 216, 223, 0.12);
+      border: 1px solid var(--border); color: var(--silver); display: grid; place-items: center; font-size: 0.8rem;
+    }
+    .cal-nav-btn:hover { background: var(--royal); border-color: var(--volt); color: #ffffff; }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-weekday { text-align: center; font-size: 0.7rem; font-weight: 600; color: var(--silver); padding-bottom: 4px; }
+    .cal-day-btn {
+      position: relative; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--slate); color: var(--silver); font-size: 0.82rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+    }
+    .cal-day-btn:hover:not(:disabled) { border-color: var(--volt); background: rgba(36, 63, 247, 0.45); color: #ffffff; }
+    .cal-day-btn.has-bookings { border-color: rgba(245, 158, 11, 0.75); background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+    .cal-day-btn.full-day { border-color: rgba(239, 68, 68, 0.75); background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+    .cal-day-btn.selected-day { border-color: var(--volt); background: var(--royal); color: #ffffff; box-shadow: 0 0 0 1px var(--volt); }
+    .cal-day-btn.past-day { opacity: 0.35; cursor: not-allowed; }
+    .cal-day-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; background: var(--volt); }
+    .cal-day-btn.full-day .cal-day-dot { background: var(--danger); }
+    .cal-legend { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--silver); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* ==================== SELECTOR CANTIDAD DE ZAPATOS ==================== */
+    .shoe-qty-box {
+      padding: 12px; border-radius: 14px; background: rgba(25, 30, 35, 0.82);
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .shoe-qty-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .shoe-qty-label { font-size: 0.82rem; font-weight: 700; color: var(--silver); }
+    .shoe-qty-total { font-size: 0.8rem; font-weight: 800; color: var(--volt); }
+    .shoe-qty-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+    .qty-step-btn {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--slate);
+      border: 1px solid var(--border); color: var(--volt); font-size: 1.05rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .qty-step-btn:hover { border-color: var(--volt); background: rgba(36, 63, 247, 0.4); }
+    .qty-main-btn {
+      padding: 8px 16px; border-radius: 11px; background: var(--royal);
+      border: 1px solid var(--volt); color: #ffffff; font-size: 0.86rem; font-weight: 800;
+      min-width: 148px; text-align: center;
+    }
+    .qty-quick-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+    .qty-chip-btn {
+      padding: 4px 10px; border-radius: 999px; background: var(--slate);
+      border: 1px solid var(--border); color: var(--silver); font-size: 0.74rem; font-weight: 700;
+    }
+    .qty-chip-btn.active, .qty-chip-btn:hover { border-color: var(--volt); color: var(--volt); }
+
+    /* ==================== AVAILABILITY & SLOTS ==================== */
+    .avail-banner {
+      padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(36, 63, 247, 0.28), rgba(52, 60, 66, 0.85));
+      color: var(--silver); margin-bottom: 14px; font-size: 0.85rem;
+    }
+    .avail-banner.full { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.16); }
+    .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0 14px; }
+    .slot-btn {
+      padding: 9px 6px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(25, 30, 35, 0.78); color: var(--silver); font-size: 0.76rem; font-weight: 600; text-align: center;
+    }
+    .slot-btn.free:hover { border-color: var(--volt); background: rgba(36, 63, 247, 0.35); color: #ffffff; }
+    .slot-btn.selected { border-color: var(--volt); background: var(--volt); color: #161a1d; font-weight: 800; }
+    .slot-btn.booked {
+      opacity: 0.6; cursor: not-allowed; border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.14); color: #fca5a5; text-decoration: line-through;
+    }
+    .busy-days-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill-busy {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca;
+    }
+    .pill-free {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
+      background: rgba(36, 63, 247, 0.26); border: 1px solid var(--volt); color: var(--volt); font-weight: 600;
+    }
+
+    /* ==================== BOTONES Y VENTANAS FLOTANTES INDEPENDIENTES ==================== */
+    .fab-solo-ai {
+      position: fixed; right: 22px; bottom: 22px; z-index: 40;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 16px; border-radius: 999px; font-weight: 800; font-size: 0.86rem;
+      background: var(--royal); color: #ffffff; border: 1px solid var(--volt);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .fab-solo-appts {
+      position: fixed; left: 22px; bottom: 22px; z-index: 40;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 16px; border-radius: 999px; font-weight: 800; font-size: 0.86rem;
+      background: var(--volt); color: #161a1d; border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .fab-badge {
+      background: #161a1d; color: var(--volt); padding: 2px 7px; border-radius: 999px; font-size: 0.72rem;
+    }
+    .float-box-ai, .float-box-appts {
+      position: fixed; bottom: 78px;
+      width: min(410px, calc(100vw - 28px));
+      max-height: min(600px, calc(100vh - 105px));
+      z-index: 45; background: var(--bg-soft); border: 1px solid var(--border-strong);
+      border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .float-box-ai { right: 22px; }
+    .float-box-appts { left: 22px; }
+    .floating-window-head {
+      padding: 13px 16px; background: rgba(25, 30, 35, 0.94);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .floating-window-body { padding: 14px; overflow-y: auto; flex: 1; }
+
+    /* ==================== CHAT & APPOINTMENTS ==================== */
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .q-chip {
+      padding: 6px 10px; border-radius: 999px; background: rgba(25, 30, 35, 0.78);
+      border: 1px solid var(--border); font-size: 0.76rem; color: var(--silver);
+    }
+    .q-chip:hover { border-color: var(--volt); color: var(--volt); }
+    .chat-box {
+      height: 280px; overflow-y: auto; padding: 12px; border-radius: 14px;
+      background: rgba(25, 30, 35, 0.82); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+    }
+    .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 0.85rem; white-space: pre-line; word-break: break-word; }
+    .msg.bot { align-self: flex-start; background: var(--slate); border: 1px solid var(--border); color: var(--silver); }
+    .msg.user { align-self: flex-end; background: var(--royal); border: 1px solid rgba(215, 216, 223, 0.25); color: #ffffff; }
+    .msg a { color: var(--volt); text-decoration: underline; font-weight: 700; }
+    .msg-meta { font-size: 0.68rem; opacity: 0.75; margin-top: 4px; }
+    .chat-form { display: flex; gap: 8px; }
+
+    .appt-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+    .appt-item {
+      padding: 13px; border-radius: 14px; background: rgba(25, 30, 35, 0.78);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .appt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .appt-title { font-weight: 700; font-size: 0.9rem; }
+    .status-tag { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: var(--volt); color: #161a1d; }
+    .appt-meta { font-size: 0.8rem; color: var(--silver); }
+    .appt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ==================== MODAL, VAULT & REPORT ==================== */
+    .vault-box { padding: 12px; border-radius: 14px; background: rgba(25, 30, 35, 0.82); border: 1px solid var(--border); font-size: 0.82rem; margin-bottom: 12px; }
+    .kv-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgba(215, 216, 223, 0.14); }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-label { color: var(--silver); opacity: 0.82; }
+    .kv-val { font-weight: 600; color: var(--silver); text-align: right; word-break: break-word; }
+    .log-list { max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .log-entry { padding: 8px 10px; border-radius: 10px; background: rgba(25, 30, 35, 0.65); border: 1px solid var(--border); font-size: 0.76rem; }
+    .ai-report-card {
+      padding: 14px; border-radius: 14px;
+      background: linear-gradient(155deg, rgba(36, 63, 247, 0.22), rgba(25, 30, 35, 0.92));
+      border: 1px solid var(--border-strong); color: var(--silver); font-size: 0.83rem; white-space: pre-line;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 24, 28, 0.84); backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 16px; z-index: 60; overflow-y: auto;
+    }
+    .modal-card {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .profile-avatar-row {
+      display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px;
+      background: rgba(25, 30, 35, 0.82); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .profile-avatar-preview {
+      width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--volt);
+      background: var(--slate); overflow: hidden; display: grid; place-items: center;
+      flex-shrink: 0; font-size: 1.6rem; color: var(--volt);
+    }
+    .profile-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (max-width: 860px) {
+      .auth-shell { padding: 16px; }
+      .app-container { padding: 14px; }
+      .row-2 { grid-template-columns: 1fr; }
+      .slots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .float-box-ai, .float-box-appts { left: 14px; right: 14px; width: auto; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ... [AQUÍ VA TODO EL HTML DEL PROYECTO, exactamente igual que me diste] ... -->
+  <!-- FONDO MOTION GRAPHICS ISOTIPO -->
+  <div id="motionBackgroundLayer" class="motion-bg-layer" aria-hidden="true">
+    <div class="motion-grid-overlay"></div>
+    <svg class="motion-isotipo" style="--x: 6%; --y: 12%; --size: 150px; --op: 0.16; --dur: 17s; --spin-dur: 34s; --delay: -2s; --rot-start: -14deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+    <svg class="motion-isotipo mg-pulse" style="--x: 44%; --y: 8%; --size: 120px; --op: 0.12; --dur: 15s; --spin-dur: 40s; --delay: -6s; --rot-start: 22deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+    <svg class="motion-isotipo" style="--x: 82%; --y: 15%; --size: 165px; --op: 0.15; --dur: 19s; --spin-dur: 36s; --delay: -4s; --rot-start: 10deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+    <svg class="motion-isotipo mg-pulse" style="--x: 18%; --y: 48%; --size: 135px; --op: 0.11; --dur: 21s; --spin-dur: 44s; --delay: -9s; --rot-start: -28deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+    <svg class="motion-isotipo" style="--x: 86%; --y: 56%; --size: 140px; --op: 0.14; --dur: 16s; --spin-dur: 32s; --delay: -3s; --rot-start: -19deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+  </div>
+
+  <!-- PORTAL DE INICIO DE SESIÓN / REGISTRO -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Iniciar Sesión</button>
+        <button id="tabRegister" class="tab-btn" type="button">Crear Cuenta</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" class="input" type="email" placeholder="cliente@nitidosshoes.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" class="input" type="password" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPin">PIN del Resguardo de Seguridad (4 a 6 dígitos)</label>
+          <input id="loginPin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ej. 1234" required />
+        </div>
+        <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label for="regName">Nombre completo</label>
+          <input id="regName" class="input" type="text" placeholder="Ej. Alejandro Rivas" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhoto">Foto de perfil (opcional)</label>
+          <input id="regPhoto" class="input" type="file" accept="image/*" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="regEmail">Correo electrónico</label>
+            <input id="regEmail" class="input" type="email" placeholder="tu@correo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Teléfono / WhatsApp</label>
+            <input id="regPhone" class="input" type="tel" placeholder="+58 412-0000000" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="regPassword">Contraseña (mín. 6 caracteres)</label>
+            <input id="regPassword" class="input" type="password" minlength="6" placeholder="••••••••" required />
+          </div>
+          <div class="form-group">
+            <label for="regPin">Crear PIN de Resguardo (4–6 dígitos)</label>
+            <input id="regPin" class="input" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="Ej. 4829" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="regQuestion">Pregunta secreta de resguardo</label>
+            <input id="regQuestion" class="input" type="text" placeholder="Ej. ¿Modelo de mis primeros sneakers?" required />
+          </div>
+          <div class="form-group">
+            <label for="regAnswer">Respuesta secreta</label>
+            <input id="regAnswer" class="input" type="text" placeholder="Tu respuesta clave" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Registrarme y Activar Resguardo</button>
+      </form>
+
+      <button id="guestLoginBtn" type="button" class="btn-guest">👋 Entrar como Invitado (Por ahora)</button>
+
+      <div class="auth-footer-actions">
+        <button id="demoUserBtn" type="button" class="btn-secondary">⚡ Acceso Demo Cliente (PIN: 1234)</button>
+        <span id="authCountBadge" class="panel-sub"></span>
+      </div>
+      <div id="authAlert" class="alert-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL (AGENDA) -->
+  <section id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <div class="nitido-topbar-logo" aria-label="Nítido Sneaker Care & Spa">
+            <svg width="34" height="34" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
+            <div class="nitido-brand-text">
+              <span class="nitido-wordmark">Nítido</span>
+              <span class="nitido-submark">Sneaker Care &amp; Spa</span>
+            </div>
+          </div>
+          <p>Asistente Virtual Vanessa Shoes • Calendario en Vivo • WhatsApp 0424-1995544</p>
+        </div>
+
+        <div class="user-pill">
+          <span id="headerCaracasClock" class="clock-chip">🇻🇪 Caracas --:--:--</span>
+          <button id="topbarUserPhotoBtn" type="button" class="user-photo-only" aria-label="Foto de perfil" title="Foto de perfil"></button>
+          <button id="openSettingsModalBtn" type="button" class="btn-settings">⚙️ Ajustes</button>
+          <button id="logoutBtn" type="button" class="btn-danger">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-container">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
+            <div class="panel-sub">Los números marcados indican días con horas ya asignadas</div>
+          </div>
+        </div>
+
+        <div class="caracas-clock-bar">
+          <span>🕒 Hora real en <strong>Caracas, Venezuela (UTC-4)</strong></span>
+          <strong id="agendaCaracasClock">--/--/---- --:--:--</strong>
+        </div>
+
+        <!-- CALENDARIO CENTRADO -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="calPrevBtn" type="button" class="cal-nav-btn" aria-label="Mes anterior">◀</button>
+            <span id="calMonthLabel" class="cal-month-label">Diciembre 2026</span>
+            <button id="calNextBtn" type="button" class="cal-nav-btn" aria-label="Mes siguiente">▶</button>
+          </div>
+          <div class="cal-weekdays">
+            <div class="cal-weekday">Lun</div><div class="cal-weekday">Mar</div><div class="cal-weekday">Mié</div>
+            <div class="cal-weekday">Jue</div><div class="cal-weekday">Vie</div><div class="cal-weekday">Sáb</div><div class="cal-weekday">Dom</div>
+          </div>
+          <div id="calDaysGrid" class="cal-days"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--royal);"></span>Seleccionado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.8);"></span>Con horas asignadas</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(239,68,68,0.85);"></span>Día lleno</span>
+          </div>
+        </div>
+
+        <!-- CANTIDAD DE ZAPATOS A LAVAR -->
+        <div class="shoe-qty-box">
+          <div class="shoe-qty-top">
+            <span class="shoe-qty-label">👟 Cantidad de zapatos a lavar</span>
+            <span id="shoeQtyTotalBadge" class="shoe-qty-total">Total estimado: $12</span>
+          </div>
+          <div class="shoe-qty-controls">
+            <button id="shoeQtyMinusBtn" type="button" class="qty-step-btn" aria-label="Disminuir cantidad">−</button>
+            <button id="shoeQtyCycleBtn" type="button" class="qty-main-btn" title="Clic para cambiar cantidad">1 par de zapatos</button>
+            <button id="shoeQtyPlusBtn" type="button" class="qty-step-btn" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <div class="qty-quick-row" id="shoeQtyQuickRow">
+            <button type="button" class="qty-chip-btn active" data-qty="1">1 par</button>
+            <button type="button" class="qty-chip-btn" data-qty="2">2 pares</button>
+            <button type="button" class="qty-chip-btn" data-qty="3">3 pares</button>
+            <button type="button" class="qty-chip-btn" data-qty="4">4 pares</button>
+            <button type="button" class="qty-chip-btn" data-qty="5">5 pares</button>
+          </div>
+        </div>
+
+        <div id="dateNotificationBox" class="avail-banner"></div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="apptDate">Fecha del servicio</label>
+            <input id="apptDate" class="input" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="apptService">Servicio / Paquete (por par)</label>
+            <select id="apptService" class="select">
+              <option value="Express Clean ($12)" data-price="12" data-slots="1">Express Clean — $12 (1 bloque)</option>
+              <option value="Deep Spa & Ozone ($22)" data-price="22" data-slots="2">Deep Spa &amp; Ozone — $22 (2 bloques)</option>
+              <option value="Suede & Nubuck Care ($26)" data-price="26" data-slots="2">Suede &amp; Nubuck Care — $26 (2 bloques)</option>
+              <option value="Midsole & Restoration ($35)" data-price="35" data-slots="2">Midsole &amp; Restoration — $35 (2 bloques)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Horarios disponibles (8:00 AM a 7:00 PM — ocupados bloqueados)</label>
+          <div id="slotsGrid" class="slots-grid"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="apptSneaker">Modelo / Marca del calzado</label>
+            <input id="apptSneaker" class="input" type="text" placeholder="Ej. Air Force 1 / Nike Dunk" />
+          </div>
+          <div class="form-group">
+            <label for="apptMaterial">Material principal</label>
+            <select id="apptMaterial" class="select">
+              <option value="Cuero / Sintético">Cuero / Sintético</option>
+              <option value="Gamuza / Nubuck">Gamuza / Nubuck</option>
+              <option value="Mesh / Tejido">Mesh / Tejido</option>
+              <option value="Lona / Canvas">Lona / Canvas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="apptNotes">Notas adicionales (manchas, olores, cordones)</label>
+          <input id="apptNotes" class="input" type="text" placeholder="Ej. Manchas en puntera y suela amarilla" />
+        </div>
+
+        <button id="createApptBtn" type="button" class="btn-primary">Confirmar Cita y Enviar a WhatsApp</button>
+        <div id="bookingAlert" class="alert-box hidden"></div>
+
+        <div style="margin-top: 14px;">
+          <div class="panel-sub" style="margin-bottom: 4px;"><strong>Días ocupados (agenda llena):</strong></div>
+          <div id="busyDaysList" class="busy-days-list"></div>
+          <div class="panel-sub" style="margin-top: 10px; margin-bottom: 4px;"><strong>Próximos días con cupos libres:</strong></div>
+          <div id="freeDaysList" class="busy-days-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTÓN Y MENSAJERÍA FLOTANTE 1: VANESSA SHOES IA -->
+    <button id="toggleAiFloatBtn" type="button" class="fab-solo-ai hidden" title="Abrir Vanessa Shoes IA">
+      🤖 Vanessa Shoes IA
+    </button>
+
+    <div id="agendaVanessaAiColumn" class="float-box-ai hidden" role="dialog" aria-label="Asistente IA Automático Vanessa Shoes">
+      <div class="floating-window-head">
+        <div>
+          <div class="panel-title" style="font-size:0.92rem;">🤖 Asistente IA — Vanessa Shoes</div>
+          <div class="panel-sub" style="font-size:0.72rem;">8:00 AM a 7:00 PM (Caracas)</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="clearChatBtn" type="button" class="btn-secondary" style="padding:5px 9px; font-size:0.74rem;">Limpiar</button>
+          <button id="closeAiFloatBtn" type="button" class="btn-secondary" style="padding:5px 9px;">✕</button>
+        </div>
+      </div>
+      <div class="floating-window-body">
+        <div class="quick-prompts">
+          <button class="q-chip" data-q="¿Qué precios y servicios tienen?" type="button">💲 Precios y servicios</button>
+          <button class="q-chip" data-q="¿Qué días están ocupados y qué días hay cupo?" type="button">📅 Días ocupados/libres</button>
+          <button class="q-chip" data-q="¿Cuál es el horario de atención en Caracas?" type="button">🕒 Horario Caracas</button>
+          <button class="q-chip" data-q="¿Cómo limpian gamuza y nubuck?" type="button">👞 Gamuza y Nubuck</button>
+          <button class="q-chip" data-q="¿Cuánto tarda el servicio y cómo es la entrega?" type="button">⏱️ Tiempos y entrega</button>
+          <button class="q-chip" data-q="Agéndame un Deep Spa & Ozone mañana a las 11:00" type="button">⚡ Agendar con IA</button>
+        </div>
+        <div id="chatBox" class="chat-box"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" class="input" type="text" placeholder="Pregúntale a Vanessa Shoes..." required />
+          <button type="submit" class="btn-primary" style="width: auto; padding: 0 14px;">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- BOTÓN Y MENSAJERÍA FLOTANTE 2: AGENDA DE CITAS -->
+    <button id="toggleApptsFloatBtn" type="button" class="fab-solo-appts hidden" title="Abrir Agenda de Citas">
+      🧾 Citas <span id="fabApptsBadge" class="fab-badge">0</span>
+    </button>
+
+    <div id="agendaApptsFloat" class="float-box-appts hidden" role="dialog" aria-label="Agenda de Citas">
+      <div class="floating-window-head">
+        <div>
+          <div class="panel-title" style="font-size:0.92rem;">🧾 Agenda de Citas</div>
+          <div class="panel-sub" style="font-size:0.72rem;">WhatsApp 0424-1995544</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="filterMineBtn" type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.72rem;">Mis citas</button>
+          <button id="filterAllBtn" type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.72rem;">Todas</button>
+          <button id="closeApptsFloatBtn" type="button" class="btn-secondary" style="padding:5px 9px;">✕</button>
+        </div>
+      </div>
+      <div class="floating-window-body">
+        <div id="appointmentsList" class="appt-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL AJUSTES / REPROGRAMAR -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="panel-head">
+        <div id="modalTitle" class="panel-title">Ajustes</div>
+        <button id="closeModalBtn" type="button" class="btn-secondary">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -110,14 +762,819 @@
         const nowMinutes = Number(p.hour) * 60 + Number(p.minute);
         const [h, m] = hhmm.split(":").map(Number);
         const slotMinutes = h * 60 + m;
-        return slotMinutes < nowMinutes;  // Corregido para permitir elegir el horario actual
+        return slotMinutes <= nowMinutes;
       }
 
-      // ... Resto del JavaScript exactamente igual a tu código, sin omisiones ni fragmentos ...
+      function formatLocalDate(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+      function addDaysISO(baseISO, deltaDays) {
+        const [y, m, d] = baseISO.split("-").map(Number);
+        return formatLocalDate(new Date(y, m - 1, d + deltaDays));
+      }
+
+      function parseFlexibleDateToISO(rawText, todayISO) {
+        const q = rawText.toLowerCase();
+        if (/\bpasado\s+mañana\b|\bpasado\s+manana\b/.test(q)) return addDaysISO(todayISO, 2);
+        if (/\bmañana\b|\bmanana\b/.test(q)) return addDaysISO(todayISO, 1);
+        if (/\bhoy\b/.test(q)) return todayISO;
+        const isoMatch = rawText.match(/\b(202\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b/);
+        if (isoMatch) return isoMatch[1];
+        const dmyMatch = rawText.match(/\b([0-2]?\d|3[01])[\/\-](0?\d|1[0-2])[\/\-](202\d)\b/);
+        if (dmyMatch) return `${dmyMatch[3]}-${pad2(Number(dmyMatch[2]))}-${pad2(Number(dmyMatch[1]))}`;
+        return null;
+      }
+
+      function formatReadableDate(isoDate) {
+        if (!isoDate) return "";
+        const [y, m, d] = isoDate.split("-").map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0).toLocaleDateString("es-VE", {
+          weekday: "short", day: "2-digit", month: "short", year: "numeric"
+        });
+      }
+
+      function formatTime12h(hhmm) {
+        const [hStr, mStr] = hhmm.split(":");
+        let h = Number(hStr);
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
+
+      function nowTimeStr() {
+        return new Date().toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", hour12: true });
+      }
+      function nowFullStamp() {
+        return new Date().toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+      }
+
+      function hashSecret(str) {
+        let h1 = 0x811c9dc5, h2 = 0x01000193;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+          h2 ^= ch + i; h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return `${(h1 >>> 0).toString(16).padStart(8, "0")}-${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+      }
+
+      function generateVaultId(isGuest = false) {
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        return isGuest ? `NS-GUEST-${rand}` : `NS-VAULT-${rand}`;
+      }
+
+      function getDeviceFingerprint() {
+        const ua = navigator.userAgent || "Navegador Web";
+        const shortUA = ua.includes("Firefox") ? "Firefox" : ua.includes("Edg") ? "Edge" : ua.includes("Chrome") ? "Chrome" : ua.includes("Safari") ? "Safari" : "WebClient";
+        return `${shortUA} (${navigator.platform || "Sistema"} • ${navigator.language || "es"})`;
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function formatChatMessageHTML(text) {
+        const safe = escapeHTML(text);
+        return safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+      }
+
+      function getServiceMeta(serviceName) {
+        return SERVICES_CATALOG.find((s) => s.name === serviceName) || { name: serviceName, price: 12, slots: 1 };
+      }
+
+      function getServiceUnitPrice(serviceName) {
+        const found = SERVICES_CATALOG.find((s) => s.name === serviceName);
+        if (found) return found.price;
+        const m = String(serviceName || "").match(/\$(\d+)/);
+        return m ? Number(m[1]) : 12;
+      }
+
+      function formatPairsLabel(qty) {
+        const n = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(qty) || 1));
+        return n === 1 ? "1 par de zapatos" : `${n} pares de zapatos`;
+      }
+
+      function readImageFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          if (!file) { resolve(""); return; }
+          if (!file.type.startsWith("image/")) { reject(new Error("Selecciona un archivo de imagen válido.")); return; }
+          if (file.size > 2.5 * 1024 * 1024) { reject(new Error("La imagen no debe superar los 2.5 MB.")); return; }
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function buildWhatsAppUrl(appt, user) {
+        const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
+        const shoeCount = appt.shoeCount || 1;
+        const totalEst = appt.estimatedTotal || shoeCount * getServiceUnitPrice(appt.service);
+        const message = [
+          "👟 *NUEVA CITA — NITIDOS SHOES (Sneaker Care & Spa)*",
+          `📌 *Estado:* ${appt.status}`,
+          `👤 *Cliente:* ${appt.userName}`,
+          `📞 *Teléfono cliente:* ${userPhone}`,
+          `👞 *Calzado:* ${appt.sneaker} (${appt.material})`,
+          `👟 *Cantidad a lavar:* ${formatPairsLabel(shoeCount)}`,
+          `✨ *Servicio:* ${appt.service} — *Total est.:* $${totalEst}`,
+          `📅 *Fecha:* ${formatReadableDate(appt.date)}`,
+          `🕒 *Hora (Caracas):* ${formatTime12h(appt.time)}`,
+          `📝 *Nota:* ${appt.notes || "Sin notas extra"}`
+        ].join("\n");
+        return `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      function openWhatsAppForAppointment(appt, user) {
+        const waUrl = buildWhatsAppUrl(appt, user);
+        const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (user) {
+          appendUserSecurityLog(user.id, `Comprobante de cita (${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}) enviado a WhatsApp 0424-1995544.`);
+        }
+        return { waUrl, opened: Boolean(win) };
+      }
+
+      let clockIntervalId = null;
+      function updateCaracasClock() {
+        const now = new Date();
+        const headerEl = document.getElementById("headerCaracasClock");
+        const agendaEl = document.getElementById("agendaCaracasClock");
+        if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${now.toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}`;
+        if (agendaEl) agendaEl.textContent = now.toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      }
+      function startCaracasClock() { updateCaracasClock(); if (clockIntervalId) clearInterval(clockIntervalId); clockIntervalId = setInterval(updateCaracasClock, 1000); }
+      function stopCaracasClock() { if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; } }
+
+      let runtimeGuestUser = null;
+      function loadGuestSession() {
+        if (runtimeGuestUser && runtimeGuestUser.isGuest) return runtimeGuestUser;
+        try {
+          const parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.GUEST_SESSION) || "null");
+          if (parsed && parsed.isGuest) { runtimeGuestUser = parsed; return parsed; }
+          return null;
+        } catch { return null; }
+      }
+      function saveGuestSession(guestObj) {
+        runtimeGuestUser = guestObj;
+        try {
+          if (guestObj) sessionStorage.setItem(STORAGE_KEYS.GUEST_SESSION, JSON.stringify(guestObj));
+          else sessionStorage.removeItem(STORAGE_KEYS.GUEST_SESSION);
+        } catch {}
+      }
+
+      function createGuestAccount() {
+        const stamp = nowFullStamp();
+        const guest = {
+          id: `usr-guest-${Date.now()}`, isGuest: true, name: "Invitado", photo: "",
+          email: "invitado@temporal.local", phone: "Modo rápido temporal",
+          securityVault: {
+            vaultId: generateVaultId(true), pinHash: hashSecret("0000"),
+            securityQuestion: "Acceso temporal como invitado", securityAnswerHash: hashSecret("invitado"),
+            pinRotatedAt: stamp, lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
+            auditLogs: [{ time: stamp, event: `Ingreso rápido como Invitado activado (${getDeviceFingerprint()}).` }]
+          },
+          chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nEntraste como Invitado. Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) y enviamos tus reservas al WhatsApp 0424-1995544.", time: nowTimeStr() }]
+        };
+        saveGuestSession(guest);
+        return guest;
+      }
+
+      function seedInitialDataIfNeeded() {
+        const today = getTodayISO(), tomorrow = addDaysISO(today, 1), dayAfter = addDaysISO(today, 2);
+        if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([{
+            id: "usr-demo-01", name: "Camila Mendoza", photo: "", email: "demo@nitidosshoes.com",
+            phone: "+58 414-5550199", passwordHash: hashSecret("nitidos123"),
+            securityVault: {
+              vaultId: "NS-VAULT-102488", pinHash: hashSecret("1234"),
+              securityQuestion: "¿Ciudad favorita para sneakers?", securityAnswerHash: hashSecret("caracas"),
+              pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
+              auditLogs: [{ time: nowFullStamp(), event: "Resguardo de seguridad inicializado para cuenta Demo VIP." }]
+            },
+            chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas). Las citas agendadas se envían al WhatsApp 0424-1995544.", time: nowTimeStr() }]
+          }]));
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.APPTS)) {
+          const fullDayAppts = TIME_SLOTS.map((slot, idx) => ({
+            id: `apt-seed-${idx + 1}`, userId: "usr-demo-01", userName: "Camila Mendoza", date: tomorrow, time: slot,
+            service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12,
+            sneaker: idx % 2 === 0 ? "Jordan 1 Retro High" : "New Balance 550",
+            material: idx % 3 === 0 ? "Gamuza / Nubuck" : "Cuero / Sintético",
+            notes: "Reserva registrada en agenda", status: "Confirmada"
+          }));
+          localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify([
+            ...fullDayAppts,
+            { id: "apt-seed-today-1", userId: "usr-demo-01", userName: "Camila Mendoza", date: today, time: "14:00", service: "Deep Spa & Ozone ($22)", shoeCount: 1, estimatedTotal: 22, sneaker: "Adidas Campus 00s", material: "Gamuza / Nubuck", notes: "Limpieza profunda y ozono", status: "Confirmada" },
+            { id: "apt-seed-day2-1", userId: "usr-demo-01", userName: "Camila Mendoza", date: dayAfter, time: "10:00", service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12, sneaker: "Vans Old Skool", material: "Lona / Canvas", notes: "Bordes blancos", status: "Confirmada" }
+          ]));
+        }
+      }
+
+      function loadUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || "[]"); } catch { return []; } }
+      function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
+      function loadAppointments() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APPTS) || "[]"); } catch { return []; } }
+      function saveAppointments(appts) { localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
+      function getSessionUserId() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
+      function setSessionUserId(id) { if (id) localStorage.setItem(STORAGE_KEYS.SESSION, id); else localStorage.removeItem(STORAGE_KEYS.SESSION); }
+      function getCurrentUser() {
+        const guest = loadGuestSession();
+        if (guest && guest.isGuest) return guest;
+        const id = getSessionUserId();
+        return id ? loadUsers().find((u) => u.id === id) || null : null;
+      }
+
+      function updateCurrentUserProfile({ name, photo, phone, securityQuestion }, logMessage) {
+        const current = getCurrentUser();
+        if (!current) return null;
+        if (current.isGuest) {
+          if (name?.trim()) current.name = name.trim();
+          if (typeof photo === "string") current.photo = photo;
+          if (logMessage) current.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
+          saveGuestSession(current);
+          return current;
+        }
+        const users = loadUsers(), idx = users.findIndex((u) => u.id === current.id);
+        if (idx === -1) return null;
+        const oldName = users[idx].name;
+        if (name?.trim()) users[idx].name = name.trim();
+        if (typeof photo === "string") users[idx].photo = photo;
+        if (phone?.trim()) users[idx].phone = phone.trim();
+        if (securityQuestion?.trim()) users[idx].securityVault.securityQuestion = securityQuestion.trim();
+        if (logMessage) users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
+        saveUsers(users);
+        if (users[idx].name !== oldName) {
+          const appts = loadAppointments();
+          appts.forEach((a) => { if (a.userId === users[idx].id) a.userName = users[idx].name; });
+          saveAppointments(appts);
+        }
+        return users[idx];
+      }
+
+      function appendUserSecurityLog(userId, message) {
+        const guest = getCurrentUser();
+        if (guest && guest.isGuest && guest.id === userId) {
+          guest.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
+          saveGuestSession(guest);
+          return;
+        }
+        const users = loadUsers(), idx = users.findIndex((u) => u.id === userId);
+        if (idx === -1) return;
+        users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
+        saveUsers(users);
+      }
+
+      let selectedSlot = null, selectedShoeCount = 1, apptFilterMode = "mine";
+      const initParts = getTodayISO().split("-").map(Number);
+      let calViewYear = initParts[0], calViewMonth = initParts[1] - 1;
+      let settingsActiveTab = "profile";
+
+      const els = {
+        motionBackgroundLayer: document.getElementById("motionBackgroundLayer"),
+        authView: document.getElementById("authView"),
+        appView: document.getElementById("appView"),
+        agendaVanessaAiColumn: document.getElementById("agendaVanessaAiColumn"),
+        agendaApptsFloat: document.getElementById("agendaApptsFloat"),
+        toggleAiFloatBtn: document.getElementById("toggleAiFloatBtn"),
+        toggleApptsFloatBtn: document.getElementById("toggleApptsFloatBtn"),
+        closeAiFloatBtn: document.getElementById("closeAiFloatBtn"),
+        closeApptsFloatBtn: document.getElementById("closeApptsFloatBtn"),
+        fabApptsBadge: document.getElementById("fabApptsBadge"),
+        tabLogin: document.getElementById("tabLogin"),
+        tabRegister: document.getElementById("tabRegister"),
+        loginForm: document.getElementById("loginForm"),
+        registerForm: document.getElementById("registerForm"),
+        guestLoginBtn: document.getElementById("guestLoginBtn"),
+        demoUserBtn: document.getElementById("demoUserBtn"),
+        authCountBadge: document.getElementById("authCountBadge"),
+        authAlert: document.getElementById("authAlert"),
+        topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
+        openSettingsModalBtn: document.getElementById("openSettingsModalBtn"),
+        logoutBtn: document.getElementById("logoutBtn"),
+        calPrevBtn: document.getElementById("calPrevBtn"),
+        calNextBtn: document.getElementById("calNextBtn"),
+        calMonthLabel: document.getElementById("calMonthLabel"),
+        calDaysGrid: document.getElementById("calDaysGrid"),
+        shoeQtyMinusBtn: document.getElementById("shoeQtyMinusBtn"),
+        shoeQtyCycleBtn: document.getElementById("shoeQtyCycleBtn"),
+        shoeQtyPlusBtn: document.getElementById("shoeQtyPlusBtn"),
+        shoeQtyQuickRow: document.getElementById("shoeQtyQuickRow"),
+        shoeQtyTotalBadge: document.getElementById("shoeQtyTotalBadge"),
+        dateNotificationBox: document.getElementById("dateNotificationBox"),
+        apptDate: document.getElementById("apptDate"),
+        apptService: document.getElementById("apptService"),
+        slotsGrid: document.getElementById("slotsGrid"),
+        apptSneaker: document.getElementById("apptSneaker"),
+        apptMaterial: document.getElementById("apptMaterial"),
+        apptNotes: document.getElementById("apptNotes"),
+        createApptBtn: document.getElementById("createApptBtn"),
+        bookingAlert: document.getElementById("bookingAlert"),
+        busyDaysList: document.getElementById("busyDaysList"),
+        freeDaysList: document.getElementById("freeDaysList"),
+        appointmentsList: document.getElementById("appointmentsList"),
+        filterMineBtn: document.getElementById("filterMineBtn"),
+        filterAllBtn: document.getElementById("filterAllBtn"),
+        chatBox: document.getElementById("chatBox"),
+        chatForm: document.getElementById("chatForm"),
+        chatInput: document.getElementById("chatInput"),
+        clearChatBtn: document.getElementById("clearChatBtn"),
+        modalBackdrop: document.getElementById("modalBackdrop"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalBody: document.getElementById("modalBody"),
+        closeModalBtn: document.getElementById("closeModalBtn")
+      };
+
+      /* VENTANAS FLOTANTES INDEPENDIENTES + TECLA ESCAPE */
+      els.toggleAiFloatBtn.addEventListener("click", () => {
+        const opening = els.agendaVanessaAiColumn.classList.contains("hidden");
+        els.agendaVanessaAiColumn.classList.toggle("hidden");
+        if (opening && window.innerWidth <= 860) els.agendaApptsFloat.classList.add("hidden");
+      });
+      els.closeAiFloatBtn.addEventListener("click", () => els.agendaVanessaAiColumn.classList.add("hidden"));
+
+      els.toggleApptsFloatBtn.addEventListener("click", () => {
+        const opening = els.agendaApptsFloat.classList.contains("hidden");
+        els.agendaApptsFloat.classList.toggle("hidden");
+        if (opening && window.innerWidth <= 860) els.agendaVanessaAiColumn.classList.add("hidden");
+      });
+      els.closeApptsFloatBtn.addEventListener("click", () => els.agendaApptsFloat.classList.add("hidden"));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!els.modalBackdrop.classList.contains("hidden")) closeModal();
+          else {
+            els.agendaVanessaAiColumn.classList.add("hidden");
+            els.agendaApptsFloat.classList.add("hidden");
+          }
+        }
+      });
+
+      function syncShoeQuantityUI() {
+        selectedShoeCount = Math.max(1, Math.min(MAX_SHOE_PAIRS, selectedShoeCount));
+        els.shoeQtyCycleBtn.textContent = formatPairsLabel(selectedShoeCount);
+        els.shoeQtyTotalBadge.textContent = `Total estimado: $${selectedShoeCount * getServiceUnitPrice(els.apptService.value)}`;
+        els.shoeQtyQuickRow.querySelectorAll("[data-qty]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-qty")) === selectedShoeCount);
+        });
+      }
+      els.shoeQtyMinusBtn.addEventListener("click", () => { selectedShoeCount = selectedShoeCount > 1 ? selectedShoeCount - 1 : MAX_SHOE_PAIRS; syncShoeQuantityUI(); });
+      els.shoeQtyPlusBtn.addEventListener("click", () => { selectedShoeCount = selectedShoeCount < MAX_SHOE_PAIRS ? selectedShoeCount + 1 : 1; syncShoeQuantityUI(); });
+      els.shoeQtyCycleBtn.addEventListener("click", () => { selectedShoeCount = selectedShoeCount < MAX_SHOE_PAIRS ? selectedShoeCount + 1 : 1; syncShoeQuantityUI(); });
+      els.shoeQtyQuickRow.querySelectorAll("[data-qty]").forEach((btn) => {
+        btn.addEventListener("click", () => { selectedShoeCount = Number(btn.getAttribute("data-qty")) || 1; syncShoeQuantityUI(); });
+      });
+      els.apptService.addEventListener("change", () => {
+        syncShoeQuantityUI();
+        renderAvailabilityAndSlots(false);
+      });
+
+      function renderTopbarUserPhotoOnly(user) {
+        els.topbarUserPhotoBtn.innerHTML = user?.photo ? `<img src="${escapeHTML(user.photo)}" alt="" />` : `<span class="user-photo-fallback">📷</span>`;
+      }
+      function showAuthAlert(msg, isError = true) {
+        els.authAlert.textContent = msg;
+        els.authAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
+        els.authAlert.classList.remove("hidden");
+      }
+      function showBookingAlert(msg, isError = true, waUrl = null) {
+        els.bookingAlert.innerHTML = `<span>${escapeHTML(msg)}</span>` + (waUrl ? `<br><a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">Abrir mensaje en WhatsApp (0424-1995544)</a>` : "");
+        els.bookingAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
+        els.bookingAlert.classList.remove("hidden");
+      }
+
+      els.tabLogin.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabLogin.classList.add("active"); els.tabRegister.classList.remove("active"); els.loginForm.classList.remove("hidden"); els.registerForm.classList.add("hidden"); });
+      els.tabRegister.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabRegister.classList.add("active"); els.tabLogin.classList.remove("active"); els.registerForm.classList.remove("hidden"); els.loginForm.classList.add("hidden"); });
+
+      els.guestLoginBtn.addEventListener("click", () => { setSessionUserId(null); createGuestAccount(); renderApp(); });
+
+      els.loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+        const pin = document.getElementById("loginPin").value.trim();
+        const users = loadUsers(), idx = users.findIndex((u) => u.email.toLowerCase() === email);
+        if (idx === -1) return showAuthAlert("No existe ninguna cuenta registrada con ese correo.");
+        const user = users[idx], vault = user.securityVault;
+        if (vault.lockedUntil && Date.now() < vault.lockedUntil) return showAuthAlert(`Resguardo bloqueado. Espera ${Math.ceil((vault.lockedUntil - Date.now()) / 1000)}s.`);
+        if (user.passwordHash !== hashSecret(password) || vault.pinHash !== hashSecret(pin)) {
+          vault.failedAttempts = (vault.failedAttempts || 0) + 1;
+          if (vault.failedAttempts >= 4) vault.lockedUntil = Date.now() + 30000;
+          saveUsers(users);
+          return showAuthAlert("Contraseña o PIN del Resguardo incorrecto.");
+        }
+        saveGuestSession(null); vault.failedAttempts = 0; vault.lockedUntil = null;
+        vault.lastDevice = getDeviceFingerprint();
+        vault.auditLogs.unshift({ time: nowFullStamp(), event: `Inicio de sesión validado con PIN en ${vault.lastDevice}.` });
+        saveUsers(users); setSessionUserId(user.id); renderApp();
+      });
+
+      els.registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const phone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const pin = document.getElementById("regPin").value.trim();
+        const question = document.getElementById("regQuestion").value.trim();
+        const answer = document.getElementById("regAnswer").value.trim().toLowerCase();
+        if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN debe tener entre 4 y 6 dígitos numéricos.");
+        const users = loadUsers();
+        if (users.some((u) => u.email.toLowerCase() === email)) return showAuthAlert("Ese correo ya está registrado.");
+        let photoDataUrl = "";
+        try { photoDataUrl = await readImageFileAsDataUrl(document.getElementById("regPhoto").files?.[0] || null); }
+        catch (err) { return showAuthAlert(err.message); }
+        const newUser = {
+          id: `usr-${Date.now()}`, name, photo: photoDataUrl, email, phone, passwordHash: hashSecret(password),
+          securityVault: { vaultId: generateVaultId(false), pinHash: hashSecret(pin), securityQuestion: question, securityAnswerHash: hashSecret(answer), pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null, auditLogs: [{ time: nowFullStamp(), event: `Cuenta creada (${getDeviceFingerprint()}).` }] },
+          chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
+        };
+        saveGuestSession(null); users.push(newUser); saveUsers(users); setSessionUserId(newUser.id); renderApp();
+      });
+
+      els.demoUserBtn.addEventListener("click", () => {
+        saveGuestSession(null);
+        const users = loadUsers(), demo = users.find((u) => u.id === "usr-demo-01");
+        if (!demo) return;
+        demo.securityVault.lastDevice = getDeviceFingerprint();
+        saveUsers(users); setSessionUserId(demo.id); renderApp();
+      });
+
+      els.logoutBtn.addEventListener("click", () => {
+        const current = getCurrentUser();
+        if (current?.isGuest) saveGuestSession(null);
+        else if (current) appendUserSecurityLog(current.id, "Sesión cerrada manualmente.");
+        setSessionUserId(null); renderAuth();
+      });
+
+      function getBlockedSlotsForDate(dateStr, ignoreId = null, requiredSlots = 1) {
+        const dayAppts = loadAppointments().filter((a) => a.date === dateStr && a.status !== "Cancelada" && a.id !== ignoreId);
+        const blocked = new Set();
+
+        for (const appt of dayAppts) {
+          const idx = TIME_SLOTS.indexOf(appt.time);
+          const span = getServiceMeta(appt.service).slots || 1;
+          if (idx !== -1) {
+            for (let k = 0; k < span && idx + k < TIME_SLOTS.length; k++) {
+              blocked.add(TIME_SLOTS[idx + k]);
+            }
+          }
+        }
+
+        TIME_SLOTS.forEach((slot, idx) => {
+          if (isPastSlotToday(dateStr, slot)) {
+            blocked.add(slot);
+            return;
+          }
+          if (requiredSlots > 1) {
+            if (idx + requiredSlots > TIME_SLOTS.length) {
+              blocked.add(slot);
+            } else {
+              for (let k = 1; k < requiredSlots; k++) {
+                if (blocked.has(TIME_SLOTS[idx + k])) {
+                  blocked.add(slot);
+                  break;
+                }
+              }
+            }
+          }
+        });
+
+        return Array.from(blocked);
+      }
+
+      function getAvailabilityOverview(daysAhead = 14) {
+        const today = getTodayISO(), busyDays = [], freeDays = [];
+        for (let i = 0; i < daysAhead; i++) {
+          const d = addDaysISO(today, i), blocked = getBlockedSlotsForDate(d, null, 1), freeSlots = TIME_SLOTS.filter((s) => !blocked.includes(s));
+          if (freeSlots.length === 0) busyDays.push({ date: d, bookedCount: blocked.length });
+          else freeDays.push({ date: d, freeSlots });
+        }
+        return { busyDays, freeDays };
+      }
+
+      function renderCalendar() {
+        const todayISO = getTodayISO(), selectedDate = els.apptDate.value || todayISO;
+        const firstDay = new Date(calViewYear, calViewMonth, 1);
+        els.calMonthLabel.textContent = firstDay.toLocaleDateString("es-VE", { month: "long", year: "numeric" });
+        let startWeekday = firstDay.getDay() - 1; if (startWeekday < 0) startWeekday = 6;
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        els.calDaysGrid.innerHTML = "";
+        for (let i = 0; i < startWeekday; i++) els.calDaysGrid.appendChild(document.createElement("div"));
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${calViewYear}-${pad2(calViewMonth + 1)}-${pad2(day)}`;
+          const blocked = getBlockedSlotsForDate(iso), isPast = iso < todayISO, isFull = blocked.length >= TIME_SLOTS.length, hasBookings = blocked.length > 0 && !isFull;
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "cal-day-btn"; btn.textContent = String(day);
+          if (isPast) { btn.classList.add("past-day"); btn.disabled = true; }
+          if (hasBookings) btn.classList.add("has-bookings");
+          if (isFull) btn.classList.add("full-day");
+          if (iso === selectedDate) btn.classList.add("selected-day");
+          if (hasBookings || isFull) { const dot = document.createElement("span"); dot.className = "cal-day-dot"; btn.appendChild(dot); }
+          if (!isPast) btn.addEventListener("click", () => { els.apptDate.value = iso; selectedSlot = null; els.bookingAlert.classList.add("hidden"); renderAvailabilityAndSlots(true); });
+          els.calDaysGrid.appendChild(btn);
+        }
+      }
+
+      els.calPrevBtn.addEventListener("click", () => { calViewMonth -= 1; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } renderCalendar(); });
+      els.calNextBtn.addEventListener("click", () => { calViewMonth += 1; if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; } renderCalendar(); });
+
+      function renderAvailabilityAndSlots(syncMonthWithDate = true) {
+        const todayISO = getTodayISO();
+        els.apptDate.min = todayISO;
+        let selectedDate = els.apptDate.value || todayISO;
+        if (selectedDate < todayISO) selectedDate = todayISO;
+        els.apptDate.value = selectedDate;
+
+        if (syncMonthWithDate) {
+          const [selY, selM] = selectedDate.split("-").map(Number);
+          calViewYear = selY; calViewMonth = selM - 1;
+        }
+
+        const requiredSlots = getServiceMeta(els.apptService.value).slots || 1;
+        renderCalendar(); syncShoeQuantityUI();
+        const blocked = getBlockedSlotsForDate(selectedDate, null, requiredSlots);
+        const free = TIME_SLOTS.filter((s) => !blocked.includes(s));
+        const overview = getAvailabilityOverview(14);
+
+        if (selectedSlot && blocked.includes(selectedSlot)) selectedSlot = null;
+        if (free.length === 0) {
+          els.dateNotificationBox.className = "avail-banner full";
+          els.dateNotificationBox.innerHTML = `<strong>⛔ Sin cupos disponibles (${formatReadableDate(selectedDate)}):</strong> No hay horarios libres para este servicio/fecha.`;
+        } else {
+          els.dateNotificationBox.className = "avail-banner";
+          els.dateNotificationBox.innerHTML = `<strong>✅ ${formatReadableDate(selectedDate)}:</strong> ${free.length} hora(s) libre(s) de ${TIME_SLOTS.length}.<br><span style="color:var(--silver);">No disponibles: <strong>${blocked.length ? blocked.map(formatTime12h).join(", ") : "Ninguna"}</strong></span>`;
+        }
+        els.slotsGrid.innerHTML = "";
+        TIME_SLOTS.forEach((slot) => {
+          const isBlocked = blocked.includes(slot), btn = document.createElement("button");
+          btn.type = "button"; btn.textContent = isBlocked ? `${formatTime12h(slot)} ✖` : formatTime12h(slot);
+          btn.className = `slot-btn ${isBlocked ? "booked" : "free"}${selectedSlot === slot && !isBlocked ? " selected" : ""}`;
+          btn.disabled = isBlocked;
+          if (!isBlocked) btn.addEventListener("click", () => { selectedSlot = slot; els.bookingAlert.classList.add("hidden"); renderAvailabilityAndSlots(false); });
+          els.slotsGrid.appendChild(btn);
+        });
+        els.busyDaysList.innerHTML = overview.busyDays.length ? overview.busyDays.map((b) => `<span class="pill-busy">${formatReadableDate(b.date)} (${b.bookedCount}/${TIME_SLOTS.length})</span>`).join("") : `<span class="panel-sub">Ningún día lleno en los próximos 14 días.</span>`;
+        els.freeDaysList.innerHTML = overview.freeDays.slice(0, 5).map((f) => `<button type="button" class="pill-free" data-jump-date="${f.date}">${formatReadableDate(f.date)} (${f.freeSlots.length} libres)</button>`).join("");
+        els.freeDaysList.querySelectorAll("[data-jump-date]").forEach((btn) => {
+          btn.addEventListener("click", () => { els.apptDate.value = btn.getAttribute("data-jump-date"); selectedSlot = null; renderAvailabilityAndSlots(true); });
+        });
+      }
+
+      els.apptDate.addEventListener("change", () => { selectedSlot = null; renderAvailabilityAndSlots(true); });
+
+      function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, notes }, currentUser) {
+        if (!date || !time || !sneaker.trim()) return { ok: false, error: "Selecciona una fecha, un horario libre e indica el modelo del calzado." };
+        if (date < getTodayISO()) return { ok: false, error: "No se pueden agendar citas en fechas pasadas." };
+        const requiredSlots = getServiceMeta(service).slots || 1;
+        if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
+        const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1));
+        const total = count * getServiceUnitPrice(service);
+        const appt = { id: `apt-${Date.now()}-${Math.floor(Math.random() * 1000)}`, userId: currentUser.id, userName: currentUser.name, date, time, service, shoeCount: count, estimatedTotal: total, sneaker: sneaker.trim(), material, notes: (notes || "Sin notas extra").trim(), status: "Confirmada" };
+        const appts = loadAppointments(); appts.push(appt); saveAppointments(appts);
+        appendUserSecurityLog(currentUser.id, `Cita agendada: ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
+        return { ok: true, appt };
+      }
+
+      els.createApptBtn.addEventListener("click", () => {
+        const user = getCurrentUser(); if (!user) return;
+        const res = createAppointment({ date: els.apptDate.value, time: selectedSlot, service: els.apptService.value, shoeCount: selectedShoeCount, sneaker: els.apptSneaker.value, material: els.apptMaterial.value, notes: els.apptNotes.value }, user);
+        if (!res.ok) return showBookingAlert(res.error, true);
+        const waInfo = openWhatsAppForAppointment(res.appt, user);
+        showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl);
+        els.apptSneaker.value = ""; els.apptNotes.value = ""; selectedSlot = null; selectedShoeCount = 1;
+        renderAvailabilityAndSlots(true); renderAppointments();
+      });
+
+      function cancelAppointment(apptId) {
+        const appts = loadAppointments(), idx = appts.findIndex((a) => a.id === apptId);
+        if (idx === -1) return;
+        appts.splice(idx, 1); saveAppointments(appts);
+        renderAvailabilityAndSlots(false); renderAppointments();
+      }
+
+      function openRescheduleModal(appt) {
+        els.modalTitle.textContent = `Reprogramar: ${appt.sneaker}`;
+        const requiredSlots = getServiceMeta(appt.service).slots || 1;
+        const renderTimeOptions = (targetDate, currentSelected) => {
+          const blocked = getBlockedSlotsForDate(targetDate, appt.id, requiredSlots);
+          return TIME_SLOTS.map((s) => `<option value="${s}" ${blocked.includes(s) ? "disabled" : ""} ${s === currentSelected && !blocked.includes(s) ? "selected" : ""}>${formatTime12h(s)} ${blocked.includes(s) ? "(No disponible)" : "(Libre)"}</option>`).join("");
+        };
+        els.modalBody.innerHTML = `
+          <div class="form-group"><label>Nueva fecha</label><input id="reschDate" class="input" type="date" min="${getTodayISO()}" value="${escapeHTML(appt.date)}" /></div>
+          <div class="form-group"><label>Nuevo horario</label><select id="reschTime" class="select">${renderTimeOptions(appt.date, appt.time)}</select></div>
+          <div id="reschError" class="alert-box alert-error hidden"></div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;"><button id="cancelModalBtn" type="button" class="btn-secondary">Cancelar</button><button id="saveReschBtn" type="button" class="btn-primary" style="width:auto;">Guardar cambio</button></div>
+        `;
+        els.modalBackdrop.classList.remove("hidden");
+        const dateInput = document.getElementById("reschDate");
+        const timeSelect = document.getElementById("reschTime");
+        const errBox = document.getElementById("reschError");
+        dateInput.addEventListener("change", () => {
+          errBox.classList.add("hidden");
+          timeSelect.innerHTML = renderTimeOptions(dateInput.value, timeSelect.value);
+        });
+        document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+        document.getElementById("saveReschBtn").addEventListener("click", () => {
+          const nextDate = dateInput.value;
+          const nextTime = timeSelect.value;
+          const blocked = getBlockedSlotsForDate(nextDate, appt.id, requiredSlots);
+          if (!nextDate || nextDate < getTodayISO() || !nextTime || blocked.includes(nextTime)) {
+            errBox.textContent = "Selecciona una fecha válida y un horario libre.";
+            errBox.classList.remove("hidden");
+            return;
+          }
+          const all = loadAppointments(), t = all.find((a) => a.id === appt.id);
+          if (t) { t.date = nextDate; t.time = nextTime; t.status = "Reprogramada"; saveAppointments(all); }
+          closeModal(); renderAvailabilityAndSlots(false); renderAppointments();
+        });
+      }
+
+      function buildAiReportText() {
+        const users = loadUsers(), appts = loadAppointments(), overview = getAvailabilityOverview(14);
+        return { usersCount: users.length, apptsCount: appts.length, busyDaysCount: overview.busyDays.length, text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Cuentas registradas: ${users.length}\n• Citas activas: ${appts.length}\n• Días 100% llenos (próximos 14 días): ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544` };
+      }
+
+      function openSettingsAndProfileModal(initialTab = settingsActiveTab) {
+        const user = getCurrentUser(); if (!user) return;
+        settingsActiveTab = initialTab;
+        const v = user.securityVault || {};
+        let draftPhoto = user.photo || "";
+        els.modalTitle.textContent = "⚙️ Ajustes — Perfil, Resguardo y Reporte IA";
+        els.modalBody.innerHTML = `
+          <div class="settings-tabs">
+            <button id="stabProfile" type="button" class="settings-tab-btn ${settingsActiveTab === "profile" ? "active" : ""}">👤 Perfil</button>
+            <button id="stabSecurity" type="button" class="settings-tab-btn ${settingsActiveTab === "security" ? "active" : ""}">🛡️ Resguardo</button>
+            <button id="stabReport" type="button" class="settings-tab-btn ${settingsActiveTab === "report" ? "active" : ""}">📊 Reporte IA</button>
+          </div>
+          <div id="spanelProfile" class="${settingsActiveTab === "profile" ? "" : "hidden"}">
+            <div class="profile-avatar-row">
+              <div id="modalAvatarPreview" class="profile-avatar-preview">${draftPhoto ? `<img src="${escapeHTML(draftPhoto)}" alt="" />` : `<span>📷</span>`}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; color:var(--volt);">Foto y Nombre del Perfil</div>
+                <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                  <label class="btn-secondary" style="cursor:pointer;">Cambiar foto<input id="editPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+                  <button id="removePhotoBtn" type="button" class="btn-danger">Quitar foto</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group"><label>Nombre guardado</label><input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" /></div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
+              <button id="saveSettingsProfileBtn" type="button" class="btn-primary" style="width:auto;">Guardar</button>
+            </div>
+          </div>
+          <div id="spanelSecurity" class="${settingsActiveTab === "security" ? "" : "hidden"}">
+            <div class="vault-box">
+              <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
+              <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}</span></div>
+              <div class="kv-row"><span class="kv-label">Dispositivo</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
+            </div>
+            <div class="log-list">${(v.auditLogs || []).map((l) => `<div class="log-entry"><div>${escapeHTML(l.event)}</div><div style="opacity:.7;font-size:.7rem;">${escapeHTML(l.time)}</div></div>`).join("")}</div>
+          </div>
+          <div id="spanelReport" class="${settingsActiveTab === "report" ? "" : "hidden"}">
+            <div id="modalAiReportOutput" class="ai-report-card">${escapeHTML(buildAiReportText().text)}</div>
+          </div>
+        `;
+        els.modalBackdrop.classList.remove("hidden");
+        const setTab = (t) => {
+          settingsActiveTab = t;
+          document.getElementById("stabProfile").classList.toggle("active", t === "profile");
+          document.getElementById("stabSecurity").classList.toggle("active", t === "security");
+          document.getElementById("stabReport").classList.toggle("active", t === "report");
+          document.getElementById("spanelProfile").classList.toggle("hidden", t !== "profile");
+          document.getElementById("spanelSecurity").classList.toggle("hidden", t !== "security");
+          document.getElementById("spanelReport").classList.toggle("hidden", t !== "report");
+        };
+        document.getElementById("stabProfile").addEventListener("click", () => setTab("profile"));
+        document.getElementById("stabSecurity").addEventListener("click", () => setTab("security"));
+        document.getElementById("stabReport").addEventListener("click", () => setTab("report"));
+        document.getElementById("editPhotoInput").addEventListener("change", async (e) => {
+          if (!e.target.files?.[0]) return;
+          draftPhoto = await readImageFileAsDataUrl(e.target.files[0]);
+          document.getElementById("modalAvatarPreview").innerHTML = `<img src="${escapeHTML(draftPhoto)}" alt="" />`;
+        });
+        document.getElementById("removePhotoBtn").addEventListener("click", () => { draftPhoto = ""; document.getElementById("modalAvatarPreview").innerHTML = `<span>📷</span>`; });
+        document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+        document.getElementById("saveSettingsProfileBtn").addEventListener("click", () => {
+          updateCurrentUserProfile({ name: document.getElementById("editProfileName").value.trim(), photo: draftPhoto }, "Perfil actualizado desde Ajustes.");
+          closeModal(); renderApp();
+        });
+      }
+
+      els.openSettingsModalBtn.addEventListener("click", () => openSettingsAndProfileModal(settingsActiveTab));
+      els.topbarUserPhotoBtn.addEventListener("click", () => openSettingsAndProfileModal("profile"));
+      function closeModal() { els.modalBackdrop.classList.add("hidden"); els.modalBody.innerHTML = ""; }
+      els.closeModalBtn.addEventListener("click", closeModal);
+      els.modalBackdrop.addEventListener("click", (e) => { if (e.target === els.modalBackdrop) closeModal(); });
+
+      els.filterMineBtn.addEventListener("click", () => { apptFilterMode = "mine"; renderAppointments(); });
+      els.filterAllBtn.addEventListener("click", () => { apptFilterMode = "all"; renderAppointments(); });
+
+      function renderAppointments() {
+        const user = getCurrentUser(), uid = user ? user.id : null;
+        const allAppts = loadAppointments();
+        const appts = allAppts.filter((a) => apptFilterMode === "all" || a.userId === uid).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+        els.fabApptsBadge.textContent = String(appts.length);
+        els.fabApptsBadge.title = apptFilterMode === "mine" ? `${appts.length} cita(s) en Mis citas` : `${appts.length} cita(s) en Todas`;
+        els.filterMineBtn.style.borderColor = apptFilterMode === "mine" ? "var(--volt)" : "";
+        els.filterAllBtn.style.borderColor = apptFilterMode === "all" ? "var(--volt)" : "";
+        if (!appts.length) { els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">No hay citas registradas en esta vista.</div>`; return; }
+        els.appointmentsList.innerHTML = appts.map((a) => `
+          <div class="appt-item">
+            <div class="appt-top">
+              <div>
+                <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--volt);">${escapeHTML(a.service)}</span></div>
+                <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(a.shoeCount || 1))} ($${a.estimatedTotal || (a.shoeCount || 1) * getServiceUnitPrice(a.service)} est.)</div>
+              </div>
+              <span class="status-tag">${escapeHTML(a.status)}</span>
+            </div>
+            <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)}</div>
+            ${a.userId === uid ? `<div class="appt-actions">
+              <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
+              <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
+              <button type="button" class="btn-danger" data-cancel-id="${escapeHTML(a.id)}">Cancelar</button>
+            </div>` : ""}
+          </div>
+        `).join("");
+        els.appointmentsList.querySelectorAll("[data-wa-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-wa-id")); if (f) openWhatsAppForAppointment(f, getCurrentUser()); }));
+        els.appointmentsList.querySelectorAll("[data-resch-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-resch-id")); if (f) openRescheduleModal(f); }));
+        els.appointmentsList.querySelectorAll("[data-cancel-id]").forEach((b) => b.addEventListener("click", () => cancelAppointment(b.getAttribute("data-cancel-id"))));
+      }
+
+      function saveUserChat(messages) {
+        const user = getCurrentUser(); if (!user) return;
+        const trimmed = messages.slice(-60);
+        if (user.isGuest) { user.chatHistory = trimmed; saveGuestSession(user); return; }
+        const users = loadUsers(), idx = users.findIndex((u) => u.id === user.id);
+        if (idx !== -1) { users[idx].chatHistory = trimmed; saveUsers(users); }
+      }
+
+      function renderChat() {
+        const history = getCurrentUser()?.chatHistory || [];
+        els.chatBox.innerHTML = history.map((m) => `<div class="msg ${m.sender === "user" ? "user" : "bot"}"><div>${formatChatMessageHTML(m.text)}</div><div class="msg-meta">${escapeHTML(m.time || "")}</div></div>`).join("");
+        els.chatBox.scrollTop = els.chatBox.scrollHeight;
+      }
+
+      function generateAutomatedAiReply(rawPrompt, user) {
+        const q = rawPrompt.toLowerCase(), today = getTodayISO(), overview = getAvailabilityOverview(14);
+        if (/(agend|reserv|cita|apart|program)/.test(q)) {
+          const targetDate = parseFlexibleDateToISO(rawPrompt, today) || today;
+          const timeMatch = rawPrompt.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/);
+          const svc = q.includes("ozono") || q.includes("deep") ? SERVICES_CATALOG[1] : q.includes("gamuza") ? SERVICES_CATALOG[2] : q.includes("suela") ? SERVICES_CATALOG[3] : SERVICES_CATALOG[0];
+          const blocked = getBlockedSlotsForDate(targetDate, null, svc.slots || 1);
+          const free = TIME_SLOTS.filter((s) => !blocked.includes(s));
+          const chosenTime = timeMatch ? `${timeMatch[1].padStart(2, "0")}:00` : free[0];
+          if (!chosenTime || blocked.includes(chosenTime)) return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
+          const created = createAppointment({ date: targetDate, time: chosenTime, service: svc.name, shoeCount: selectedShoeCount, sneaker: "Sneakers Seleccionados", material: "Cuero / Sintético", notes: "Agendado vía Vanessa Shoes IA" }, user);
+          if (created.ok) { const wa = openWhatsAppForAppointment(created.appt, user); renderAvailabilityAndSlots(false); renderAppointments(); return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`; }
+          return created.error;
+        }
+        if (/(precio|costo|tarifa|servicio)/.test(q)) return SERVICES_CATALOG.map((s) => `• ${s.name} (${s.duration}): ${s.desc}`).join("\n");
+        if (/(ocupad|lleno|libre|cupo)/.test(q)) return `Días llenos: ${overview.busyDays.map((b) => formatReadableDate(b.date)).join(", ") || "Ninguno"}.\nPróximos con cupo: ${overview.freeDays.slice(0, 4).map((f) => formatReadableDate(f.date)).join(", ")}.`;
+        if (/(horario|caracas)/.test(q)) return `Atendemos de lunes a domingo de 8:00 AM a 7:00 PM (hora de Caracas: ${nowTimeStr()}).`;
+        return `Soy Vanessa Shoes 🤖. Pregúntame por precios, horarios o días disponibles, o escríbeme "Agéndame un Deep Spa mañana a las 11:00".`;
+      }
+
+      els.chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = els.chatInput.value.trim(), user = getCurrentUser();
+        if (!text || !user) return;
+        const history = Array.isArray(user.chatHistory) ? [...user.chatHistory] : [];
+        history.push({ sender: "user", text, time: nowTimeStr() });
+        history.push({ sender: "bot", text: generateAutomatedAiReply(text, user), time: nowTimeStr() });
+        saveUserChat(history); els.chatInput.value = ""; renderChat();
+      });
+      document.querySelectorAll(".q-chip").forEach((chip) => chip.addEventListener("click", () => { els.chatInput.value = chip.getAttribute("data-q") || ""; els.chatForm.dispatchEvent(new Event("submit", { cancelable: true })); }));
+      els.clearChatBtn.addEventListener("click", () => { saveUserChat([{ sender: "bot", text: "Chat reiniciado. Soy Vanessa Shoes, ¿en qué te ayudo?", time: nowTimeStr() }]); renderChat(); });
+
+      function renderAuth() {
+        stopCaracasClock();
+        els.appView.classList.add("hidden");
+        els.toggleAiFloatBtn.classList.add("hidden");
+        els.toggleApptsFloatBtn.classList.add("hidden");
+        els.agendaVanessaAiColumn.classList.add("hidden");
+        els.agendaApptsFloat.classList.add("hidden");
+        els.authView.classList.remove("hidden");
+        els.motionBackgroundLayer.classList.remove("hidden");
+        els.authCountBadge.textContent = `${loadUsers().length} cuenta(s) con resguardo activo`;
+      }
+
+      function renderApp() {
+        const user = getCurrentUser();
+        if (!user) return renderAuth();
+        els.motionBackgroundLayer.classList.add("hidden");
+        els.authView.classList.add("hidden");
+        els.appView.classList.remove("hidden");
+        els.toggleAiFloatBtn.classList.remove("hidden");
+        els.toggleApptsFloatBtn.classList.remove("hidden");
+        els.agendaVanessaAiColumn.classList.add("hidden");
+        els.agendaApptsFloat.classList.add("hidden");
+        renderTopbarUserPhotoOnly(user);
+        startCaracasClock();
+        renderAvailabilityAndSlots(true);
+        renderAppointments();
+        renderChat();
+      }
 
       seedInitialDataIfNeeded();
       if (getCurrentUser()) renderApp(); else renderAuth();
-
     })();
   </script>
 </body>
