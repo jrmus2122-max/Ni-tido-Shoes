@@ -186,7 +186,7 @@
       display: inline-flex; align-items: center; gap: 6px;
     }
     .wa-inline-link { display: inline-block; margin-top: 6px; color: var(--volt); font-weight: 700; text-decoration: underline; }
-    .auth-footer-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .auth-footer-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
     .alert-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; border: 1px solid transparent; }
     .alert-error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.42); color: #fecaca; }
     .alert-ok { background: rgba(36, 63, 247, 0.22); border-color: var(--volt); color: var(--silver); }
@@ -637,10 +637,7 @@
         <button type="submit" class="btn-primary">Registrarme y Activar Resguardo</button>
       </form>
 
-      <button id="guestLoginBtn" type="button" class="btn-guest">👋 Entrar como Invitado (Por ahora)</button>
-
       <div class="auth-footer-actions">
-        <button id="demoUserBtn" type="button" class="btn-secondary">⚡ Acceso Demo Cliente</button>
         <span id="authCountBadge" class="panel-sub"></span>
       </div>
       <div id="authAlert" class="alert-box hidden"></div>
@@ -1148,7 +1145,7 @@
       }
 
       function buildWhatsAppUrl(appt, user) {
-        const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
+        const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado";
         const deliveryLines = [];
         if (appt.address) deliveryLines.push(`Dirección / Referencia: ${appt.address}`);
         const cleanMapUrl = sanitizeHttpUrl(appt.location?.mapsUrl);
@@ -1220,51 +1217,74 @@
         } catch {}
       }
 
-      async function createGuestAccount() {
-        const stamp = nowFullStamp();
-        const pinHash = await hashSecretSHA256("0000");
-        const answerHash = await hashSecretSHA256("invitado");
-        const guest = {
-          id: `usr-guest-${Date.now()}`, isGuest: true, name: "Invitado", photo: "",
-          email: "invitado@temporal.local", phone: "Modo rápido temporal",
-          securityVault: {
-            vaultId: generateVaultId(true), pinHash,
-            securityQuestion: "Acceso temporal como invitado", securityAnswerHash: answerHash,
-            pinRotatedAt: stamp, lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
-            auditLogs: [{ time: stamp, event: `Ingreso rápido como Invitado activado (${getDeviceFingerprint()}).` }]
-          },
-          chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nEntraste como Invitado. Atendemos de 8:00 AM a 7:00 PM (hora de Caracas, excepto días festivos) y enviamos tus reservas al WhatsApp 0424-1995544.", time: nowTimeStr() }]
-        };
-        saveGuestSession(guest);
-        return guest;
+      // --- MANEJO SEGURO DE USUARIOS EN LOCALSTORAGE ---
+      function loadUsers() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEYS.USERS);
+          if (!stored) {
+            return [];
+          }
+          return JSON.parse(stored);
+        } catch (err) {
+          console.error("Error al leer usuarios de localStorage:", err);
+          return [];
+        }
       }
 
-      async function seedInitialDataIfNeeded() {
-        if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
-          const [passwordHash, pinHash, answerHash] = await Promise.all([
-            hashSecretSHA256("nitidos123"),
-            hashSecretSHA256("1234"),
-            hashSecretSHA256("caracas")
-          ]);
-          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([{
-            id: "usr-demo-01", name: "Camila Mendoza", photo: "", email: "demo@nitidosshoes.com",
-            phone: "+58 414-5550199", passwordHash,
-            securityVault: {
-              vaultId: "NS-VAULT-102488", pinHash,
-              securityQuestion: "¿Ciudad favorita para sneakers?", securityAnswerHash: answerHash,
-              pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
-              auditLogs: [{ time: nowFullStamp(), event: "Resguardo SHA-256 inicializado para cuenta Demo VIP." }]
-            },
-            chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas, excepto días festivos). Las citas agendadas se envían al WhatsApp 0424-1995544.", time: nowTimeStr() }]
-          }]));
+      function saveUsers(users) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+        } catch (err) {
+          console.error("Error al guardar usuarios en localStorage:", err);
         }
+      }
+
+      // Validación estricta para garantizar que nunca sobrescriba cuentas existentes
+      async function seedInitialDataIfNeeded() {
         if (!localStorage.getItem(STORAGE_KEYS.APPTS)) {
           localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify([]));
         }
+
+        const existingUsers = loadUsers();
+        if (existingUsers.length > 0) {
+          console.log("Ya existen usuarios registrados en el navegador. Saltando siembra inicial.");
+          return;
+        }
+
+        const [passwordHash, pinHash, answerHash] = await Promise.all([
+          hashSecretSHA256("nitidos123"),
+          hashSecretSHA256("1234"),
+          hashSecretSHA256("caracas")
+        ]);
+
+        const defaultDemoUser = {
+          id: "usr-demo-01",
+          name: "Camila Mendoza",
+          photo: "",
+          email: "demo@nitidosshoes.com",
+          phone: "+58 414-5550199",
+          passwordHash,
+          securityVault: {
+            vaultId: "NS-VAULT-102488",
+            pinHash,
+            securityQuestion: "¿Ciudad favorita para sneakers?",
+            securityAnswerHash: answerHash,
+            pinRotatedAt: nowFullStamp(),
+            lastDevice: getDeviceFingerprint(),
+            failedAttempts: 0,
+            lockedUntil: null,
+            auditLogs: [{ time: nowFullStamp(), event: "Resguardo SHA-256 inicializado para cuenta Demo VIP." }]
+          },
+          chatHistory: [{
+            sender: "bot",
+            text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas, excepto días festivos). Las citas agendadas se envían al WhatsApp 0424-1995544.",
+            time: nowTimeStr()
+          }]
+        };
+
+        saveUsers([defaultDemoUser]);
       }
 
-      function loadUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || "[]"); } catch { return []; } }
-      function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
       function loadAppointments() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APPTS) || "[]"); } catch { return []; } }
       function saveAppointments(appts) { localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
       function getSessionUserId() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
@@ -1338,8 +1358,6 @@
         loginForm: document.getElementById("loginForm"),
         registerForm: document.getElementById("registerForm"),
         forgotAccessBtn: document.getElementById("forgotAccessBtn"),
-        guestLoginBtn: document.getElementById("guestLoginBtn"),
-        demoUserBtn: document.getElementById("demoUserBtn"),
         authCountBadge: document.getElementById("authCountBadge"),
         authAlert: document.getElementById("authAlert"),
         topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
@@ -1515,7 +1533,7 @@
       function renderTopbarUserPhotoOnly(user) {
         els.topbarUserPhotoBtn.innerHTML = user?.photo ? `<img src="${escapeHTML(user.photo)}" alt="" />` : `<span class="user-photo-fallback">📷</span>`;
         if (els.menuUserName) els.menuUserName.textContent = user?.name || "Cliente";
-        if (els.menuUserSub) els.menuUserSub.textContent = user?.isGuest ? "Sesión de Invitado" : (user?.email || "NITIDOS SHOES");
+        if (els.menuUserSub) els.menuUserSub.textContent = user?.email || "NITIDOS SHOES";
       }
       function showAuthAlert(msg, isError = true) {
         els.authAlert.textContent = msg;
@@ -1608,8 +1626,6 @@
         });
       });
 
-      els.guestLoginBtn.addEventListener("click", async () => { setSessionUserId(null); await createGuestAccount(); renderApp(); });
-
       els.loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
@@ -1661,14 +1677,6 @@
           chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
         };
         saveGuestSession(null); users.push(newUser); saveUsers(users); setSessionUserId(newUser.id); renderApp();
-      });
-
-      els.demoUserBtn.addEventListener("click", () => {
-        saveGuestSession(null);
-        const users = loadUsers(), demo = users.find((u) => u.id === "usr-demo-01");
-        if (!demo) return;
-        demo.securityVault.lastDevice = getDeviceFingerprint();
-        saveUsers(users); setSessionUserId(demo.id); renderApp();
       });
 
       els.logoutBtn.addEventListener("click", () => {
