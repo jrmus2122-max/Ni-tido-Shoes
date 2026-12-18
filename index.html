@@ -196,7 +196,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .brand-mini { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand-mini p { font-size: 0.76rem; color: var(--silver); }
     .user-pill { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .user-photo-only {
       width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
@@ -782,6 +781,12 @@
         return null;
       }
 
+      function extractShoeCountFromText(rawText, fallbackQty = 1) {
+        const m = rawText.match(/\b([1-9]|10)\s*(?:par|pares|zapato|zapatos|sneaker|sneakers)\b/i);
+        if (m) return Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(m[1])));
+        return Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(fallbackQty) || 1));
+      }
+
       function formatReadableDate(isoDate) {
         if (!isoDate) return "";
         const [y, m, d] = isoDate.split("-").map(Number);
@@ -865,19 +870,26 @@
 
       function buildWhatsAppUrl(appt, user) {
         const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
-        const shoeCount = appt.shoeCount || 1;
-        const totalEst = appt.estimatedTotal || shoeCount * getServiceUnitPrice(appt.service);
         const message = [
-          "👟 *NUEVA CITA — NITIDOS SHOES (Sneaker Care & Spa)*",
-          `📌 *Estado:* ${appt.status}`,
-          `👤 *Cliente:* ${appt.userName}`,
-          `📞 *Teléfono cliente:* ${userPhone}`,
-          `👞 *Calzado:* ${appt.sneaker} (${appt.material})`,
-          `👟 *Cantidad a lavar:* ${formatPairsLabel(shoeCount)}`,
-          `✨ *Servicio:* ${appt.service} — *Total est.:* $${totalEst}`,
-          `📅 *Fecha:* ${formatReadableDate(appt.date)}`,
-          `🕒 *Hora (Caracas):* ${formatTime12h(appt.time)}`,
-          `📝 *Nota:* ${appt.notes || "Sin notas extra"}`
+          "NUEVA CITA",
+          "",
+          `Estado: ${appt.status}`,
+          "",
+          `Cliente: ${appt.userName}`,
+          "",
+          `Teléfono cliente: ${userPhone}`,
+          "",
+          `Calzado: ${appt.sneaker} (${appt.material})`,
+          "",
+          `Servicio: ${appt.service}`,
+          "",
+          `Fecha: ${formatReadableDate(appt.date)}`,
+          "",
+          `Hora (Caracas): ${formatTime12h(appt.time)}`,
+          "",
+          `Nota: ${appt.notes || "Sin notas extra"}`,
+          "",
+          "Gracias por confiar en nosotros …"
         ].join("\n");
         return `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       }
@@ -1132,8 +1144,11 @@
         els.authAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
         els.authAlert.classList.remove("hidden");
       }
-      function showBookingAlert(msg, isError = true, waUrl = null) {
-        els.bookingAlert.innerHTML = `<span>${escapeHTML(msg)}</span>` + (waUrl ? `<br><a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">Abrir mensaje en WhatsApp (0424-1995544)</a>` : "");
+      function showBookingAlert(msg, isError = true, waUrl = null, popUpBlocked = false) {
+        const extraLink = waUrl
+          ? `<br><a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">${popUpBlocked ? "Haz clic aquí para abrir WhatsApp (0424-1995544)" : "Abrir mensaje en WhatsApp (0424-1995544)"}</a>`
+          : "";
+        els.bookingAlert.innerHTML = `<span>${escapeHTML(msg)}</span>${extraLink}`;
         els.bookingAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
         els.bookingAlert.classList.remove("hidden");
       }
@@ -1147,7 +1162,9 @@
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
-        const pin = document.getElementById("loginPin").value.trim();
+        const pin = document.getElementById("loginPin").value.replace(/\D/g, "").slice(0, 6);
+        document.getElementById("loginPin").value = pin;
+        if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN del Resguardo debe tener entre 4 y 6 dígitos numéricos.");
         const users = loadUsers(), idx = users.findIndex((u) => u.email.toLowerCase() === email);
         if (idx === -1) return showAuthAlert("No existe ninguna cuenta registrada con ese correo.");
         const user = users[idx], vault = user.securityVault;
@@ -1170,7 +1187,8 @@
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const phone = document.getElementById("regPhone").value.trim();
         const password = document.getElementById("regPassword").value;
-        const pin = document.getElementById("regPin").value.trim();
+        const pin = document.getElementById("regPin").value.replace(/\D/g, "").slice(0, 6);
+        document.getElementById("regPin").value = pin;
         const question = document.getElementById("regQuestion").value.trim();
         const answer = document.getElementById("regAnswer").value.trim().toLowerCase();
         if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN debe tener entre 4 y 6 dígitos numéricos.");
@@ -1336,7 +1354,7 @@
         const res = createAppointment({ date: els.apptDate.value, time: selectedSlot, service: els.apptService.value, shoeCount: selectedShoeCount, sneaker: els.apptSneaker.value, material: els.apptMaterial.value, notes: els.apptNotes.value }, user);
         if (!res.ok) return showBookingAlert(res.error, true);
         const waInfo = openWhatsAppForAppointment(res.appt, user);
-        showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl);
+        showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl, !waInfo.opened);
         els.apptSneaker.value = ""; els.apptNotes.value = ""; selectedSlot = null; selectedShoeCount = 1;
         renderAvailabilityAndSlots(true); renderAppointments();
       });
@@ -1414,7 +1432,8 @@
               </div>
             </div>
             <div class="form-group"><label>Nombre guardado</label><input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" /></div>
-            <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <div id="settingsProfileError" class="alert-box alert-error hidden"></div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
               <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
               <button id="saveSettingsProfileBtn" type="button" class="btn-primary" style="width:auto;">Guardar</button>
             </div>
@@ -1432,6 +1451,7 @@
           </div>
         `;
         els.modalBackdrop.classList.remove("hidden");
+        const profileErr = document.getElementById("settingsProfileError");
         const setTab = (t) => {
           settingsActiveTab = t;
           document.getElementById("stabProfile").classList.toggle("active", t === "profile");
@@ -1440,16 +1460,29 @@
           document.getElementById("spanelProfile").classList.toggle("hidden", t !== "profile");
           document.getElementById("spanelSecurity").classList.toggle("hidden", t !== "security");
           document.getElementById("spanelReport").classList.toggle("hidden", t !== "report");
+          if (t === "report") {
+            document.getElementById("modalAiReportOutput").textContent = buildAiReportText().text;
+          }
         };
         document.getElementById("stabProfile").addEventListener("click", () => setTab("profile"));
         document.getElementById("stabSecurity").addEventListener("click", () => setTab("security"));
         document.getElementById("stabReport").addEventListener("click", () => setTab("report"));
         document.getElementById("editPhotoInput").addEventListener("change", async (e) => {
           if (!e.target.files?.[0]) return;
-          draftPhoto = await readImageFileAsDataUrl(e.target.files[0]);
-          document.getElementById("modalAvatarPreview").innerHTML = `<img src="${escapeHTML(draftPhoto)}" alt="" />`;
+          try {
+            draftPhoto = await readImageFileAsDataUrl(e.target.files[0]);
+            profileErr.classList.add("hidden");
+            document.getElementById("modalAvatarPreview").innerHTML = `<img src="${escapeHTML(draftPhoto)}" alt="" />`;
+          } catch (err) {
+            profileErr.textContent = err.message;
+            profileErr.classList.remove("hidden");
+          }
         });
-        document.getElementById("removePhotoBtn").addEventListener("click", () => { draftPhoto = ""; document.getElementById("modalAvatarPreview").innerHTML = `<span>📷</span>`; });
+        document.getElementById("removePhotoBtn").addEventListener("click", () => {
+          draftPhoto = "";
+          profileErr.classList.add("hidden");
+          document.getElementById("modalAvatarPreview").innerHTML = `<span>📷</span>`;
+        });
         document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
         document.getElementById("saveSettingsProfileBtn").addEventListener("click", () => {
           updateCurrentUserProfile({ name: document.getElementById("editProfileName").value.trim(), photo: draftPhoto }, "Perfil actualizado desde Ajustes.");
@@ -1520,8 +1553,9 @@
           const blocked = getBlockedSlotsForDate(targetDate, null, svc.slots || 1);
           const free = TIME_SLOTS.filter((s) => !blocked.includes(s));
           const chosenTime = timeMatch ? `${timeMatch[1].padStart(2, "0")}:00` : free[0];
+          const qty = extractShoeCountFromText(rawPrompt, selectedShoeCount);
           if (!chosenTime || blocked.includes(chosenTime)) return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
-          const created = createAppointment({ date: targetDate, time: chosenTime, service: svc.name, shoeCount: selectedShoeCount, sneaker: "Sneakers Seleccionados", material: "Cuero / Sintético", notes: "Agendado vía Vanessa Shoes IA" }, user);
+          const created = createAppointment({ date: targetDate, time: chosenTime, service: svc.name, shoeCount: qty, sneaker: "Sneakers Seleccionados", material: "Cuero / Sintético", notes: "Agendado vía Vanessa Shoes IA" }, user);
           if (created.ok) { const wa = openWhatsAppForAppointment(created.appt, user); renderAvailabilityAndSlots(false); renderAppointments(); return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`; }
           return created.error;
         }
