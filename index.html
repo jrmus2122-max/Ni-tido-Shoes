@@ -163,6 +163,11 @@
       border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--silver);
     }
     .btn-secondary:hover { background: rgba(215, 216, 223, 0.2); border-color: var(--silver); }
+    .btn-link-subtle {
+      display: inline-block; margin-top: 10px; font-size: 0.8rem; font-weight: 700;
+      color: var(--volt); text-decoration: underline; opacity: 0.92;
+    }
+    .btn-link-subtle:hover { opacity: 1; }
     .btn-settings {
       padding: 8px 13px; border-radius: 11px; background: rgba(226, 255, 4, 0.14);
       border: 1px solid var(--volt); color: var(--volt); font-size: 0.82rem; font-weight: 800;
@@ -239,7 +244,7 @@
     }
     .hamburger-dropdown {
       position: absolute; right: 0; top: calc(100% + 10px);
-      width: 235px; padding: 8px; border-radius: 16px;
+      width: 245px; padding: 8px; border-radius: 16px;
       background: var(--bg-soft); border: 1px solid var(--border-strong);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
       z-index: 55; display: flex; flex-direction: column; gap: 4px;
@@ -251,13 +256,31 @@
     .menu-user-name { font-size: 0.84rem; font-weight: 800; color: var(--volt); }
     .menu-user-sub { font-size: 0.72rem; color: var(--silver); opacity: 0.85; word-break: break-all; }
     .menu-item-btn {
-      width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px;
+      width: 100%; text-align: left; padding: 10px 11px; border-radius: 11px;
       font-size: 0.84rem; font-weight: 700; color: var(--silver);
-      display: flex; align-items: center; gap: 9px;
+      display: flex; align-items: center; gap: 10px;
     }
     .menu-item-btn:hover { background: rgba(36, 63, 247, 0.35); color: #ffffff; }
+    .menu-item-btn:hover .menu-icon-badge {
+      border-color: var(--volt);
+      background: rgba(226, 255, 4, 0.16);
+    }
+    .menu-icon-badge {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(25, 30, 35, 0.9); border: 1px solid rgba(226, 255, 4, 0.32);
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
     .menu-item-btn.menu-danger { color: #fecaca; }
+    .menu-item-btn.menu-danger .menu-icon-badge {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+    }
     .menu-item-btn.menu-danger:hover { background: rgba(239, 68, 68, 0.25); color: #ffffff; }
+    .menu-item-btn.menu-danger:hover .menu-icon-badge {
+      border-color: #fca5a5;
+      background: rgba(239, 68, 68, 0.3);
+    }
 
     /* CONTENEDOR CENTRADO PARA EL CALENDARIO */
     .app-container {
@@ -551,6 +574,9 @@
           <input id="loginPin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ej. 1234" required />
         </div>
         <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
+        <div style="text-align: right;">
+          <button id="forgotAccessBtn" type="button" class="btn-link-subtle">🔑 ¿Olvidaste tu contraseña o PIN?</button>
+        </div>
       </form>
 
       <form id="registerForm" class="hidden">
@@ -633,9 +659,34 @@
                 <div id="menuUserName" class="menu-user-name">Cliente</div>
                 <div id="menuUserSub" class="menu-user-sub">NITIDOS SHOES</div>
               </div>
-              <button id="menuProfileBtn" type="button" class="menu-item-btn" role="menuitem">👤 Mi Perfil</button>
-              <button id="openSettingsModalBtn" type="button" class="menu-item-btn" role="menuitem">⚙️ Ajustes y Resguardo</button>
-              <button id="logoutBtn" type="button" class="menu-item-btn menu-danger" role="menuitem">🚪 Cerrar sesión</button>
+              <button id="menuProfileBtn" type="button" class="menu-item-btn" role="menuitem">
+                <span class="menu-icon-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.6" stroke="#E2FF04" stroke-width="2.1"/>
+                    <path d="M5 19.5C5.9 16.2 8.7 14.5 12 14.5C15.3 14.5 18.1 16.2 19 19.5" stroke="#E2FF04" stroke-width="2.1" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Mi Perfil</span>
+              </button>
+              <button id="openSettingsModalBtn" type="button" class="menu-item-btn" role="menuitem">
+                <span class="menu-icon-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L19 6.2V11.8C19 16.3 16 20.1 12 21.5C8 20.1 5 16.3 5 11.8V6.2L12 3Z" stroke="#E2FF04" stroke-width="2.1" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="2.4" fill="#243FF7" stroke="#E2FF04" stroke-width="1.6"/>
+                  </svg>
+                </span>
+                <span>Ajustes y Resguardo</span>
+              </button>
+              <button id="logoutBtn" type="button" class="menu-item-btn menu-danger" role="menuitem">
+                <span class="menu-icon-badge" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M10 4H6C4.9 4 4 4.9 4 6V18C4 19.1 4.9 20 6 20H10" stroke="#f87171" stroke-width="2.1" stroke-linecap="round"/>
+                    <path d="M15 8L19.5 12L15 16" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 12H19" stroke="#f87171" stroke-width="2.1" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Cerrar sesión</span>
+              </button>
             </div>
           </div>
         </div>
@@ -820,7 +871,7 @@
     </div>
   </section>
 
-  <!-- MODAL AJUSTES / REPROGRAMAR -->
+  <!-- MODAL AJUSTES / REPROGRAMAR / RECUPERACIÓN -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="panel-head">
@@ -980,9 +1031,17 @@
         return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
+      function sanitizeHttpUrl(rawUrl) {
+        const s = String(rawUrl ?? "").trim();
+        return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+      }
+
       function formatChatMessageHTML(text) {
         const safe = escapeHTML(text);
-        return safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+        return safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+          const clean = sanitizeHttpUrl(url);
+          return clean ? `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>` : url;
+        });
       }
 
       function getServiceMeta(serviceName) {
@@ -1017,8 +1076,9 @@
         const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
         const deliveryLines = [];
         if (appt.address) deliveryLines.push(`Dirección / Referencia: ${appt.address}`);
-        if (appt.location && appt.location.mapsUrl) {
-          deliveryLines.push(`Ubicación GPS Delivery: ${appt.location.mapsUrl}`);
+        const cleanMapUrl = sanitizeHttpUrl(appt.location?.mapsUrl);
+        if (cleanMapUrl) {
+          deliveryLines.push(`Ubicación GPS Delivery: ${cleanMapUrl}`);
         } else if (!appt.address) {
           deliveryLines.push("Entrega: En tienda / Por coordinar");
         }
@@ -1034,7 +1094,7 @@
           "",
           `Calzado: ${appt.sneaker} (${appt.material})`,
           "",
-          `Servicio: ${appt.service}`,
+          `Servicio: ${appt.service} • ${formatPairsLabel(appt.shoeCount || 1)} ($${appt.estimatedTotal || (appt.shoeCount || 1) * getServiceUnitPrice(appt.service)} est.)`,
           "",
           `Fecha: ${formatReadableDate(appt.date)}`,
           "",
@@ -1214,6 +1274,7 @@
         tabRegister: document.getElementById("tabRegister"),
         loginForm: document.getElementById("loginForm"),
         registerForm: document.getElementById("registerForm"),
+        forgotAccessBtn: document.getElementById("forgotAccessBtn"),
         guestLoginBtn: document.getElementById("guestLoginBtn"),
         demoUserBtn: document.getElementById("demoUserBtn"),
         authCountBadge: document.getElementById("authCountBadge"),
@@ -1275,6 +1336,10 @@
       els.getDeliveryGpsBtn.addEventListener("click", () => {
         if (!("geolocation" in navigator)) {
           els.deliveryGpsStatus.innerHTML = '<span style="color:#fecaca;">Tu navegador no soporta geolocalización. Escribe tu dirección exacta arriba.</span>';
+          return;
+        }
+        if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+          els.deliveryGpsStatus.innerHTML = '<span style="color:#fecaca;">⚠️ En iPhone/Safari el GPS automático requiere abrir la página por <strong>HTTPS</strong>. Mientras tanto, escribe tu dirección exacta arriba.</span>';
           return;
         }
         els.getDeliveryGpsBtn.disabled = true;
@@ -1394,8 +1459,9 @@
         els.authAlert.classList.remove("hidden");
       }
       function showBookingAlert(msg, isError = true, waUrl = null, popUpBlocked = false) {
-        const extraLink = waUrl
-          ? `<br><a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">${popUpBlocked ? "Haz clic aquí para abrir WhatsApp (0424-1995544)" : "Abrir mensaje en WhatsApp (0424-1995544)"}</a>`
+        const cleanWa = sanitizeHttpUrl(waUrl);
+        const extraLink = cleanWa
+          ? `<br><a href="${escapeHTML(cleanWa)}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">${popUpBlocked ? "Haz clic aquí para abrir WhatsApp (0424-1995544)" : "Abrir mensaje en WhatsApp (0424-1995544)"}</a>`
           : "";
         els.bookingAlert.innerHTML = `<span>${escapeHTML(msg)}</span>${extraLink}`;
         els.bookingAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
@@ -1404,6 +1470,93 @@
 
       els.tabLogin.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabLogin.classList.add("active"); els.tabRegister.classList.remove("active"); els.loginForm.classList.remove("hidden"); els.registerForm.classList.add("hidden"); });
       els.tabRegister.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabRegister.classList.add("active"); els.tabLogin.classList.remove("active"); els.registerForm.classList.remove("hidden"); els.loginForm.classList.add("hidden"); });
+
+      /* RECUPERACIÓN DE CONTRASEÑA Y PIN MEDIANTE PREGUNTA SECRETA */
+      els.forgotAccessBtn.addEventListener("click", () => {
+        els.authAlert.classList.add("hidden");
+        els.modalTitle.textContent = "🔑 Recuperar Contraseña y PIN";
+        els.modalBody.innerHTML = `
+          <div class="form-group">
+            <label for="recEmail">Correo registrado</label>
+            <div style="display:flex; gap:8px;">
+              <input id="recEmail" class="input" type="email" placeholder="tu@correo.com" />
+              <button id="recLookupBtn" type="button" class="btn-secondary" style="white-space:nowrap;">Buscar cuenta</button>
+            </div>
+          </div>
+          <div id="recStep2" class="hidden">
+            <div class="vault-box">
+              <div class="kv-row"><span class="kv-label">Pregunta secreta</span><span id="recQuestionText" class="kv-val" style="color:var(--volt);"></span></div>
+            </div>
+            <div class="form-group">
+              <label for="recAnswer">Tu respuesta secreta</label>
+              <input id="recAnswer" class="input" type="text" placeholder="Escribe la respuesta" />
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="recNewPass">Nueva contraseña (mín. 6)</label>
+                <input id="recNewPass" class="input" type="password" minlength="6" placeholder="••••••••" />
+              </div>
+              <div class="form-group">
+                <label for="recNewPin">Nuevo PIN (4–6 dígitos)</label>
+                <input id="recNewPin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ej. 4829" />
+              </div>
+            </div>
+            <button id="recSaveBtn" type="button" class="btn-primary">Restablecer Acceso</button>
+          </div>
+          <div id="recAlert" class="alert-box hidden"></div>
+        `;
+        els.modalBackdrop.classList.remove("hidden");
+
+        let foundUserIndex = -1;
+        const recAlert = document.getElementById("recAlert");
+        const showRecMsg = (msg, isErr = true) => {
+          recAlert.textContent = msg;
+          recAlert.className = `alert-box ${isErr ? "alert-error" : "alert-ok"}`;
+          recAlert.classList.remove("hidden");
+        };
+
+        document.getElementById("recLookupBtn").addEventListener("click", () => {
+          const mail = document.getElementById("recEmail").value.trim().toLowerCase();
+          const users = loadUsers();
+          foundUserIndex = users.findIndex((u) => u.email.toLowerCase() === mail);
+          if (foundUserIndex === -1) {
+            document.getElementById("recStep2").classList.add("hidden");
+            return showRecMsg("No encontramos ninguna cuenta con ese correo.");
+          }
+          recAlert.classList.add("hidden");
+          document.getElementById("recQuestionText").textContent = users[foundUserIndex].securityVault?.securityQuestion || "¿Ciudad favorita para sneakers?";
+          document.getElementById("recStep2").classList.remove("hidden");
+        });
+
+        document.getElementById("recSaveBtn").addEventListener("click", async () => {
+          if (foundUserIndex === -1) return;
+          const users = loadUsers();
+          const target = users[foundUserIndex];
+          const ans = document.getElementById("recAnswer").value.trim().toLowerCase();
+          const newPass = document.getElementById("recNewPass").value;
+          const newPin = document.getElementById("recNewPin").value.replace(/\D/g, "").slice(0, 6);
+          if (!ans) return showRecMsg("Ingresa tu respuesta secreta.");
+          if (newPass.length < 6) return showRecMsg("La nueva contraseña debe tener al menos 6 caracteres.");
+          if (!/^\d{4,6}$/.test(newPin)) return showRecMsg("El nuevo PIN debe tener entre 4 y 6 dígitos.");
+
+          const ansOk = await verifySecretHash(ans, target.securityVault?.securityAnswerHash);
+          if (!ansOk) return showRecMsg("Respuesta secreta incorrecta.");
+
+          const [newPassHash, newPinHash] = await Promise.all([
+            hashSecretSHA256(newPass),
+            hashSecretSHA256(newPin)
+          ]);
+          target.passwordHash = newPassHash;
+          target.securityVault.pinHash = newPinHash;
+          target.securityVault.failedAttempts = 0;
+          target.securityVault.lockedUntil = null;
+          target.securityVault.pinRotatedAt = nowFullStamp();
+          target.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: "Contraseña y PIN restablecidos mediante pregunta secreta." });
+          saveUsers(users);
+          closeModal();
+          showAuthAlert("✅ Contraseña y PIN actualizados. Ya puedes iniciar sesión.", false);
+        });
+      });
 
       els.guestLoginBtn.addEventListener("click", async () => { setSessionUserId(null); await createGuestAccount(); renderApp(); });
 
@@ -1439,11 +1592,14 @@
         const name = document.getElementById("regName").value.trim();
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const phone = document.getElementById("regPhone").value.trim();
+        const phoneDigits = phone.replace(/\D/g, "");
         const password = document.getElementById("regPassword").value;
         const pin = document.getElementById("regPin").value.replace(/\D/g, "").slice(0, 6);
         document.getElementById("regPin").value = pin;
         const question = document.getElementById("regQuestion").value.trim();
         const answer = document.getElementById("regAnswer").value.trim().toLowerCase();
+        if (name.length < 2) return showAuthAlert("Ingresa tu nombre completo.");
+        if (phoneDigits.length < 10) return showAuthAlert("Ingresa un número de teléfono / WhatsApp válido (mínimo 10 dígitos).");
         if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN debe tener entre 4 y 6 dígitos numéricos.");
         const users = loadUsers();
         if (users.some((u) => u.email.toLowerCase() === email)) return showAuthAlert("Ese correo ya está registrado.");
@@ -1798,7 +1954,23 @@
               let importedCount = 0;
               for (const item of parsed.appointments) {
                 if (item && item.date && item.time && item.service && !currentAppts.some((x) => x.id === item.id)) {
-                  currentAppts.push({ ...item, userId: user.id, userName: user.name });
+                  const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(item.shoeCount) || 1));
+                  currentAppts.push({
+                    id: String(item.id || `apt-imp-${Date.now()}-${importedCount}`),
+                    userId: user.id,
+                    userName: user.name,
+                    date: String(item.date),
+                    time: String(item.time),
+                    service: String(item.service),
+                    shoeCount: count,
+                    estimatedTotal: Number(item.estimatedTotal) || count * getServiceUnitPrice(item.service),
+                    sneaker: String(item.sneaker || "Sneakers"),
+                    material: String(item.material || "Cuero / Sintético"),
+                    address: String(item.address || ""),
+                    location: item.location && sanitizeHttpUrl(item.location.mapsUrl) ? item.location : null,
+                    notes: String(item.notes || "Restaurada desde respaldo"),
+                    status: String(item.status || "Confirmada")
+                  });
                   importedCount++;
                 }
               }
@@ -1812,6 +1984,8 @@
               msgEl.textContent = err.message || "No se pudo leer el archivo JSON.";
               msgEl.className = "alert-box alert-error";
               msgEl.classList.remove("hidden");
+            } finally {
+              e.target.value = "";
             }
           };
           reader.readAsText(file);
@@ -1863,24 +2037,27 @@
         els.filterMineBtn.style.borderColor = apptFilterMode === "mine" ? "var(--volt)" : "";
         els.filterAllBtn.style.borderColor = apptFilterMode === "all" ? "var(--volt)" : "";
         if (!appts.length) { els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">No hay citas registradas en esta vista.</div>`; return; }
-        els.appointmentsList.innerHTML = appts.map((a) => `
-          <div class="appt-item">
-            <div class="appt-top">
-              <div>
-                <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--volt);">${escapeHTML(a.service)}</span></div>
-                <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(a.shoeCount || 1))} ($${a.estimatedTotal || (a.shoeCount || 1) * getServiceUnitPrice(a.service)} est.)</div>
+        els.appointmentsList.innerHTML = appts.map((a) => {
+          const cleanMapUrl = sanitizeHttpUrl(a.location?.mapsUrl);
+          return `
+            <div class="appt-item">
+              <div class="appt-top">
+                <div>
+                  <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--volt);">${escapeHTML(a.service)}</span></div>
+                  <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(a.shoeCount || 1))} ($${a.estimatedTotal || (a.shoeCount || 1) * getServiceUnitPrice(a.service)} est.)</div>
+                </div>
+                <span class="status-tag">${escapeHTML(a.status)}</span>
               </div>
-              <span class="status-tag">${escapeHTML(a.status)}</span>
+              <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)}</div>
+              ${a.address || cleanMapUrl ? `<div class="appt-meta">📍 ${escapeHTML(a.address || "Ubicación GPS")} ${cleanMapUrl ? `• <a href="${escapeHTML(cleanMapUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--volt);font-weight:700;">Ver mapa</a>` : ""}</div>` : ""}
+              ${a.userId === uid ? `<div class="appt-actions">
+                <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
+                <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
+                <button type="button" class="btn-danger" data-cancel-id="${escapeHTML(a.id)}">Cancelar</button>
+              </div>` : ""}
             </div>
-            <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)}</div>
-            ${a.address || a.location?.mapsUrl ? `<div class="appt-meta">📍 ${escapeHTML(a.address || "Ubicación GPS")} ${a.location?.mapsUrl ? `• <a href="${escapeHTML(a.location.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--volt);font-weight:700;">Ver mapa</a>` : ""}</div>` : ""}
-            ${a.userId === uid ? `<div class="appt-actions">
-              <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
-              <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
-              <button type="button" class="btn-danger" data-cancel-id="${escapeHTML(a.id)}">Cancelar</button>
-            </div>` : ""}
-          </div>
-        `).join("");
+          `;
+        }).join("");
         els.appointmentsList.querySelectorAll("[data-wa-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-wa-id")); if (f) openWhatsAppForAppointment(f, getCurrentUser()); }));
         els.appointmentsList.querySelectorAll("[data-resch-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-resch-id")); if (f) openRescheduleModal(f); }));
         els.appointmentsList.querySelectorAll("[data-cancel-id]").forEach((b) => b.addEventListener("click", () => cancelAppointment(b.getAttribute("data-cancel-id"))));
@@ -1924,19 +2101,27 @@
           const free = TIME_SLOTS.filter((s) => !blocked.includes(s));
           const chosenTime = extractedTime || free[0];
           const qty = extractShoeCountFromText(rawPrompt, selectedShoeCount);
-          if (!chosenTime || blocked.includes(chosenTime)) return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
+          if (!chosenTime || !TIME_SLOTS.includes(chosenTime) || blocked.includes(chosenTime)) {
+            return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
+          }
+          const sneakerName = els.apptSneaker.value.trim() || "Sneakers Seleccionados";
           const created = createAppointment({
             date: targetDate,
             time: chosenTime,
             service: svc.name,
             shoeCount: qty,
-            sneaker: "Sneakers Seleccionados",
-            material: q.includes("gamuza") ? "Gamuza / Nubuck" : "Cuero / Sintético",
+            sneaker: sneakerName,
+            material: q.includes("gamuza") ? "Gamuza / Nubuck" : els.apptMaterial.value,
             address: els.apptAddress.value,
             location: capturedDeliveryLocation,
-            notes: "Agendado vía Vanessa Shoes IA"
+            notes: els.apptNotes.value.trim() || "Agendado vía Vanessa Shoes IA"
           }, user);
-          if (created.ok) { const wa = openWhatsAppForAppointment(created.appt, user); renderAvailabilityAndSlots(false); renderAppointments(); return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`; }
+          if (created.ok) {
+            const wa = openWhatsAppForAppointment(created.appt, user);
+            renderAvailabilityAndSlots(false);
+            renderAppointments();
+            return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`;
+          }
           return created.error;
         }
         if (/(gamuza|nubuck|material|cuero|lona|mesh)/.test(q)) {
