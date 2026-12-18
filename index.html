@@ -335,6 +335,21 @@
     }
     .qty-chip-btn.active, .qty-chip-btn:hover { border-color: var(--volt); color: var(--volt); }
 
+    /* ==================== UBICACIÓN DELIVERY ==================== */
+    .delivery-loc-box {
+      padding: 12px; border-radius: 14px; background: rgba(25, 30, 35, 0.82);
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .delivery-loc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .delivery-loc-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .delivery-status-text {
+      font-size: 0.78rem; color: var(--silver); margin-top: 8px; line-height: 1.4;
+    }
+    .delivery-status-text a { color: var(--volt); font-weight: 700; text-decoration: underline; }
+
     /* ==================== AVAILABILITY & SLOTS ==================== */
     .avail-banner {
       padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
@@ -719,6 +734,19 @@
           </div>
         </div>
 
+        <!-- UBICACIÓN EXACTA PARA DELIVERY -->
+        <div class="delivery-loc-box">
+          <div class="delivery-loc-head">
+            <span class="shoe-qty-label">📍 Ubicación exacta para Delivery</span>
+            <div class="delivery-loc-actions">
+              <button id="getDeliveryGpsBtn" type="button" class="btn-settings">📍 Obtener mi ubicación GPS</button>
+              <button id="clearDeliveryGpsBtn" type="button" class="btn-danger hidden">Quitar GPS</button>
+            </div>
+          </div>
+          <input id="apptAddress" class="input" type="text" placeholder="Dirección escrita o punto de referencia (Ej. Av. Francisco de Miranda, Edif. Torre, Piso 4)" />
+          <div id="deliveryGpsStatus" class="delivery-status-text">Presiona "Obtener mi ubicación GPS" para enviar el pin exacto de Google Maps al motorizado.</div>
+        </div>
+
         <div class="form-group">
           <label for="apptNotes">Notas adicionales (manchas, olores, cordones)</label>
           <input id="apptNotes" class="input" type="text" placeholder="Ej. Manchas en puntera y suela amarilla" />
@@ -987,6 +1015,14 @@
 
       function buildWhatsAppUrl(appt, user) {
         const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado (Invitado)";
+        const deliveryLines = [];
+        if (appt.address) deliveryLines.push(`Dirección / Referencia: ${appt.address}`);
+        if (appt.location && appt.location.mapsUrl) {
+          deliveryLines.push(`Ubicación GPS Delivery: ${appt.location.mapsUrl}`);
+        } else if (!appt.address) {
+          deliveryLines.push("Entrega: En tienda / Por coordinar");
+        }
+
         const message = [
           "NUEVA CITA",
           "",
@@ -1004,6 +1040,7 @@
           "",
           `Hora (Caracas): ${formatTime12h(appt.time)}`,
           "",
+          ...deliveryLines.flatMap((line) => [line, ""]),
           `Nota: ${appt.notes || "Sin notas extra"}`,
           "",
           "Gracias por confiar en nosotros …"
@@ -1157,6 +1194,7 @@
       }
 
       let selectedSlot = null, selectedShoeCount = 1, apptFilterMode = "mine";
+      let capturedDeliveryLocation = null;
       const initParts = getTodayISO().split("-").map(Number);
       let calViewYear = initParts[0], calViewMonth = initParts[1] - 1;
       let settingsActiveTab = "profile";
@@ -1203,6 +1241,10 @@
         slotsGrid: document.getElementById("slotsGrid"),
         apptSneaker: document.getElementById("apptSneaker"),
         apptMaterial: document.getElementById("apptMaterial"),
+        getDeliveryGpsBtn: document.getElementById("getDeliveryGpsBtn"),
+        clearDeliveryGpsBtn: document.getElementById("clearDeliveryGpsBtn"),
+        apptAddress: document.getElementById("apptAddress"),
+        deliveryGpsStatus: document.getElementById("deliveryGpsStatus"),
         apptNotes: document.getElementById("apptNotes"),
         createApptBtn: document.getElementById("createApptBtn"),
         bookingAlert: document.getElementById("bookingAlert"),
@@ -1220,6 +1262,51 @@
         modalBody: document.getElementById("modalBody"),
         closeModalBtn: document.getElementById("closeModalBtn")
       };
+
+      /* GEOLOCALIZACIÓN EXACTA PARA DELIVERY */
+      function resetDeliveryLocationUI() {
+        capturedDeliveryLocation = null;
+        els.clearDeliveryGpsBtn.classList.add("hidden");
+        els.getDeliveryGpsBtn.textContent = "📍 Obtener mi ubicación GPS";
+        els.getDeliveryGpsBtn.disabled = false;
+        els.deliveryGpsStatus.innerHTML = 'Presiona "Obtener mi ubicación GPS" para enviar el pin exacto de Google Maps al motorizado.';
+      }
+
+      els.getDeliveryGpsBtn.addEventListener("click", () => {
+        if (!("geolocation" in navigator)) {
+          els.deliveryGpsStatus.innerHTML = '<span style="color:#fecaca;">Tu navegador no soporta geolocalización. Escribe tu dirección exacta arriba.</span>';
+          return;
+        }
+        els.getDeliveryGpsBtn.disabled = true;
+        els.getDeliveryGpsBtn.textContent = "⏳ Obteniendo GPS...";
+        els.deliveryGpsStatus.textContent = "Buscando coordenadas exactas...";
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(6));
+            const lng = Number(pos.coords.longitude.toFixed(6));
+            const accuracy = Math.round(pos.coords.accuracy || 0);
+            const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+            capturedDeliveryLocation = { lat, lng, accuracy, mapsUrl };
+
+            els.getDeliveryGpsBtn.disabled = false;
+            els.getDeliveryGpsBtn.textContent = "✅ Ubicación GPS lista";
+            els.clearDeliveryGpsBtn.classList.remove("hidden");
+            els.deliveryGpsStatus.innerHTML = `✅ Coordenadas fijadas (<strong>${lat}, ${lng}</strong> • precisión ±${accuracy}m) — <a href="${escapeHTML(mapsUrl)}" target="_blank" rel="noopener noreferrer">Verificar en Google Maps</a>`;
+          },
+          (err) => {
+            els.getDeliveryGpsBtn.disabled = false;
+            els.getDeliveryGpsBtn.textContent = "📍 Obtener mi ubicación GPS";
+            const reason = err.code === 1
+              ? "Permiso de ubicación denegado. Activa el GPS en tu navegador o escribe la dirección arriba."
+              : "No se pudo fijar el GPS automáticamente. Escribe la dirección exacta arriba.";
+            els.deliveryGpsStatus.innerHTML = `<span style="color:#fecaca;">⚠️ ${escapeHTML(reason)}</span>`;
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+      });
+
+      els.clearDeliveryGpsBtn.addEventListener("click", resetDeliveryLocationUI);
 
       /* MENÚ HAMBURGUESA (TRES BARRITAS) */
       function closeHamburgerMenu() {
@@ -1508,14 +1595,29 @@
 
       els.apptDate.addEventListener("change", () => { selectedSlot = null; renderAvailabilityAndSlots(true); });
 
-      function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, notes }, currentUser) {
+      function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, address = "", location = null, notes }, currentUser) {
         if (!date || !time || !sneaker.trim()) return { ok: false, error: "Selecciona una fecha, un horario libre e indica el modelo del calzado." };
         if (date < getTodayISO()) return { ok: false, error: "No se pueden agendar citas en fechas pasadas." };
         const requiredSlots = getServiceMeta(service).slots || 1;
         if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
         const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1));
         const total = count * getServiceUnitPrice(service);
-        const appt = { id: `apt-${Date.now()}-${Math.floor(Math.random() * 1000)}`, userId: currentUser.id, userName: currentUser.name, date, time, service, shoeCount: count, estimatedTotal: total, sneaker: sneaker.trim(), material, notes: (notes || "Sin notas extra").trim(), status: "Confirmada" };
+        const appt = {
+          id: `apt-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          userId: currentUser.id,
+          userName: currentUser.name,
+          date,
+          time,
+          service,
+          shoeCount: count,
+          estimatedTotal: total,
+          sneaker: sneaker.trim(),
+          material,
+          address: String(address || "").trim(),
+          location: location || null,
+          notes: (notes || "Sin notas extra").trim(),
+          status: "Confirmada"
+        };
         const appts = loadAppointments(); appts.push(appt); saveAppointments(appts);
         appendUserSecurityLog(currentUser.id, `Cita agendada: ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
         return { ok: true, appt };
@@ -1523,11 +1625,23 @@
 
       els.createApptBtn.addEventListener("click", () => {
         const user = getCurrentUser(); if (!user) return;
-        const res = createAppointment({ date: els.apptDate.value, time: selectedSlot, service: els.apptService.value, shoeCount: selectedShoeCount, sneaker: els.apptSneaker.value, material: els.apptMaterial.value, notes: els.apptNotes.value }, user);
+        const res = createAppointment({
+          date: els.apptDate.value,
+          time: selectedSlot,
+          service: els.apptService.value,
+          shoeCount: selectedShoeCount,
+          sneaker: els.apptSneaker.value,
+          material: els.apptMaterial.value,
+          address: els.apptAddress.value,
+          location: capturedDeliveryLocation,
+          notes: els.apptNotes.value
+        }, user);
         if (!res.ok) return showBookingAlert(res.error, true);
         const waInfo = openWhatsAppForAppointment(res.appt, user);
         showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl, !waInfo.opened);
-        els.apptSneaker.value = ""; els.apptNotes.value = ""; selectedSlot = null; selectedShoeCount = 1;
+        els.apptSneaker.value = ""; els.apptNotes.value = ""; els.apptAddress.value = "";
+        resetDeliveryLocationUI();
+        selectedSlot = null; selectedShoeCount = 1;
         renderAvailabilityAndSlots(true); renderAppointments();
       });
 
@@ -1759,6 +1873,7 @@
               <span class="status-tag">${escapeHTML(a.status)}</span>
             </div>
             <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)}</div>
+            ${a.address || a.location?.mapsUrl ? `<div class="appt-meta">📍 ${escapeHTML(a.address || "Ubicación GPS")} ${a.location?.mapsUrl ? `• <a href="${escapeHTML(a.location.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--volt);font-weight:700;">Ver mapa</a>` : ""}</div>` : ""}
             ${a.userId === uid ? `<div class="appt-actions">
               <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
               <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
@@ -1810,15 +1925,25 @@
           const chosenTime = extractedTime || free[0];
           const qty = extractShoeCountFromText(rawPrompt, selectedShoeCount);
           if (!chosenTime || blocked.includes(chosenTime)) return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
-          const created = createAppointment({ date: targetDate, time: chosenTime, service: svc.name, shoeCount: qty, sneaker: "Sneakers Seleccionados", material: q.includes("gamuza") ? "Gamuza / Nubuck" : "Cuero / Sintético", notes: "Agendado vía Vanessa Shoes IA" }, user);
+          const created = createAppointment({
+            date: targetDate,
+            time: chosenTime,
+            service: svc.name,
+            shoeCount: qty,
+            sneaker: "Sneakers Seleccionados",
+            material: q.includes("gamuza") ? "Gamuza / Nubuck" : "Cuero / Sintético",
+            address: els.apptAddress.value,
+            location: capturedDeliveryLocation,
+            notes: "Agendado vía Vanessa Shoes IA"
+          }, user);
           if (created.ok) { const wa = openWhatsAppForAppointment(created.appt, user); renderAvailabilityAndSlots(false); renderAppointments(); return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`; }
           return created.error;
         }
         if (/(gamuza|nubuck|material|cuero|lona|mesh)/.test(q)) {
           return "👞 Cuidado por material:\n• Gamuza / Nubuck: limpieza en seco con cepillo de cerdas suaves, borrador especial y repelente hidrofóbico (sin sumergir en agua).\n• Cuero / Sintético: espuma neutra, acondicionador y limpieza profunda de suela.\n• Mesh / Lona: lavado delicado con secado controlado para conservar forma y color.";
         }
-        if (/(tarda|tiempo|entrega|duracion|duración)/.test(q)) {
-          return "⏱️ Tiempos y entrega:\n• Express Clean: ~35 min.\n• Deep Spa & Ozone: ~75 min.\n• Suede & Nubuck Care: ~90 min.\n• Midsole & Restoration: ~2 horas.\nRecibimos y entregamos en tienda (8:00 AM a 7:00 PM) o coordinamos entrega vía WhatsApp 0424-1995544.";
+        if (/(tarda|tiempo|entrega|duracion|duración|delivery|ubicacion|ubicación)/.test(q)) {
+          return "⏱️ Tiempos y entrega:\n• Express Clean: ~35 min.\n• Deep Spa & Ozone: ~75 min.\n• Suede & Nubuck Care: ~90 min.\n• Midsole & Restoration: ~2 horas.\nPuedes activar tu ubicación GPS exacta en el formulario para que el delivery llegue directo a tu puerta o coordinar vía WhatsApp 0424-1995544.";
         }
         if (/(precio|costo|tarifa|servicio)/.test(q)) return SERVICES_CATALOG.map((s) => `• ${s.name} (${s.duration}): ${s.desc}`).join("\n");
         if (/(ocupad|lleno|libre|cupo)/.test(q)) return `Días llenos: ${overview.busyDays.map((b) => formatReadableDate(b.date)).join(", ") || "Ninguno"}.\nPróximos con cupo: ${overview.freeDays.slice(0, 4).map((f) => formatReadableDate(f.date)).join(", ")}.`;
