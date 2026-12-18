@@ -569,13 +569,9 @@
           <label for="loginPassword">Contraseña</label>
           <input id="loginPassword" class="input" type="password" placeholder="••••••••" required />
         </div>
-        <div class="form-group">
-          <label for="loginPin">PIN del Resguardo de Seguridad (4 a 6 dígitos)</label>
-          <input id="loginPin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ej. 1234" required />
-        </div>
         <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
         <div style="text-align: right;">
-          <button id="forgotAccessBtn" type="button" class="btn-link-subtle">🔑 ¿Olvidaste tu contraseña o PIN?</button>
+          <button id="forgotAccessBtn" type="button" class="btn-link-subtle">🔑 ¿Olvidaste tu contraseña?</button>
         </div>
       </form>
 
@@ -624,7 +620,7 @@
       <button id="guestLoginBtn" type="button" class="btn-guest">👋 Entrar como Invitado (Por ahora)</button>
 
       <div class="auth-footer-actions">
-        <button id="demoUserBtn" type="button" class="btn-secondary">⚡ Acceso Demo Cliente (PIN: 1234)</button>
+        <button id="demoUserBtn" type="button" class="btn-secondary">⚡ Acceso Demo Cliente</button>
         <span id="authCountBadge" class="panel-sub"></span>
       </div>
       <div id="authAlert" class="alert-box hidden"></div>
@@ -1471,10 +1467,10 @@
       els.tabLogin.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabLogin.classList.add("active"); els.tabRegister.classList.remove("active"); els.loginForm.classList.remove("hidden"); els.registerForm.classList.add("hidden"); });
       els.tabRegister.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabRegister.classList.add("active"); els.tabLogin.classList.remove("active"); els.registerForm.classList.remove("hidden"); els.loginForm.classList.add("hidden"); });
 
-      /* RECUPERACIÓN DE CONTRASEÑA Y PIN MEDIANTE PREGUNTA SECRETA */
+      /* RECUPERACIÓN DE CONTRASEÑA MEDIANTE PREGUNTA SECRETA */
       els.forgotAccessBtn.addEventListener("click", () => {
         els.authAlert.classList.add("hidden");
-        els.modalTitle.textContent = "🔑 Recuperar Contraseña y PIN";
+        els.modalTitle.textContent = "🔑 Recuperar Contraseña";
         els.modalBody.innerHTML = `
           <div class="form-group">
             <label for="recEmail">Correo registrado</label>
@@ -1491,17 +1487,11 @@
               <label for="recAnswer">Tu respuesta secreta</label>
               <input id="recAnswer" class="input" type="text" placeholder="Escribe la respuesta" />
             </div>
-            <div class="row-2">
-              <div class="form-group">
-                <label for="recNewPass">Nueva contraseña (mín. 6)</label>
-                <input id="recNewPass" class="input" type="password" minlength="6" placeholder="••••••••" />
-              </div>
-              <div class="form-group">
-                <label for="recNewPin">Nuevo PIN (4–6 dígitos)</label>
-                <input id="recNewPin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ej. 4829" />
-              </div>
+            <div class="form-group">
+              <label for="recNewPass">Nueva contraseña (mín. 6 caracteres)</label>
+              <input id="recNewPass" class="input" type="password" minlength="6" placeholder="••••••••" />
             </div>
-            <button id="recSaveBtn" type="button" class="btn-primary">Restablecer Acceso</button>
+            <button id="recSaveBtn" type="button" class="btn-primary">Restablecer Contraseña</button>
           </div>
           <div id="recAlert" class="alert-box hidden"></div>
         `;
@@ -1534,27 +1524,19 @@
           const target = users[foundUserIndex];
           const ans = document.getElementById("recAnswer").value.trim().toLowerCase();
           const newPass = document.getElementById("recNewPass").value;
-          const newPin = document.getElementById("recNewPin").value.replace(/\D/g, "").slice(0, 6);
           if (!ans) return showRecMsg("Ingresa tu respuesta secreta.");
           if (newPass.length < 6) return showRecMsg("La nueva contraseña debe tener al menos 6 caracteres.");
-          if (!/^\d{4,6}$/.test(newPin)) return showRecMsg("El nuevo PIN debe tener entre 4 y 6 dígitos.");
 
           const ansOk = await verifySecretHash(ans, target.securityVault?.securityAnswerHash);
           if (!ansOk) return showRecMsg("Respuesta secreta incorrecta.");
 
-          const [newPassHash, newPinHash] = await Promise.all([
-            hashSecretSHA256(newPass),
-            hashSecretSHA256(newPin)
-          ]);
-          target.passwordHash = newPassHash;
-          target.securityVault.pinHash = newPinHash;
+          target.passwordHash = await hashSecretSHA256(newPass);
           target.securityVault.failedAttempts = 0;
           target.securityVault.lockedUntil = null;
-          target.securityVault.pinRotatedAt = nowFullStamp();
-          target.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: "Contraseña y PIN restablecidos mediante pregunta secreta." });
+          target.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: "Contraseña restablecida mediante pregunta secreta." });
           saveUsers(users);
           closeModal();
-          showAuthAlert("✅ Contraseña y PIN actualizados. Ya puedes iniciar sesión.", false);
+          showAuthAlert("✅ Contraseña actualizada. Ya puedes iniciar sesión.", false);
         });
       });
 
@@ -1564,26 +1546,20 @@
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
-        const pin = document.getElementById("loginPin").value.replace(/\D/g, "").slice(0, 6);
-        document.getElementById("loginPin").value = pin;
-        if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN del Resguardo debe tener entre 4 y 6 dígitos numéricos.");
         const users = loadUsers(), idx = users.findIndex((u) => u.email.toLowerCase() === email);
         if (idx === -1) return showAuthAlert("No existe ninguna cuenta registrada con ese correo.");
         const user = users[idx], vault = user.securityVault;
-        if (vault.lockedUntil && Date.now() < vault.lockedUntil) return showAuthAlert(`Resguardo bloqueado. Espera ${Math.ceil((vault.lockedUntil - Date.now()) / 1000)}s.`);
-        const [passOk, pinOk] = await Promise.all([
-          verifySecretHash(password, user.passwordHash),
-          verifySecretHash(pin, vault.pinHash)
-        ]);
-        if (!passOk || !pinOk) {
+        if (vault.lockedUntil && Date.now() < vault.lockedUntil) return showAuthAlert(`Acceso bloqueado temporalmente. Espera ${Math.ceil((vault.lockedUntil - Date.now()) / 1000)}s.`);
+        const passOk = await verifySecretHash(password, user.passwordHash);
+        if (!passOk) {
           vault.failedAttempts = (vault.failedAttempts || 0) + 1;
           if (vault.failedAttempts >= 4) vault.lockedUntil = Date.now() + 30000;
           saveUsers(users);
-          return showAuthAlert("Contraseña o PIN del Resguardo incorrecto.");
+          return showAuthAlert("Correo o contraseña incorrecta.");
         }
         saveGuestSession(null); vault.failedAttempts = 0; vault.lockedUntil = null;
         vault.lastDevice = getDeviceFingerprint();
-        vault.auditLogs.unshift({ time: nowFullStamp(), event: `Inicio de sesión validado con PIN (SHA-256) en ${vault.lastDevice}.` });
+        vault.auditLogs.unshift({ time: nowFullStamp(), event: `Inicio de sesión validado (SHA-256) en ${vault.lastDevice}.` });
         saveUsers(users); setSessionUserId(user.id); renderApp();
       });
 
