@@ -24,6 +24,7 @@
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --holiday: #a855f7;
       --radius: 18px;
       --shadow: 0 20px 50px rgba(14, 18, 22, 0.55);
     }
@@ -323,10 +324,24 @@
     .cal-day-btn:hover:not(:disabled) { border-color: var(--volt); background: rgba(36, 63, 247, 0.45); color: #ffffff; }
     .cal-day-btn.has-bookings { border-color: rgba(245, 158, 11, 0.75); background: rgba(245, 158, 11, 0.22); color: #fde68a; }
     .cal-day-btn.full-day { border-color: rgba(239, 68, 68, 0.75); background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+    .cal-day-btn.holiday-day {
+      border-color: rgba(168, 85, 247, 0.65);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(168, 85, 247, 0.22),
+        rgba(168, 85, 247, 0.22) 5px,
+        rgba(25, 30, 35, 0.82) 5px,
+        rgba(25, 30, 35, 0.82) 10px
+      );
+      color: #e9d5ff;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
     .cal-day-btn.selected-day { border-color: var(--volt); background: var(--royal); color: #ffffff; box-shadow: 0 0 0 1px var(--volt); }
     .cal-day-btn.past-day { opacity: 0.35; cursor: not-allowed; }
     .cal-day-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 3px; background: var(--volt); }
     .cal-day-btn.full-day .cal-day-dot { background: var(--danger); }
+    .cal-day-btn.holiday-day .cal-day-dot { background: var(--holiday); }
     .cal-legend { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--silver); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .legend-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
@@ -380,6 +395,7 @@
       color: var(--silver); margin-bottom: 14px; font-size: 0.85rem;
     }
     .avail-banner.full { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.16); }
+    .avail-banner.holiday { border-color: rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.18); color: #f3e8ff; }
     .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0 14px; }
     .slot-btn {
       padding: 9px 6px; border-radius: 11px; border: 1px solid var(--border);
@@ -395,6 +411,10 @@
     .pill-busy {
       padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
       background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca;
+    }
+    .pill-holiday {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
+      background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.5); color: #e9d5ff;
     }
     .pill-free {
       padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
@@ -694,7 +714,7 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
-            <div class="panel-sub">Los números marcados indican días con horas ya asignadas</div>
+            <div class="panel-sub">Agenda limpia • Días festivos bloqueados automáticamente</div>
           </div>
         </div>
 
@@ -717,8 +737,9 @@
           <div id="calDaysGrid" class="cal-days"></div>
           <div class="cal-legend">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--royal);"></span>Seleccionado</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.8);"></span>Con horas asignadas</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: rgba(239,68,68,0.85);"></span>Día lleno</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.8);"></span>Con citas</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(239,68,68,0.85);"></span>Lleno</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(168,85,247,0.85);"></span>Día festivo (Cerrado)</span>
           </div>
         </div>
 
@@ -761,7 +782,7 @@
         </div>
 
         <div class="form-group">
-          <label>Horarios disponibles (8:00 AM a 7:00 PM — ocupados bloqueados)</label>
+          <label>Horarios disponibles (8:00 AM a 7:00 PM — ocupados y festivos bloqueados)</label>
           <div id="slotsGrid" class="slots-grid"></div>
         </div>
 
@@ -803,9 +824,11 @@
         <div id="bookingAlert" class="alert-box hidden"></div>
 
         <div style="margin-top: 14px;">
-          <div class="panel-sub" style="margin-bottom: 4px;"><strong>Días ocupados (agenda llena):</strong></div>
+          <div class="panel-sub" style="margin-bottom: 4px;"><strong>Días festivos bloqueados (este mes y próximo):</strong></div>
+          <div id="holidayDaysList" class="busy-days-list"></div>
+          <div class="panel-sub" style="margin-top: 10px; margin-bottom: 4px;"><strong>Días ocupados (agenda llena):</strong></div>
           <div id="busyDaysList" class="busy-days-list"></div>
-          <div class="panel-sub" style="margin-top: 10px; margin-bottom: 4px;"><strong>Próximos días con cupos libres:</strong></div>
+          <div class="panel-sub" style="margin-top: 10px; margin-bottom: 4px;"><strong>Próximos días laborables con cupos libres:</strong></div>
           <div id="freeDaysList" class="busy-days-list"></div>
         </div>
       </div>
@@ -830,7 +853,7 @@
       <div class="floating-window-body">
         <div class="quick-prompts">
           <button class="q-chip" data-q="¿Qué precios y servicios tienen?" type="button">💲 Precios y servicios</button>
-          <button class="q-chip" data-q="¿Qué días están ocupados y qué días hay cupo?" type="button">📅 Días ocupados/libres</button>
+          <button class="q-chip" data-q="¿Qué días están ocupados, festivos y qué días hay cupo?" type="button">📅 Festivos y cupos</button>
           <button class="q-chip" data-q="¿Cuál es el horario de atención en Caracas?" type="button">🕒 Horario Caracas</button>
           <button class="q-chip" data-q="¿Cómo limpian gamuza y nubuck?" type="button">👞 Gamuza y Nubuck</button>
           <button class="q-chip" data-q="¿Cuánto tarda el servicio y cómo es la entrega?" type="button">⏱️ Tiempos y entrega</button>
@@ -889,7 +912,7 @@
       const STORAGE_KEYS = {
         USERS: "nitidos_shoes_users_v1",
         SESSION: "nitidos_shoes_session_v1",
-        APPTS: "nitidos_shoes_appts_v1",
+        APPTS: "nitidos_shoes_appts_v2",
         GUEST_SESSION: "nitidos_shoes_guest_session_v1"
       };
 
@@ -906,7 +929,69 @@
         { name: "Midsole & Restoration ($35)", price: 35, slots: 2, duration: "2 horas", desc: "Desoxidación de suelas amarillentas, retoque de bordes y tratamiento spa completo." }
       ];
 
+      const FIXED_HOLIDAYS_BY_MD = {
+        "01-01": "Año Nuevo",
+        "04-19": "Declaración de la Independencia",
+        "05-01": "Día del Trabajador",
+        "06-24": "Batalla de Carabobo",
+        "07-05": "Día de la Independencia",
+        "07-24": "Natalicio de Simón Bolívar",
+        "10-12": "Día de la Resistencia Indígena",
+        "12-24": "Nochebuena (Festivo)",
+        "12-25": "Navidad",
+        "12-31": "Fin de Año (Festivo)"
+      };
+
+      const holidayCacheByYear = new Map();
+
       function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function getEasterSundayISO(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return `${year}-${pad2(month)}-${pad2(day)}`;
+      }
+
+      function addDaysISO(baseISO, deltaDays) {
+        const [y, m, d] = baseISO.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+        return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+      }
+
+      function getHolidaysMapForYear(year) {
+        const y = Number(year);
+        if (holidayCacheByYear.has(y)) return holidayCacheByYear.get(y);
+        const map = {};
+        for (const [md, label] of Object.entries(FIXED_HOLIDAYS_BY_MD)) {
+          map[`${y}-${md}`] = label;
+        }
+        const easter = getEasterSundayISO(y);
+        map[addDaysISO(easter, -48)] = "Lunes de Carnaval";
+        map[addDaysISO(easter, -47)] = "Martes de Carnaval";
+        map[addDaysISO(easter, -3)] = "Jueves Santo";
+        map[addDaysISO(easter, -2)] = "Viernes Santo";
+        holidayCacheByYear.set(y, map);
+        return map;
+      }
+
+      function getHolidayInfoForDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
+        const year = Number(isoDate.slice(0, 4));
+        const name = getHolidaysMapForYear(year)[isoDate];
+        return name ? { date: isoDate, name } : null;
+      }
 
       function getCaracasDateParts(dateObj = new Date()) {
         const fmt = new Intl.DateTimeFormat("en-CA", {
@@ -931,12 +1016,6 @@
         const [h, m] = hhmm.split(":").map(Number);
         const slotMinutes = h * 60 + m;
         return slotMinutes <= nowMinutes;
-      }
-
-      function addDaysISO(baseISO, deltaDays) {
-        const [y, m, d] = baseISO.split("-").map(Number);
-        const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
-        return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
       }
 
       function parseFlexibleDateToISO(rawText, todayISO) {
@@ -1154,14 +1233,13 @@
             pinRotatedAt: stamp, lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
             auditLogs: [{ time: stamp, event: `Ingreso rápido como Invitado activado (${getDeviceFingerprint()}).` }]
           },
-          chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nEntraste como Invitado. Atendemos de 8:00 AM a 7:00 PM (hora de Caracas) y enviamos tus reservas al WhatsApp 0424-1995544.", time: nowTimeStr() }]
+          chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nEntraste como Invitado. Atendemos de 8:00 AM a 7:00 PM (hora de Caracas, excepto días festivos) y enviamos tus reservas al WhatsApp 0424-1995544.", time: nowTimeStr() }]
         };
         saveGuestSession(guest);
         return guest;
       }
 
       async function seedInitialDataIfNeeded() {
-        const today = getTodayISO(), tomorrow = addDaysISO(today, 1), dayAfter = addDaysISO(today, 2);
         if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
           const [passwordHash, pinHash, answerHash] = await Promise.all([
             hashSecretSHA256("nitidos123"),
@@ -1177,22 +1255,11 @@
               pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null,
               auditLogs: [{ time: nowFullStamp(), event: "Resguardo SHA-256 inicializado para cuenta Demo VIP." }]
             },
-            chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas). Las citas agendadas se envían al WhatsApp 0424-1995544.", time: nowTimeStr() }]
+            chatHistory: [{ sender: "bot", text: "¡Hola! Soy Vanessa Shoes, la asistente IA automática de NITIDOS SHOES — Sneaker Care & Spa.\n\nNuestro horario es de 8:00 AM a 7:00 PM (hora de Caracas, excepto días festivos). Las citas agendadas se envían al WhatsApp 0424-1995544.", time: nowTimeStr() }]
           }]));
         }
         if (!localStorage.getItem(STORAGE_KEYS.APPTS)) {
-          const fullDayAppts = TIME_SLOTS.map((slot, idx) => ({
-            id: `apt-seed-${idx + 1}`, userId: "usr-demo-01", userName: "Camila Mendoza", date: tomorrow, time: slot,
-            service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12,
-            sneaker: idx % 2 === 0 ? "Jordan 1 Retro High" : "New Balance 550",
-            material: idx % 3 === 0 ? "Gamuza / Nubuck" : "Cuero / Sintético",
-            notes: "Reserva registrada en agenda", status: "Confirmada"
-          }));
-          localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify([
-            ...fullDayAppts,
-            { id: "apt-seed-today-1", userId: "usr-demo-01", userName: "Camila Mendoza", date: today, time: "14:00", service: "Deep Spa & Ozone ($22)", shoeCount: 1, estimatedTotal: 22, sneaker: "Adidas Campus 00s", material: "Gamuza / Nubuck", notes: "Limpieza profunda y ozono", status: "Confirmada" },
-            { id: "apt-seed-day2-1", userId: "usr-demo-01", userName: "Camila Mendoza", date: dayAfter, time: "10:00", service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12, sneaker: "Vans Old Skool", material: "Lona / Canvas", notes: "Bordes blancos", status: "Confirmada" }
-          ]));
+          localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify([]));
         }
       }
 
@@ -1305,6 +1372,7 @@
         apptNotes: document.getElementById("apptNotes"),
         createApptBtn: document.getElementById("createApptBtn"),
         bookingAlert: document.getElementById("bookingAlert"),
+        holidayDaysList: document.getElementById("holidayDaysList"),
         busyDaysList: document.getElementById("busyDaysList"),
         freeDaysList: document.getElementById("freeDaysList"),
         appointmentsList: document.getElementById("appointmentsList"),
@@ -1612,6 +1680,10 @@
       });
 
       function getBlockedSlotsForDate(dateStr, ignoreId = null, requiredSlots = 1) {
+        if (getHolidayInfoForDate(dateStr)) {
+          return [...TIME_SLOTS];
+        }
+
         const dayAppts = loadAppointments().filter((a) => a.date === dateStr && a.status !== "Cancelada" && a.id !== ignoreId);
         const blocked = new Set();
 
@@ -1647,14 +1719,44 @@
         return Array.from(blocked);
       }
 
-      function getAvailabilityOverview(daysAhead = 14) {
-        const today = getTodayISO(), busyDays = [], freeDays = [];
+      function getFirstAvailableWorkingDateISO() {
+        const today = getTodayISO();
+        for (let i = 0; i < 45; i++) {
+          const candidate = addDaysISO(today, i);
+          if (getHolidayInfoForDate(candidate)) continue;
+          const free = TIME_SLOTS.filter((s) => !getBlockedSlotsForDate(candidate, null, 1).includes(s));
+          if (free.length > 0) return candidate;
+        }
+        return today;
+      }
+
+      function getAvailabilityOverview(daysAhead = 21) {
+        const today = getTodayISO(), busyDays = [], freeDays = [], holidayDays = [];
         for (let i = 0; i < daysAhead; i++) {
-          const d = addDaysISO(today, i), blocked = getBlockedSlotsForDate(d, null, 1), freeSlots = TIME_SLOTS.filter((s) => !blocked.includes(s));
+          const d = addDaysISO(today, i);
+          const holiday = getHolidayInfoForDate(d);
+          if (holiday) {
+            holidayDays.push(holiday);
+            continue;
+          }
+          const blocked = getBlockedSlotsForDate(d, null, 1);
+          const freeSlots = TIME_SLOTS.filter((s) => !blocked.includes(s));
           if (freeSlots.length === 0) busyDays.push({ date: d, bookedCount: blocked.length });
           else freeDays.push({ date: d, freeSlots });
         }
-        return { busyDays, freeDays };
+        return { busyDays, freeDays, holidayDays };
+      }
+
+      function getMonthAndNextHolidays(year, monthZeroIndexed) {
+        const m1 = `${year}-${pad2(monthZeroIndexed + 1)}`;
+        const nextY = monthZeroIndexed === 11 ? year + 1 : year;
+        const nextM = monthZeroIndexed === 11 ? 1 : monthZeroIndexed + 2;
+        const m2 = `${nextY}-${pad2(nextM)}`;
+        const combined = { ...getHolidaysMapForYear(year), ...getHolidaysMapForYear(nextY) };
+        return Object.entries(combined)
+          .filter(([iso]) => iso.startsWith(m1) || iso.startsWith(m2))
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([date, name]) => ({ date, name }));
       }
 
       function renderCalendar() {
@@ -1667,15 +1769,43 @@
         for (let i = 0; i < startWeekday; i++) els.calDaysGrid.appendChild(document.createElement("div"));
         for (let day = 1; day <= daysInMonth; day++) {
           const iso = `${calViewYear}-${pad2(calViewMonth + 1)}-${pad2(day)}`;
-          const blocked = getBlockedSlotsForDate(iso), isPast = iso < todayISO, isFull = blocked.length >= TIME_SLOTS.length, hasBookings = blocked.length > 0 && !isFull;
+          const holiday = getHolidayInfoForDate(iso);
+          const isPast = iso < todayISO;
+          const blocked = holiday ? TIME_SLOTS : getBlockedSlotsForDate(iso);
+          const isFull = !holiday && blocked.length >= TIME_SLOTS.length;
+          const hasBookings = !holiday && blocked.length > 0 && !isFull;
+
           const btn = document.createElement("button");
-          btn.type = "button"; btn.className = "cal-day-btn"; btn.textContent = String(day);
-          if (isPast) { btn.classList.add("past-day"); btn.disabled = true; }
-          if (hasBookings) btn.classList.add("has-bookings");
-          if (isFull) btn.classList.add("full-day");
-          if (iso === selectedDate) btn.classList.add("selected-day");
-          if (hasBookings || isFull) { const dot = document.createElement("span"); dot.className = "cal-day-dot"; btn.appendChild(dot); }
-          if (!isPast) btn.addEventListener("click", () => { els.apptDate.value = iso; selectedSlot = null; els.bookingAlert.classList.add("hidden"); renderAvailabilityAndSlots(true); });
+          btn.type = "button";
+          btn.className = "cal-day-btn";
+          btn.textContent = String(day);
+
+          if (isPast) {
+            btn.classList.add("past-day");
+            btn.disabled = true;
+          } else if (holiday) {
+            btn.classList.add("holiday-day");
+            btn.disabled = true;
+            btn.title = `Día festivo (No laborable): ${holiday.name}`;
+          } else {
+            if (hasBookings) btn.classList.add("has-bookings");
+            if (isFull) btn.classList.add("full-day");
+            if (iso === selectedDate) btn.classList.add("selected-day");
+          }
+
+          if (holiday || hasBookings || isFull) {
+            const dot = document.createElement("span");
+            dot.className = "cal-day-dot";
+            btn.appendChild(dot);
+          }
+          if (!isPast && !holiday) {
+            btn.addEventListener("click", () => {
+              els.apptDate.value = iso;
+              selectedSlot = null;
+              els.bookingAlert.classList.add("hidden");
+              renderAvailabilityAndSlots(true);
+            });
+          }
           els.calDaysGrid.appendChild(btn);
         }
       }
@@ -1686,8 +1816,8 @@
       function renderAvailabilityAndSlots(syncMonthWithDate = true) {
         const todayISO = getTodayISO();
         els.apptDate.min = todayISO;
-        let selectedDate = els.apptDate.value || todayISO;
-        if (selectedDate < todayISO) selectedDate = todayISO;
+        let selectedDate = els.apptDate.value || getFirstAvailableWorkingDateISO();
+        if (selectedDate < todayISO) selectedDate = getFirstAvailableWorkingDateISO();
         els.apptDate.value = selectedDate;
 
         if (syncMonthWithDate) {
@@ -1695,30 +1825,46 @@
           calViewYear = selY; calViewMonth = selM - 1;
         }
 
+        const holiday = getHolidayInfoForDate(selectedDate);
         const requiredSlots = getServiceMeta(els.apptService.value).slots || 1;
         renderCalendar(); syncShoeQuantityUI();
         const blocked = getBlockedSlotsForDate(selectedDate, null, requiredSlots);
         const free = TIME_SLOTS.filter((s) => !blocked.includes(s));
-        const overview = getAvailabilityOverview(14);
+        const overview = getAvailabilityOverview(21);
+        const upcomingHolidays = getMonthAndNextHolidays(calViewYear, calViewMonth);
 
         if (selectedSlot && blocked.includes(selectedSlot)) selectedSlot = null;
-        if (free.length === 0) {
+
+        if (holiday) {
+          els.dateNotificationBox.className = "avail-banner holiday";
+          els.dateNotificationBox.innerHTML = `<strong>🎉 Día festivo (${formatReadableDate(selectedDate)} — ${escapeHTML(holiday.name)}):</strong> No se trabaja en días de fiesta. Selecciona otro día laborable en el calendario.`;
+        } else if (free.length === 0) {
           els.dateNotificationBox.className = "avail-banner full";
           els.dateNotificationBox.innerHTML = `<strong>⛔ Sin cupos disponibles (${formatReadableDate(selectedDate)}):</strong> No hay horarios libres para este servicio/fecha.`;
         } else {
           els.dateNotificationBox.className = "avail-banner";
           els.dateNotificationBox.innerHTML = `<strong>✅ ${formatReadableDate(selectedDate)}:</strong> ${free.length} hora(s) libre(s) de ${TIME_SLOTS.length}.<br><span style="color:var(--silver);">No disponibles: <strong>${blocked.length ? blocked.map(formatTime12h).join(", ") : "Ninguna"}</strong></span>`;
         }
+
         els.slotsGrid.innerHTML = "";
         TIME_SLOTS.forEach((slot) => {
           const isBlocked = blocked.includes(slot), btn = document.createElement("button");
-          btn.type = "button"; btn.textContent = isBlocked ? `${formatTime12h(slot)} ✖` : formatTime12h(slot);
+          btn.type = "button";
+          btn.textContent = holiday ? `${formatTime12h(slot)} 🎉` : isBlocked ? `${formatTime12h(slot)} ✖` : formatTime12h(slot);
           btn.className = `slot-btn ${isBlocked ? "booked" : "free"}${selectedSlot === slot && !isBlocked ? " selected" : ""}`;
           btn.disabled = isBlocked;
           if (!isBlocked) btn.addEventListener("click", () => { selectedSlot = slot; els.bookingAlert.classList.add("hidden"); renderAvailabilityAndSlots(false); });
           els.slotsGrid.appendChild(btn);
         });
-        els.busyDaysList.innerHTML = overview.busyDays.length ? overview.busyDays.map((b) => `<span class="pill-busy">${formatReadableDate(b.date)} (${b.bookedCount}/${TIME_SLOTS.length})</span>`).join("") : `<span class="panel-sub">Ningún día lleno en los próximos 14 días.</span>`;
+
+        els.holidayDaysList.innerHTML = upcomingHolidays.length
+          ? upcomingHolidays.map((h) => `<span class="pill-holiday">🎉 ${formatReadableDate(h.date)} — ${escapeHTML(h.name)}</span>`).join("")
+          : `<span class="panel-sub">No hay días festivos registrados en este rango.</span>`;
+
+        els.busyDaysList.innerHTML = overview.busyDays.length
+          ? overview.busyDays.map((b) => `<span class="pill-busy">${formatReadableDate(b.date)} (${b.bookedCount}/${TIME_SLOTS.length})</span>`).join("")
+          : `<span class="panel-sub">Agenda despejada: ningún día lleno en los próximos 21 días.</span>`;
+
         els.freeDaysList.innerHTML = overview.freeDays.slice(0, 5).map((f) => `<button type="button" class="pill-free" data-jump-date="${f.date}">${formatReadableDate(f.date)} (${f.freeSlots.length} libres)</button>`).join("");
         els.freeDaysList.querySelectorAll("[data-jump-date]").forEach((btn) => {
           btn.addEventListener("click", () => { els.apptDate.value = btn.getAttribute("data-jump-date"); selectedSlot = null; renderAvailabilityAndSlots(true); });
@@ -1728,8 +1874,10 @@
       els.apptDate.addEventListener("change", () => { selectedSlot = null; renderAvailabilityAndSlots(true); });
 
       function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, address = "", location = null, notes }, currentUser) {
-        if (!date || !time || !sneaker.trim()) return { ok: false, error: "Selecciona una fecha, un horario libre e indica el modelo del calzado." };
+        if (!date || !time || !sneaker.trim()) return { ok: false, error: "Selecciona una fecha laborable, un horario libre e indica el modelo del calzado." };
         if (date < getTodayISO()) return { ok: false, error: "No se pueden agendar citas en fechas pasadas." };
+        const holiday = getHolidayInfoForDate(date);
+        if (holiday) return { ok: false, error: `El ${formatReadableDate(date)} es día festivo (${holiday.name}) y no se trabaja.` };
         const requiredSlots = getServiceMeta(service).slots || 1;
         if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
         const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1));
@@ -1788,6 +1936,10 @@
         els.modalTitle.textContent = `Reprogramar: ${appt.sneaker}`;
         const requiredSlots = getServiceMeta(appt.service).slots || 1;
         const renderTimeOptions = (targetDate, currentSelected) => {
+          const holiday = getHolidayInfoForDate(targetDate);
+          if (holiday) {
+            return `<option value="" disabled selected>🎉 Día festivo (${escapeHTML(holiday.name)}) — No laborable</option>`;
+          }
           const blocked = getBlockedSlotsForDate(targetDate, appt.id, requiredSlots);
           return TIME_SLOTS.map((s) => `<option value="${s}" ${blocked.includes(s) ? "disabled" : ""} ${s === currentSelected && !blocked.includes(s) ? "selected" : ""}>${formatTime12h(s)} ${blocked.includes(s) ? "(No disponible)" : "(Libre)"}</option>`).join("");
         };
@@ -1809,9 +1961,15 @@
         document.getElementById("saveReschBtn").addEventListener("click", () => {
           const nextDate = dateInput.value;
           const nextTime = timeSelect.value;
+          const holiday = getHolidayInfoForDate(nextDate);
+          if (holiday) {
+            errBox.textContent = `El ${formatReadableDate(nextDate)} es día festivo (${holiday.name}) y no se trabaja.`;
+            errBox.classList.remove("hidden");
+            return;
+          }
           const blocked = getBlockedSlotsForDate(nextDate, appt.id, requiredSlots);
           if (!nextDate || nextDate < getTodayISO() || !nextTime || blocked.includes(nextTime)) {
-            errBox.textContent = "Selecciona una fecha válida y un horario libre.";
+            errBox.textContent = "Selecciona una fecha laborable válida y un horario libre.";
             errBox.classList.remove("hidden");
             return;
           }
@@ -1822,8 +1980,8 @@
       }
 
       function buildAiReportText() {
-        const users = loadUsers(), appts = loadAppointments(), overview = getAvailabilityOverview(14);
-        return { usersCount: users.length, apptsCount: appts.length, busyDaysCount: overview.busyDays.length, text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Cuentas registradas: ${users.length}\n• Citas activas: ${appts.length}\n• Días 100% llenos (próximos 14 días): ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544` };
+        const users = loadUsers(), appts = loadAppointments(), overview = getAvailabilityOverview(21);
+        return { usersCount: users.length, apptsCount: appts.length, busyDaysCount: overview.busyDays.length, text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Cuentas registradas: ${users.length}\n• Citas activas: ${appts.length}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544` };
       }
 
       function exportBackupJson(user) {
@@ -1929,7 +2087,7 @@
               const currentAppts = loadAppointments();
               let importedCount = 0;
               for (const item of parsed.appointments) {
-                if (item && item.date && item.time && item.service && !currentAppts.some((x) => x.id === item.id)) {
+                if (item && item.date && item.time && item.service && !getHolidayInfoForDate(String(item.date)) && !currentAppts.some((x) => x.id === item.id)) {
                   const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(item.shoeCount) || 1));
                   currentAppts.push({
                     id: String(item.id || `apt-imp-${Date.now()}-${importedCount}`),
@@ -2068,9 +2226,13 @@
       }
 
       function generateAutomatedAiReply(rawPrompt, user) {
-        const q = rawPrompt.toLowerCase(), today = getTodayISO(), overview = getAvailabilityOverview(14);
+        const q = rawPrompt.toLowerCase(), today = getTodayISO(), overview = getAvailabilityOverview(21);
         if (/(agend|reserv|cita|apart|program)/.test(q)) {
-          const targetDate = parseFlexibleDateToISO(rawPrompt, today) || today;
+          const targetDate = parseFlexibleDateToISO(rawPrompt, today) || getFirstAvailableWorkingDateISO();
+          const holiday = getHolidayInfoForDate(targetDate);
+          if (holiday) {
+            return `🎉 El ${formatReadableDate(targetDate)} es día festivo (${holiday.name}) y no trabajamos. Próximos días disponibles: ${overview.freeDays.slice(0, 4).map((f) => formatReadableDate(f.date)).join(", ")}.`;
+          }
           const extractedTime = extractNaturalTime(rawPrompt);
           const svc = q.includes("ozono") || q.includes("deep") ? SERVICES_CATALOG[1] : q.includes("gamuza") || q.includes("nubuck") ? SERVICES_CATALOG[2] : q.includes("suela") || q.includes("restor") ? SERVICES_CATALOG[3] : SERVICES_CATALOG[0];
           const blocked = getBlockedSlotsForDate(targetDate, null, svc.slots || 1);
@@ -2107,9 +2269,12 @@
           return "⏱️ Tiempos y entrega:\n• Express Clean: ~35 min.\n• Deep Spa & Ozone: ~75 min.\n• Suede & Nubuck Care: ~90 min.\n• Midsole & Restoration: ~2 horas.\nPuedes activar tu ubicación GPS exacta en el formulario para que el delivery llegue directo a tu puerta o coordinar vía WhatsApp 0424-1995544.";
         }
         if (/(precio|costo|tarifa|servicio)/.test(q)) return SERVICES_CATALOG.map((s) => `• ${s.name} (${s.duration}): ${s.desc}`).join("\n");
-        if (/(ocupad|lleno|libre|cupo)/.test(q)) return `Días llenos: ${overview.busyDays.map((b) => formatReadableDate(b.date)).join(", ") || "Ninguno"}.\nPróximos con cupo: ${overview.freeDays.slice(0, 4).map((f) => formatReadableDate(f.date)).join(", ")}.`;
-        if (/(horario|caracas)/.test(q)) return `Atendemos de lunes a domingo de 8:00 AM a 7:00 PM (hora de Caracas: ${nowTimeStr()}).`;
-        return `Soy Vanessa Shoes 🤖. Pregúntame por precios, horarios, cuidado de materiales o días disponibles, o escríbeme "Agéndame un Deep Spa mañana a las 11:00".`;
+        if (/(ocupad|lleno|libre|cupo|festiv|fiesta)/.test(q)) {
+          const holTxt = overview.holidayDays.length ? overview.holidayDays.map((h) => `${formatReadableDate(h.date)} (${h.name})`).join(", ") : "Ninguno en los próximos 21 días";
+          return `🎉 Días festivos (no laborables): ${holTxt}.\n⛔ Días llenos: ${overview.busyDays.map((b) => formatReadableDate(b.date)).join(", ") || "Ninguno"}.\n✅ Próximos con cupo: ${overview.freeDays.slice(0, 4).map((f) => formatReadableDate(f.date)).join(", ")}.`;
+        }
+        if (/(horario|caracas)/.test(q)) return `Atendemos de 8:00 AM a 7:00 PM (hora de Caracas: ${nowTimeStr()}), excepto días festivos.`;
+        return `Soy Vanessa Shoes 🤖. Pregúntame por precios, horarios, días festivos o cupos disponibles, o escríbeme "Agéndame un Deep Spa mañana a las 11:00".`;
       }
 
       els.chatForm.addEventListener("submit", (e) => {
@@ -2150,6 +2315,7 @@
         els.agendaApptsFloat.classList.add("hidden");
         renderTopbarUserPhotoOnly(user);
         startCaracasClock();
+        els.apptDate.value = getFirstAvailableWorkingDateISO();
         renderAvailabilityAndSlots(true);
         renderAppointments();
         renderChat();
