@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>NITIDOS SHOES — Sneaker Care & Spa</title>
+  <title>NÍTIDOS SHOES — Sneaker Care & Spa</title>
   <style>
     :root {
       --volt: #E2FF04;
@@ -100,7 +100,7 @@
       to { rotate: calc(var(--rot-start, 18deg) - 360deg); }
     }
 
-    /* ==================== LOGO NITIDO ==================== */
+    /* ==================== LOGO NÍTIDO ==================== */
     .nitido-topbar-logo {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 4px 10px 4px 6px; border-radius: 14px;
@@ -583,7 +583,7 @@
     <svg class="motion-isotipo" style="--x: 86%; --y: 56%; --size: 140px; --op: 0.14; --dur: 16s; --spin-dur: 32s; --delay: -3s; --rot-start: -19deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
   </div>
 
-  <!-- PORTAL DE INICIO DE SESIÓN (UN SOLO BOTÓN + FORMULARIO DE DATOS PERSONALES) -->
+  <!-- PORTAL DE INICIO DE SESIÓN -->
   <section id="authView" class="auth-shell">
     <div class="auth-card">
       <div class="auth-hero-brand">
@@ -595,30 +595,30 @@
             <circle cx="85" cy="40" r="8.5" fill="#243FF7"/>
           </svg>
         </div>
-        <div class="auth-hero-title">NITIDOS SHOES</div>
+        <div class="auth-hero-title">NÍTIDOS SHOES</div>
         <div class="auth-hero-sub">Sneaker Care &amp; Spa • Caracas</div>
       </div>
 
-      <!-- PASO 1: SOLO EL BOTÓN INICIAR SESIÓN -->
+      <!-- PASO 1: BOTÓN INICIAR SESIÓN -->
       <div id="authStartStep">
         <button id="showPersonalFormBtn" type="button" class="auth-start-btn">Iniciar Sesión</button>
       </div>
 
       <!-- PASO 2: FORMULARIO DE INFORMACIÓN PERSONAL -->
-      <form id="personalInfoForm" class="hidden">
+      <form id="personalInfoForm" class="hidden" novalidate>
         <div class="form-group">
           <label for="userFullName">Nombre completo</label>
-          <input id="userFullName" class="input" type="text" placeholder="Ej. Alejandro Rivas" required />
+          <input id="userFullName" class="input" type="text" placeholder="Ej. Alejandro Rivas" />
         </div>
 
         <div class="form-group">
           <label for="userEmail">Correo electrónico</label>
-          <input id="userEmail" class="input" type="email" placeholder="tu@correo.com" required />
+          <input id="userEmail" class="input" type="email" placeholder="tu@correo.com" />
         </div>
 
         <div class="form-group">
           <label for="userPhone">Número de teléfono / WhatsApp</label>
-          <input id="userPhone" class="input" type="tel" placeholder="+58 412-0000000" required />
+          <input id="userPhone" class="input" type="tel" placeholder="+58 412-0000000" />
         </div>
 
         <div class="form-group">
@@ -628,7 +628,7 @@
 
         <div style="display:flex; gap:10px; margin-top: 16px;">
           <button id="backToStartBtn" type="button" class="btn-secondary">Volver</button>
-          <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
+          <button id="enterAppBtn" type="button" class="btn-primary">Entrar</button>
         </div>
       </form>
 
@@ -662,7 +662,7 @@
             <div id="hamburgerDropdown" class="hamburger-dropdown hidden" role="menu">
               <div class="menu-user-header">
                 <div id="menuUserName" class="menu-user-name">Cliente</div>
-                <div id="menuUserSub" class="menu-user-sub">NITIDOS SHOES</div>
+                <div id="menuUserSub" class="menu-user-sub">NÍTIDOS SHOES</div>
               </div>
               <button id="menuProfileBtn" type="button" class="menu-item-btn" role="menuitem">
                 <span class="menu-icon-badge" aria-hidden="true">
@@ -896,9 +896,9 @@
     const MAX_SHOE_PAIRS = 10;
 
     const STORAGE_KEYS = {
-      USERS: "nitidos_shoes_users_v4",
-      SESSION: "nitidos_shoes_session_v4",
-      APPTS: "nitidos_shoes_appts_v4"
+      USERS: "nitidos_shoes_users_v5",
+      SESSION: "nitidos_shoes_session_v5",
+      APPTS: "nitidos_shoes_appts_v5"
     };
 
     const TIME_SLOTS = [
@@ -1212,7 +1212,7 @@
     function exportBackupJson(user) {
       if (!user) return;
       const payload = {
-        app: "NITIDOS SHOES — Sneaker Care & Spa",
+        app: "NÍTIDOS SHOES — Sneaker Care & Spa",
         exportedAt: new Date().toISOString(),
         account: {
           id: user.id,
@@ -1237,7 +1237,6 @@
 
     function seedInitialDemoData() {
       if (localStorage.getItem(STORAGE_KEYS.APPTS)) return;
-      const today = getTodayISO();
       const firstWorkDay = getFirstAvailableWorkingDateISO();
       const secondWorkDay = (() => {
         let d = addDaysISO(firstWorkDay, 1);
@@ -1249,7 +1248,6 @@
         { id: "apt-102", userId: "demo-2", userName: "Valeria Gómez", date: firstWorkDay, time: "15:00", service: "Suede & Nubuck Care ($26)", shoeCount: 2, estimatedTotal: 52, sneaker: "New Balance 550", material: "Gamuza / Nubuck", address: "Las Mercedes, Caracas", notes: "Impermeabilizante al finalizar", status: "Confirmada" },
         { id: "apt-103", userId: "demo-3", userName: "Luis Herrera", date: secondWorkDay, time: "09:00", service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12, sneaker: "Adidas Forum Low", material: "Cuero / Sintético", address: "Chacao, Caracas", notes: "Lavado de cordones blancos", status: "Confirmada" }
       ]);
-      void today;
     }
 
     let selectedSlot = null, selectedShoeCount = 1, apptFilterMode = "mine";
@@ -1273,6 +1271,7 @@
       showPersonalFormBtn: document.getElementById("showPersonalFormBtn"),
       personalInfoForm: document.getElementById("personalInfoForm"),
       backToStartBtn: document.getElementById("backToStartBtn"),
+      enterAppBtn: document.getElementById("enterAppBtn"),
       authAlert: document.getElementById("authAlert"),
       topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
       hamburgerMenuBtn: document.getElementById("hamburgerMenuBtn"),
@@ -1320,7 +1319,7 @@
       closeModalBtn: document.getElementById("closeModalBtn")
     };
 
-    /* PANTALLA INICIAL: BOTÓN INICIAR SESIÓN -> FORMULARIO DE DATOS PERSONALES */
+    /* PANTALLA INICIAL: BOTÓN INICIAR SESIÓN -> FORMULARIO DE DATOS PERSONALES -> ENTRAR */
     els.showPersonalFormBtn.addEventListener("click", () => {
       els.authAlert.classList.add("hidden");
       els.authStartStep.classList.add("hidden");
@@ -1334,21 +1333,22 @@
       els.authStartStep.classList.remove("hidden");
     });
 
-    els.personalInfoForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    async function handleEnterApp() {
       els.authAlert.classList.add("hidden");
       const name = document.getElementById("userFullName").value.trim();
       const email = document.getElementById("userEmail").value.trim().toLowerCase();
       const phone = document.getElementById("userPhone").value.trim();
-      const phoneDigits = phone.replace(/\D/g, "");
 
-      if (name.length < 2) return showAuthAlert("Por favor ingresa tu nombre completo.");
-      if (!email || !email.includes("@")) return showAuthAlert("Ingresa un correo electrónico válido.");
-      if (phoneDigits.length < 10) return showAuthAlert("Ingresa un número de teléfono / WhatsApp válido (mínimo 10 dígitos).");
+      if (!name) return showAuthAlert("Por favor escribe tu nombre completo.");
+      if (!email || !email.includes("@")) return showAuthAlert("Por favor escribe un correo electrónico válido.");
+      if (!phone) return showAuthAlert("Por favor escribe tu número de teléfono / WhatsApp.");
 
       let photoDataUrl = "";
       try {
-        photoDataUrl = await readImageFileAsDataUrl(document.getElementById("userPhoto").files?.[0] || null);
+        const photoInput = document.getElementById("userPhoto");
+        if (photoInput && photoInput.files && photoInput.files[0]) {
+          photoDataUrl = await readImageFileAsDataUrl(photoInput.files[0]);
+        }
       } catch (err) {
         return showAuthAlert(err.message);
       }
@@ -1378,7 +1378,7 @@
             lastDevice: device,
             auditLogs: [{ time: nowFullStamp(), event: `Perfil iniciado en ${device}.` }]
           },
-          chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
+          chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NÍTIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
         };
         users.push(newUser);
         saveUsers(users);
@@ -1386,6 +1386,12 @@
       }
 
       renderApp();
+    }
+
+    els.enterAppBtn.addEventListener("click", handleEnterApp);
+    els.personalInfoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleEnterApp();
     });
 
     /* GEOLOCALIZACIÓN EXACTA PARA DELIVERY */
@@ -1515,7 +1521,7 @@
     function renderTopbarUserPhotoOnly(user) {
       els.topbarUserPhotoBtn.innerHTML = user?.photo ? `<img src="${escapeHTML(user.photo)}" alt="" />` : `<span class="user-photo-fallback">📷</span>`;
       if (els.menuUserName) els.menuUserName.textContent = user?.name || "Cliente";
-      if (els.menuUserSub) els.menuUserSub.textContent = user?.email || "NITIDOS SHOES";
+      if (els.menuUserSub) els.menuUserSub.textContent = user?.email || "NÍTIDOS SHOES";
     }
     function showAuthAlert(msg, isError = true) {
       els.authAlert.textContent = msg;
