@@ -24,7 +24,12 @@
       --shadow: 0 20px 50px rgba(14, 18, 22, 0.55);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -36,14 +41,47 @@
       min-height: 100vh;
       line-height: 1.45;
       overflow-x: hidden;
+      touch-action: manipulation;
     }
 
     button, input, select { font: inherit; color: inherit; }
-    button {
-      cursor: pointer; border: none; background: none;
-      transition: transform 0.14s ease, opacity 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+
+    /* ==================== VELOCIDAD Y FEEDBACK TÁCTIL INSTANTÁNEO ==================== */
+    button, .cal-day-btn, .slot-btn, .qty-step-btn, .qty-main-btn, .qty-chip-btn, .q-chip, .pill-free, .menu-item-btn {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform, filter;
+      transition: transform 0.06s cubic-bezier(0.2, 0, 0, 1), filter 0.08s ease, background-color 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
     }
-    button:active { transform: scale(0.98); }
+
+    button:active:not(:disabled),
+    .cal-day-btn:active:not(:disabled),
+    .slot-btn:active:not(:disabled),
+    .qty-step-btn:active:not(:disabled),
+    .qty-main-btn:active:not(:disabled),
+    .qty-chip-btn:active:not(:disabled),
+    .q-chip:active:not(:disabled),
+    .pill-free:active:not(:disabled),
+    .menu-item-btn:active:not(:disabled) {
+      transform: scale(0.94);
+      filter: brightness(1.18);
+      box-shadow: 0 0 0 2px rgba(226, 255, 4, 0.45);
+    }
+
+    button.btn-tap-flash {
+      animation: tapFlashPulse 0.18s ease-out;
+    }
+
+    @keyframes tapFlashPulse {
+      0% { transform: scale(0.93); filter: brightness(1.25); }
+      60% { transform: scale(1.015); filter: brightness(1.08); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .hidden { display: none !important; }
 
@@ -160,7 +198,7 @@
     .input, .select {
       width: 100%; padding: 11px 13px; border-radius: 12px;
       background: rgba(25, 30, 35, 0.88); border: 1px solid var(--border);
-      color: var(--text); outline: none; transition: border-color 0.15s ease;
+      color: var(--text); outline: none; transition: border-color 0.12s ease;
     }
     .input:focus, .select:focus { border-color: var(--volt); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -249,7 +287,7 @@
     }
     .hamburger-bar {
       width: 19px; height: 2.2px; border-radius: 999px;
-      background: var(--volt); transition: transform 0.2s ease, opacity 0.2s ease;
+      background: var(--volt); transition: transform 0.14s ease, opacity 0.14s ease;
     }
     .hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(1) {
       transform: translateY(6.7px) rotate(45deg);
@@ -287,7 +325,6 @@
       width: 28px; height: 28px; border-radius: 8px;
       background: rgba(25, 30, 35, 0.9); border: 1px solid rgba(226, 255, 4, 0.32);
       display: inline-grid; place-items: center; flex-shrink: 0;
-      transition: border-color 0.18s ease, background 0.18s ease;
     }
     .menu-item-btn.menu-danger { color: #fecaca; }
     .menu-item-btn.menu-danger .menu-icon-badge {
@@ -320,6 +357,14 @@
       border: 1px solid var(--border); margin-bottom: 12px; font-size: 0.82rem; color: var(--silver);
     }
     .caracas-clock-bar strong { color: var(--volt); font-variant-numeric: tabular-nums; }
+    .weekly-auto-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 11px;
+      background: rgba(226, 255, 4, 0.08); border: 1px solid rgba(226, 255, 4, 0.28);
+      color: var(--silver); font-size: 0.76rem; margin-bottom: 12px;
+    }
+    .weekly-auto-pill strong { color: var(--volt); }
+
     .calendar-card {
       width: 100%; max-width: 440px; margin: 0 auto 14px; padding: 12px;
       border-radius: 14px; background: rgba(25, 30, 35, 0.78); border: 1px solid var(--border);
@@ -327,15 +372,15 @@
     .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .cal-month-label { font-size: 0.92rem; font-weight: 700; text-transform: capitalize; color: var(--silver); text-align: center; }
     .cal-nav-btn {
-      width: 30px; height: 30px; border-radius: 9px; background: rgba(215, 216, 223, 0.12);
-      border: 1px solid var(--border); color: var(--silver); display: grid; place-items: center; font-size: 0.8rem;
+      width: 34px; height: 34px; border-radius: 9px; background: rgba(215, 216, 223, 0.12);
+      border: 1px solid var(--border); color: var(--silver); display: grid; place-items: center; font-size: 0.85rem;
     }
     .cal-nav-btn:hover { background: var(--royal); border-color: var(--volt); color: #ffffff; }
     .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .cal-weekday { text-align: center; font-size: 0.7rem; font-weight: 600; color: var(--silver); padding-bottom: 4px; }
     .cal-day-btn {
-      position: relative; height: 38px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--slate); color: var(--silver); font-size: 0.82rem; font-weight: 700;
+      position: relative; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--slate); color: var(--silver); font-size: 0.84rem; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
     }
     .cal-day-btn:hover:not(:disabled) { border-color: var(--volt); background: rgba(36, 63, 247, 0.45); color: #ffffff; }
@@ -373,20 +418,20 @@
     .shoe-qty-total { font-size: 0.8rem; font-weight: 800; color: var(--volt); }
     .shoe-qty-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
     .qty-step-btn {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--slate);
-      border: 1px solid var(--border); color: var(--volt); font-size: 1.05rem; font-weight: 800;
+      width: 40px; height: 40px; border-radius: 10px; background: var(--slate);
+      border: 1px solid var(--border); color: var(--volt); font-size: 1.15rem; font-weight: 800;
       display: grid; place-items: center;
     }
     .qty-step-btn:hover { border-color: var(--volt); background: rgba(36, 63, 247, 0.4); }
     .qty-main-btn {
-      padding: 8px 16px; border-radius: 11px; background: var(--royal);
+      padding: 9px 16px; border-radius: 11px; background: var(--royal);
       border: 1px solid var(--volt); color: #ffffff; font-size: 0.86rem; font-weight: 800;
-      min-width: 148px; text-align: center;
+      min-width: 152px; text-align: center;
     }
     .qty-quick-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
     .qty-chip-btn {
-      padding: 4px 10px; border-radius: 999px; background: var(--slate);
-      border: 1px solid var(--border); color: var(--silver); font-size: 0.74rem; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; background: var(--slate);
+      border: 1px solid var(--border); color: var(--silver); font-size: 0.76rem; font-weight: 700;
     }
     .qty-chip-btn.active, .qty-chip-btn:hover { border-color: var(--volt); color: var(--volt); }
 
@@ -415,8 +460,8 @@
     .avail-banner.holiday { border-color: rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.18); color: #f3e8ff; }
     .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0 14px; }
     .slot-btn {
-      padding: 9px 6px; border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(25, 30, 35, 0.78); color: var(--silver); font-size: 0.76rem; font-weight: 600; text-align: center;
+      padding: 10px 6px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(25, 30, 35, 0.78); color: var(--silver); font-size: 0.78rem; font-weight: 600; text-align: center;
     }
     .slot-btn.free:hover { border-color: var(--volt); background: rgba(36, 63, 247, 0.35); color: #ffffff; }
     .slot-btn.selected { border-color: var(--volt); background: var(--volt); color: #161a1d; font-weight: 800; }
@@ -434,7 +479,7 @@
       background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.5); color: #e9d5ff;
     }
     .pill-free {
-      padding: 4px 9px; border-radius: 999px; font-size: 0.74rem;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.74rem;
       background: rgba(36, 63, 247, 0.26); border: 1px solid var(--volt); color: var(--volt); font-weight: 600;
     }
 
@@ -445,7 +490,7 @@
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 12px 16px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      padding: 13px 17px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
       background: var(--royal); color: #ffffff; border: 1px solid var(--volt);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
       white-space: nowrap;
@@ -456,7 +501,7 @@
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 12px 16px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      padding: 13px 17px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
       background: var(--volt); color: #161a1d; border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
       white-space: nowrap;
@@ -485,7 +530,7 @@
     /* ==================== CHAT & APPOINTMENTS ==================== */
     .quick-prompts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .q-chip {
-      padding: 6px 10px; border-radius: 999px; background: rgba(25, 30, 35, 0.78);
+      padding: 7px 11px; border-radius: 999px; background: rgba(25, 30, 35, 0.78);
       border: 1px solid var(--border); font-size: 0.76rem; color: var(--silver);
     }
     .q-chip:hover { border-color: var(--volt); color: var(--volt); }
@@ -558,14 +603,14 @@
       .fab-solo-appts {
         left: 12px;
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        padding: 11px 13px;
+        padding: 12px 14px;
         font-size: 0.78rem;
         gap: 5px;
       }
       .fab-solo-ai {
         right: 12px;
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        padding: 11px 13px;
+        padding: 12px 14px;
         font-size: 0.78rem;
         gap: 5px;
       }
@@ -720,6 +765,11 @@
           <strong id="agendaCaracasClock">--/--/---- --:--:--</strong>
         </div>
 
+        <div class="weekly-auto-pill">
+          <span>🧹 <strong>Limpieza semanal automática activa:</strong> las citas de semanas anteriores se purgan solas cada lunes.</span>
+          <span id="currentWeekBadge" style="color:var(--volt);font-weight:800;white-space:nowrap;">Semana actual</span>
+        </div>
+
         <!-- CALENDARIO CENTRADO -->
         <div class="calendar-card">
           <div class="calendar-header">
@@ -872,8 +922,8 @@
     <div id="agendaApptsFloat" class="float-box-appts hidden" role="dialog" aria-label="Agenda de Citas">
       <div class="floating-window-head">
         <div>
-          <div class="panel-title" style="font-size:0.92rem;">🧾 Mis Citas Agendadas</div>
-          <div class="panel-sub" style="font-size:0.72rem;">WhatsApp 0424-1995544</div>
+          <div class="panel-title" style="font-size:0.92rem;">🧾 Mis Citas de la Semana</div>
+          <div class="panel-sub" style="font-size:0.72rem;">Se depuran cada lunes • WhatsApp 0424-1995544</div>
         </div>
         <button id="closeApptsFloatBtn" type="button" class="btn-secondary" style="padding:5px 9px;">✕</button>
       </div>
@@ -906,8 +956,18 @@
       USERS: "nitidos_shoes_users_sec_v6",
       SESSION: "nitidos_shoes_session_sec_v6",
       APPTS: "nitidos_shoes_appts_sec_v6",
-      VAULT_KEY: "nitidos_shoes_vault_key_v6"
+      VAULT_KEY: "nitidos_shoes_vault_key_v6",
+      LAST_WEEK_KEY: "nitidos_shoes_last_week_v6"
     };
+
+    /* ==================== FEEDBACK TÁCTIL GLOBAL INSTANTÁNEO ==================== */
+    document.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || btn.disabled) return;
+      btn.classList.remove("btn-tap-flash");
+      void btn.offsetWidth;
+      btn.classList.add("btn-tap-flash");
+    }, { passive: true });
 
     /* ==================== MOTOR DE CIBERSEGURIDAD (AES-GCM 256 + SHA-256 + ANTI-XSS) ==================== */
     const memoryFallbackStore = {};
@@ -1114,11 +1174,10 @@
       return { allowed: true, waitSeconds: 0 };
     }
 
-    function checkActionRateLimit(actionName, minIntervalMs = 700) {
+    function checkActionRateLimit(actionName, minIntervalMs = 350) {
       const now = Date.now();
       const last = rateLimiter.actionTimestamps[actionName] || 0;
       if (now - last < minIntervalMs) {
-        secureStateCache.threatsBlocked += 1;
         return false;
       }
       rateLimiter.actionTimestamps[actionName] = now;
@@ -1141,7 +1200,7 @@
       }, SESSION_IDLE_TIMEOUT_MS);
     }
 
-    ["click", "keydown", "touchstart"].forEach((evt) => {
+    ["pointerdown", "keydown"].forEach((evt) => {
       document.addEventListener(evt, resetSessionIdleTimer, { passive: true });
     });
 
@@ -1249,6 +1308,43 @@
     function getTodayISO() {
       const p = getCaracasDateParts(new Date());
       return `${p.year}-${p.month}-${p.day}`;
+    }
+
+    /* ==================== LIMPIEZA AUTOMÁTICA SEMANAL DE CITAS ==================== */
+    function getStartOfCurrentWeekMondayISO(referenceISO = getTodayISO()) {
+      const [y, m, d] = referenceISO.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dayOfWeek = dt.getUTCDay(); // 0 = Dom, 1 = Lun ... 6 = Sáb
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      return addDaysISO(referenceISO, diffToMonday);
+    }
+
+    function runWeeklyAppointmentsCleanup() {
+      const weekMondayISO = getStartOfCurrentWeekMondayISO();
+      const weekBadge = document.getElementById("currentWeekBadge");
+      if (weekBadge) {
+        const weekSundayISO = addDaysISO(weekMondayISO, 6);
+        weekBadge.textContent = `Sem. ${weekMondayISO.slice(5)} al ${weekSundayISO.slice(5)}`;
+      }
+
+      const allAppts = loadAppointments();
+      const currentAndFutureWeekAppts = allAppts.filter((a) => a && typeof a.date === "string" && a.date >= weekMondayISO);
+      const purgedCount = allAppts.length - currentAndFutureWeekAppts.length;
+      const lastRecordedWeek = safeStorageGet(STORAGE_KEYS.LAST_WEEK_KEY);
+
+      if (purgedCount > 0) {
+        saveAppointments(currentAndFutureWeekAppts);
+        const u = getCurrentUser();
+        if (u) {
+          appendUserSecurityLog(u.id, `Depuración semanal automática: ${purgedCount} cita(s) de semanas pasadas eliminadas.`);
+        }
+      }
+
+      if (lastRecordedWeek !== weekMondayISO) {
+        safeStorageSet(STORAGE_KEYS.LAST_WEEK_KEY, weekMondayISO);
+      }
+
+      return purgedCount;
     }
 
     function isPastSlotToday(dateStr, hhmm) {
@@ -1429,6 +1525,7 @@
     }
 
     let clockIntervalId = null;
+    let lastCheckedWeekMonday = null;
     function updateCaracasClock() {
       const now = new Date();
       const headerEl = document.getElementById("headerCaracasClock");
@@ -1440,6 +1537,17 @@
         if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${now.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}`;
         if (agendaEl) agendaEl.textContent = now.toLocaleString("es-VE");
       }
+
+      const currentMonday = getStartOfCurrentWeekMondayISO();
+      if (lastCheckedWeekMonday && lastCheckedWeekMonday !== currentMonday) {
+        lastCheckedWeekMonday = currentMonday;
+        const purged = runWeeklyAppointmentsCleanup();
+        if (purged > 0) {
+          renderAvailabilityAndSlots(false);
+          renderAppointments();
+        }
+      }
+      lastCheckedWeekMonday = currentMonday;
     }
     function startCaracasClock() { updateCaracasClock(); if (clockIntervalId) clearInterval(clockIntervalId); clockIntervalId = setInterval(updateCaracasClock, 1000); }
     function stopCaracasClock() { if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; } }
@@ -1587,6 +1695,7 @@
         safeStorageRemove(STORAGE_KEYS.SESSION);
       }
 
+      runWeeklyAppointmentsCleanup();
       updateShieldBadgeUI();
     }
 
@@ -1745,6 +1854,7 @@
           setSessionUserId(newUser.id);
         }
 
+        runWeeklyAppointmentsCleanup();
         renderApp();
       } catch (err) {
         showAuthAlert(`Error al ingresar: ${err?.message || "Intenta nuevamente."}`);
@@ -1823,7 +1933,7 @@
       }
     });
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("pointerdown", (e) => {
       if (!els.hamburgerDropdown.classList.contains("hidden") && !e.target.closest(".hamburger-wrap")) {
         closeHamburgerMenu();
       }
@@ -1996,8 +2106,8 @@
       els.calMonthLabel.textContent = firstDay.toLocaleDateString("es-VE", { month: "long", year: "numeric" });
       let startWeekday = firstDay.getDay() - 1; if (startWeekday < 0) startWeekday = 6;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-      els.calDaysGrid.innerHTML = "";
-      for (let i = 0; i < startWeekday; i++) els.calDaysGrid.appendChild(document.createElement("div"));
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < startWeekday; i++) frag.appendChild(document.createElement("div"));
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = `${calViewYear}-${pad2(calViewMonth + 1)}-${pad2(day)}`;
         const holiday = getHolidayInfoForDate(iso);
@@ -2037,8 +2147,10 @@
             renderAvailabilityAndSlots(true);
           });
         }
-        els.calDaysGrid.appendChild(btn);
+        frag.appendChild(btn);
       }
+      els.calDaysGrid.innerHTML = "";
+      els.calDaysGrid.appendChild(frag);
     }
 
     els.calPrevBtn.addEventListener("click", () => { calViewMonth -= 1; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } renderCalendar(); });
@@ -2077,7 +2189,7 @@
         els.dateNotificationBox.innerHTML = `<strong>✅ ${formatReadableDate(selectedDate)}:</strong> ${free.length} hora(s) libre(s) de ${TIME_SLOTS.length}.<br><span style="color:var(--silver);">No disponibles: <strong>${blocked.length ? blocked.map(formatTime12h).join(", ") : "Ninguna"}</strong></span>`;
       }
 
-      els.slotsGrid.innerHTML = "";
+      const slotsFrag = document.createDocumentFragment();
       TIME_SLOTS.forEach((slot) => {
         const isBlocked = blocked.includes(slot), btn = document.createElement("button");
         btn.type = "button";
@@ -2085,8 +2197,10 @@
         btn.className = `slot-btn ${isBlocked ? "booked" : "free"}${selectedSlot === slot && !isBlocked ? " selected" : ""}`;
         btn.disabled = isBlocked;
         if (!isBlocked) btn.addEventListener("click", () => { selectedSlot = slot; els.bookingAlert.classList.add("hidden"); renderAvailabilityAndSlots(false); });
-        els.slotsGrid.appendChild(btn);
+        slotsFrag.appendChild(btn);
       });
+      els.slotsGrid.innerHTML = "";
+      els.slotsGrid.appendChild(slotsFrag);
 
       els.holidayDaysList.innerHTML = upcomingHolidays.length
         ? upcomingHolidays.map((h) => `<span class="pill-holiday">🎉 ${formatReadableDate(h.date)} — ${escapeHTML(h.name)}</span>`).join("")
@@ -2105,8 +2219,8 @@
     els.apptDate.addEventListener("change", () => { selectedSlot = null; renderAvailabilityAndSlots(true); });
 
     function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, address = "", location = null, notes }, currentUser) {
-      if (!checkActionRateLimit("create_appt", 900)) {
-        return { ok: false, error: "Por seguridad espera un momento antes de registrar otra cita." };
+      if (!checkActionRateLimit("create_appt", 350)) {
+        return { ok: false, error: "Espera un instante antes de volver a pulsar." };
       }
       if (detectAttackPattern(sneaker) || detectAttackPattern(address) || detectAttackPattern(notes)) {
         secureStateCache.threatsBlocked += 1;
@@ -2233,7 +2347,7 @@
       const overview = getAvailabilityOverview(21);
       const u = getCurrentUser();
       const myApptsCount = u ? loadAppointments().filter((a) => a.userId === u.id).length : 0;
-      return `🛡️ AUDITORÍA DE CIBERSEGURIDAD & AGENDA (${nowFullStamp()} Caracas)\n• Cifrado activo: AES-GCM 256-bit (Web Crypto API)\n• Firma de integridad SHA-256: ${secureStateCache.integrityValid ? "VERIFICADA SIN ALTERACIONES" : "ALERTA DE MODIFICACIÓN EXTERNA"}\n• Escudo Anti-XSS / Anti-Inyección: ACTIVO (${secureStateCache.threatsBlocked} amenazas bloqueadas)\n• Bloqueo automático por inactividad: 15 minutos\n• Tus citas activas: ${myApptsCount}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544`;
+      return `🛡️ AUDITORÍA DE CIBERSEGURIDAD & AGENDA (${nowFullStamp()} Caracas)\n• Cifrado activo: AES-GCM 256-bit (Web Crypto API)\n• Firma de integridad SHA-256: ${secureStateCache.integrityValid ? "VERIFICADA SIN ALTERACIONES" : "ALERTA DE MODIFICACIÓN EXTERNA"}\n• Limpieza semanal automática: ACTIVA (purga citas de semanas anteriores cada lunes)\n• Escudo Anti-XSS / Anti-Inyección: ACTIVO (${secureStateCache.threatsBlocked} amenazas bloqueadas)\n• Bloqueo automático por inactividad: 15 minutos\n• Tus citas activas de esta semana: ${myApptsCount}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544`;
     }
 
     function openSettingsAndProfileModal(initialTab = settingsActiveTab) {
@@ -2271,6 +2385,7 @@
           <div class="vault-box">
             <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
             <div class="kv-row"><span class="kv-label">Cifrado de Datos</span><span class="kv-val" style="color:#86efac;">AES-GCM 256-bit + SHA-256</span></div>
+            <div class="kv-row"><span class="kv-label">Depuración Semanal</span><span class="kv-val" style="color:#86efac;">✅ Automática (Lunes 00:00)</span></div>
             <div class="kv-row"><span class="kv-label">Integridad de Bóveda</span><span class="kv-val" style="color:${secureStateCache.integrityValid ? "#86efac" : "#fecaca"};">${secureStateCache.integrityValid ? "✅ Verificada" : "⚠️ Alteración detectada"}</span></div>
             <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}</span></div>
             <div class="kv-row"><span class="kv-label">Correo</span><span class="kv-val">${escapeHTML(user.email)}</span></div>
@@ -2364,7 +2479,7 @@
 
       els.fabApptsBadge.textContent = String(appts.length);
       if (!appts.length) {
-        els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">Aún no tienes citas agendadas.</div>`;
+        els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">Aún no tienes citas agendadas esta semana.</div>`;
         return;
       }
 
@@ -2456,7 +2571,7 @@
         return created.error;
       }
       if (/(segur|hack|cifr|privacid|datos|proteg)/.test(q)) {
-        return "🛡️ Tu cuenta está protegida con cifrado local AES-GCM de 256 bits, firma de integridad SHA-256 anti-manipulación, bloqueo contra inyección XSS y cierre automático por inactividad.";
+        return "🛡️ Tu cuenta está protegida con cifrado local AES-GCM de 256 bits, firma de integridad SHA-256 anti-manipulación, depuración semanal automática cada lunes, bloqueo contra inyección XSS y cierre por inactividad.";
       }
       if (/(gamuza|nubuck|material|cuero|lona|mesh)/.test(q)) {
         return "👞 Cuidado por material:\n• Gamuza / Nubuck: limpieza en seco con cepillo de cerdas suaves, borrador especial y repelente hidrofóbico (sin sumergir en agua).\n• Cuero / Sintético: espuma neutra, acondicionador y limpieza profunda de suela.\n• Mesh / Lona: lavado delicado con secado controlado para conservar forma y color.";
@@ -2475,7 +2590,7 @@
 
     els.chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!checkActionRateLimit("chat_send", 600)) return;
+      if (!checkActionRateLimit("chat_send", 350)) return;
       const u = getCurrentUser();
       const rawText = els.chatInput.value;
       if (!u || !rawText.trim()) return;
@@ -2512,6 +2627,7 @@
 
     function renderApp() {
       const u = getCurrentUser(); if (!u) return renderAuth();
+      runWeeklyAppointmentsCleanup();
       closeHamburgerMenu();
       resetSessionIdleTimer();
       updateShieldBadgeUI();
