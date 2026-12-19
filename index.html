@@ -100,7 +100,7 @@
       to { rotate: calc(var(--rot-start, 18deg) - 360deg); }
     }
 
-    /* ==================== LOGO NÍTIDO ==================== */
+    /* ==================== LOGO NÍTIDOS ==================== */
     .nitido-topbar-logo {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 4px 10px 4px 6px; border-radius: 14px;
@@ -110,7 +110,7 @@
     .nitido-wordmark { font-weight: 900; letter-spacing: -0.03em; color: #f4f5f8; font-size: 1.02rem; }
     .nitido-submark { font-weight: 700; color: var(--volt); letter-spacing: 0.02em; font-size: 0.68rem; margin-top: 2px; }
 
-    /* ==================== AUTH PORTAL (UN SOLO BOTÓN + FORMULARIO) ==================== */
+    /* ==================== AUTH PORTAL ==================== */
     .auth-shell {
       position: relative; z-index: 2; min-height: 100vh;
       display: flex; justify-content: center; align-items: center;
@@ -641,10 +641,10 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-mini">
-          <div class="nitido-topbar-logo" aria-label="Nítido Sneaker Care & Spa">
+          <div class="nitido-topbar-logo" aria-label="Nítidos Sneaker Care & Spa">
             <svg width="34" height="34" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
             <div class="nitido-brand-text">
-              <span class="nitido-wordmark">Nítido</span>
+              <span class="nitido-wordmark">Nítidos</span>
               <span class="nitido-submark">Sneaker Care &amp; Spa</span>
             </div>
           </div>
@@ -901,6 +901,31 @@
       APPTS: "nitidos_shoes_appts_v5"
     };
 
+    /* ALMACENAMIENTO SEGURO CON RESPALDO EN MEMORIA (EVITA FALLOS POR CUOTA O WEBVIEW) */
+    const memoryFallbackStore = {};
+    function safeStorageGet(key) {
+      try {
+        const val = window.localStorage.getItem(key);
+        if (val !== null) return val;
+      } catch (_) {}
+      return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key) ? memoryFallbackStore[key] : null;
+    }
+    function safeStorageSet(key, value) {
+      memoryFallbackStore[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+    function safeStorageRemove(key) {
+      delete memoryFallbackStore[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
     const TIME_SLOTS = [
       "08:00", "09:00", "10:00", "11:00",
       "12:00", "13:00", "14:00", "15:00",
@@ -979,13 +1004,26 @@
     }
 
     function getCaracasDateParts(dateObj = new Date()) {
-      const fmt = new Intl.DateTimeFormat("en-CA", {
-        timeZone: CARACAS_TZ, year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-      });
-      const parts = {};
-      for (const p of fmt.formatToParts(dateObj)) parts[p.type] = p.value;
-      return parts;
+      try {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: CARACAS_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        });
+        const parts = {};
+        for (const p of fmt.formatToParts(dateObj)) parts[p.type] = p.value;
+        return parts;
+      } catch (_) {
+        const utcMs = dateObj.getTime() + dateObj.getTimezoneOffset() * 60000;
+        const ve = new Date(utcMs - 4 * 3600000);
+        return {
+          year: String(ve.getFullYear()),
+          month: pad2(ve.getMonth() + 1),
+          day: pad2(ve.getDate()),
+          hour: pad2(ve.getHours()),
+          minute: pad2(ve.getMinutes()),
+          second: pad2(ve.getSeconds())
+        };
+      }
     }
 
     function getTodayISO() {
@@ -1038,10 +1076,18 @@
     }
 
     function nowTimeStr() {
-      return new Date().toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", hour12: true });
+      try {
+        return new Date().toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", hour12: true });
+      } catch (_) {
+        return new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", hour12: true });
+      }
     }
     function nowFullStamp() {
-      return new Date().toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+      try {
+        return new Date().toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+      } catch (_) {
+        return new Date().toLocaleString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+      }
     }
 
     function generateVaultId() {
@@ -1150,8 +1196,13 @@
       const now = new Date();
       const headerEl = document.getElementById("headerCaracasClock");
       const agendaEl = document.getElementById("agendaCaracasClock");
-      if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${now.toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}`;
-      if (agendaEl) agendaEl.textContent = now.toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      try {
+        if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${now.toLocaleTimeString("es-VE", { timeZone: CARACAS_TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}`;
+        if (agendaEl) agendaEl.textContent = now.toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      } catch (_) {
+        if (headerEl) headerEl.textContent = `🇻🇪 Caracas ${now.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}`;
+        if (agendaEl) agendaEl.textContent = now.toLocaleString("es-VE");
+      }
     }
     function startCaracasClock() { updateCaracasClock(); if (clockIntervalId) clearInterval(clockIntervalId); clockIntervalId = setInterval(updateCaracasClock, 1000); }
     function stopCaracasClock() { if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; } }
@@ -1166,23 +1217,31 @@
     }
 
     function loadUsers() {
-      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.USERS), []);
+      const parsed = safeJsonParse(safeStorageGet(STORAGE_KEYS.USERS), []);
       return Array.isArray(parsed) ? parsed : [];
     }
-    function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
-    function getSessionUserId() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
-    function setSessionUserId(id) { id ? localStorage.setItem(STORAGE_KEYS.SESSION, id) : localStorage.removeItem(STORAGE_KEYS.SESSION); }
+    function saveUsers(users) {
+      const ok = safeStorageSet(STORAGE_KEYS.USERS, JSON.stringify(users));
+      if (!ok && Array.isArray(users) && users.length > 0) {
+        const compactUsers = users.map((u, i) => (i === users.length - 1 ? { ...u, photo: "" } : u));
+        safeStorageSet(STORAGE_KEYS.USERS, JSON.stringify(compactUsers));
+      }
+    }
+    function getSessionUserId() { return safeStorageGet(STORAGE_KEYS.SESSION); }
+    function setSessionUserId(id) { id ? safeStorageSet(STORAGE_KEYS.SESSION, id) : safeStorageRemove(STORAGE_KEYS.SESSION); }
     function getCurrentUser() { return loadUsers().find((u) => u.id === getSessionUserId()) || null; }
 
     function loadAppointments() {
-      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.APPTS), []);
+      const parsed = safeJsonParse(safeStorageGet(STORAGE_KEYS.APPTS), []);
       return Array.isArray(parsed) ? parsed : [];
     }
-    function saveAppointments(appts) { localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
+    function saveAppointments(appts) { safeStorageSet(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
 
     function appendUserSecurityLog(userId, message) {
       const users = loadUsers(); const idx = users.findIndex((u) => u.id === userId); if (idx === -1) return;
-      if (!users[idx].securityVault) users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      if (!users[idx].securityVault || typeof users[idx].securityVault !== "object") {
+        users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      }
       if (!Array.isArray(users[idx].securityVault.auditLogs)) users[idx].securityVault.auditLogs = [];
       users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
       users[idx].securityVault.auditLogs = users[idx].securityVault.auditLogs.slice(0, 30);
@@ -1195,7 +1254,9 @@
       if (name?.trim()) users[idx].name = name.trim();
       if (phone?.trim()) users[idx].phone = phone.trim();
       if (typeof photo === "string") users[idx].photo = photo;
-      if (!users[idx].securityVault) users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      if (!users[idx].securityVault || typeof users[idx].securityVault !== "object") {
+        users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      }
       if (!Array.isArray(users[idx].securityVault.auditLogs)) users[idx].securityVault.auditLogs = [];
       if (logMessage) {
         users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
@@ -1236,7 +1297,7 @@
     }
 
     function seedInitialDemoData() {
-      if (localStorage.getItem(STORAGE_KEYS.APPTS)) return;
+      if (safeStorageGet(STORAGE_KEYS.APPTS)) return;
       const firstWorkDay = getFirstAvailableWorkingDateISO();
       const secondWorkDay = (() => {
         let d = addDaysISO(firstWorkDay, 1);
@@ -1334,58 +1395,67 @@
     });
 
     async function handleEnterApp() {
-      els.authAlert.classList.add("hidden");
-      const name = document.getElementById("userFullName").value.trim();
-      const email = document.getElementById("userEmail").value.trim().toLowerCase();
-      const phone = document.getElementById("userPhone").value.trim();
-
-      if (!name) return showAuthAlert("Por favor escribe tu nombre completo.");
-      if (!email || !email.includes("@")) return showAuthAlert("Por favor escribe un correo electrónico válido.");
-      if (!phone) return showAuthAlert("Por favor escribe tu número de teléfono / WhatsApp.");
-
-      let photoDataUrl = "";
       try {
-        const photoInput = document.getElementById("userPhoto");
-        if (photoInput && photoInput.files && photoInput.files[0]) {
-          photoDataUrl = await readImageFileAsDataUrl(photoInput.files[0]);
+        els.authAlert.classList.add("hidden");
+        const name = document.getElementById("userFullName").value.trim();
+        const email = document.getElementById("userEmail").value.trim().toLowerCase();
+        const phone = document.getElementById("userPhone").value.trim();
+
+        if (!name) return showAuthAlert("Por favor escribe tu nombre completo.");
+        if (!email || !email.includes("@")) return showAuthAlert("Por favor escribe un correo electrónico válido.");
+        if (!phone) return showAuthAlert("Por favor escribe tu número de teléfono / WhatsApp.");
+
+        let photoDataUrl = "";
+        try {
+          const photoInput = document.getElementById("userPhoto");
+          if (photoInput && photoInput.files && photoInput.files[0]) {
+            photoDataUrl = await readImageFileAsDataUrl(photoInput.files[0]);
+          }
+        } catch (err) {
+          return showAuthAlert(err.message);
         }
+
+        const users = loadUsers();
+        const existingIdx = users.findIndex((u) => u.email === email);
+        const device = getDeviceFingerprint();
+
+        if (existingIdx !== -1) {
+          users[existingIdx].name = name;
+          users[existingIdx].phone = phone;
+          if (photoDataUrl) users[existingIdx].photo = photoDataUrl;
+          if (!users[existingIdx].securityVault || typeof users[existingIdx].securityVault !== "object") {
+            users[existingIdx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+          }
+          if (!Array.isArray(users[existingIdx].securityVault.auditLogs)) {
+            users[existingIdx].securityVault.auditLogs = [];
+          }
+          users[existingIdx].securityVault.lastDevice = device;
+          users[existingIdx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: `Sesión iniciada (${device}).` });
+          saveUsers(users);
+          setSessionUserId(users[existingIdx].id);
+        } else {
+          const newUser = {
+            id: `usr-${Date.now()}`,
+            name,
+            photo: photoDataUrl,
+            email,
+            phone,
+            securityVault: {
+              vaultId: generateVaultId(),
+              lastDevice: device,
+              auditLogs: [{ time: nowFullStamp(), event: `Perfil iniciado en ${device}.` }]
+            },
+            chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NÍTIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
+          };
+          users.push(newUser);
+          saveUsers(users);
+          setSessionUserId(newUser.id);
+        }
+
+        renderApp();
       } catch (err) {
-        return showAuthAlert(err.message);
+        showAuthAlert(`Error al ingresar: ${err?.message || "Intenta nuevamente."}`);
       }
-
-      const users = loadUsers();
-      const existingIdx = users.findIndex((u) => u.email === email);
-      const device = getDeviceFingerprint();
-
-      if (existingIdx !== -1) {
-        users[existingIdx].name = name;
-        users[existingIdx].phone = phone;
-        if (photoDataUrl) users[existingIdx].photo = photoDataUrl;
-        if (!users[existingIdx].securityVault) users[existingIdx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
-        users[existingIdx].securityVault.lastDevice = device;
-        users[existingIdx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: `Sesión iniciada (${device}).` });
-        saveUsers(users);
-        setSessionUserId(users[existingIdx].id);
-      } else {
-        const newUser = {
-          id: `usr-${Date.now()}`,
-          name,
-          photo: photoDataUrl,
-          email,
-          phone,
-          securityVault: {
-            vaultId: generateVaultId(),
-            lastDevice: device,
-            auditLogs: [{ time: nowFullStamp(), event: `Perfil iniciado en ${device}.` }]
-          },
-          chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NÍTIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
-        };
-        users.push(newUser);
-        saveUsers(users);
-        setSessionUserId(newUser.id);
-      }
-
-      renderApp();
     }
 
     els.enterAppBtn.addEventListener("click", handleEnterApp);
@@ -1527,6 +1597,7 @@
       els.authAlert.textContent = msg;
       els.authAlert.className = `alert-box ${isError ? "alert-error" : "alert-ok"}`;
       els.authAlert.classList.remove("hidden");
+      els.authAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function showBookingAlert(msg, isError = true, waUrl = null, popUpBlocked = false) {
       const cleanWa = sanitizeHttpUrl(waUrl);
