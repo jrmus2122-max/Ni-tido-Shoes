@@ -1314,7 +1314,7 @@
     function getStartOfCurrentWeekMondayISO(referenceISO = getTodayISO()) {
       const [y, m, d] = referenceISO.split("-").map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayOfWeek = dt.getUTCDay(); // 0 = Dom, 1 = Lun ... 6 = Sáb
+      const dayOfWeek = dt.getUTCDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       return addDaysISO(referenceISO, diffToMonday);
     }
@@ -1414,6 +1414,19 @@
       return `NS-VAULT-${Math.floor(100000 + Math.random() * 900000)}`;
     }
 
+    function generateReportCode(apptId) {
+      const digits = String(apptId || "").replace(/\D/g, "");
+      if (digits.length >= 6) {
+        return `REP-${digits.slice(-6)}`;
+      }
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return `REP-${String(100000 + (arr[0] % 900000))}`;
+      }
+      return `REP-${Math.floor(100000 + Math.random() * 900000)}`;
+    }
+
     function getDeviceFingerprint() {
       const ua = navigator.userAgent || "Navegador Web";
       const shortUA = ua.includes("Firefox") ? "Firefox" : ua.includes("Edg") ? "Edge" : ua.includes("Chrome") ? "Chrome" : ua.includes("Safari") ? "Safari" : "WebClient";
@@ -1481,6 +1494,7 @@
 
     function buildWhatsAppUrl(appt, user) {
       const userPhone = user && user.phone ? user.phone : "No especificado";
+      const reportNumber = appt.reportNumber || generateReportCode(appt.id);
       const deliveryLines = [];
       if (appt.address) deliveryLines.push(`Dirección / Referencia: ${appt.address}`);
       const cleanMapUrl = sanitizeHttpUrl(appt.location?.mapsUrl);
@@ -1493,7 +1507,7 @@
       const message = [
         "NUEVA CITA",
         "",
-        `Estado: ${appt.status}`,
+        `N° de Reporte: ${reportNumber}`,
         "",
         `Cliente: ${appt.userName}`,
         "",
@@ -1508,9 +1522,7 @@
         `Hora (Caracas): ${formatTime12h(appt.time)}`,
         "",
         ...deliveryLines.flatMap((line) => [line, ""]),
-        `Nota: ${appt.notes || "Sin notas extra"}`,
-        "",
-        "Gracias por confiar en nosotros …"
+        `Nota: ${appt.notes || "Sin notas extra"}`
       ].join("\n");
       return `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
@@ -1519,7 +1531,8 @@
       const waUrl = buildWhatsAppUrl(appt, user);
       const win = window.open(waUrl, "_blank", "noopener,noreferrer");
       if (user) {
-        appendUserSecurityLog(user.id, `Comprobante cifrado (${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}) enviado a WhatsApp 0424-1995544.`);
+        const rep = appt.reportNumber || generateReportCode(appt.id);
+        appendUserSecurityLog(user.id, `Comprobante cifrado (${rep}, ${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}) enviado a WhatsApp 0424-1995544.`);
       }
       return { waUrl, opened: Boolean(win) };
     }
@@ -2238,8 +2251,11 @@
       if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
 
       const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1)), total = count * getServiceUnitPrice(service);
+      const apptId = `apt-${Date.now()}`;
+      const reportNumber = generateReportCode(apptId);
       const appt = {
-        id: `apt-${Date.now()}`,
+        id: apptId,
+        reportNumber,
         userId: currentUser.id,
         userName: currentUser.name,
         date,
@@ -2255,7 +2271,7 @@
         status: "Confirmada"
       };
       const appts = loadAppointments(); appts.push(appt); saveAppointments(appts);
-      appendUserSecurityLog(currentUser.id, `Cita cifrada guardada: ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
+      appendUserSecurityLog(currentUser.id, `Cita cifrada guardada (${reportNumber}): ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
       return { ok: true, appt };
     }
 
@@ -2274,7 +2290,7 @@
       }, user);
       if (!res.ok) return showBookingAlert(res.error, true);
       const waInfo = openWhatsAppForAppointment(res.appt, user);
-      showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl, !waInfo.opened);
+      showBookingAlert(`Cita confirmada [${res.appt.reportNumber}] (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl, !waInfo.opened);
       els.apptSneaker.value = ""; els.apptNotes.value = ""; els.apptAddress.value = "";
       resetDeliveryLocationUI();
       selectedSlot = null; selectedShoeCount = 1;
@@ -2485,12 +2501,13 @@
 
       els.appointmentsList.innerHTML = appts.map((a) => {
         const cleanMapUrl = sanitizeHttpUrl(a.location?.mapsUrl);
+        const repCode = a.reportNumber || generateReportCode(a.id);
         return `
           <div class="appt-item">
             <div class="appt-top">
               <div>
                 <div class="appt-title">${escapeHTML(a.sneaker)} — <span style="color:var(--volt);">${escapeHTML(a.service)}</span></div>
-                <div class="appt-meta">📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(a.shoeCount || 1))} ($${a.estimatedTotal || (a.shoeCount || 1) * getServiceUnitPrice(a.service)} est.)</div>
+                <div class="appt-meta">🆔 <strong>${escapeHTML(repCode)}</strong> • 📅 ${formatReadableDate(a.date)} • ⏰ ${formatTime12h(a.time)} • 👟 ${escapeHTML(formatPairsLabel(a.shoeCount || 1))} ($${a.estimatedTotal || (a.shoeCount || 1) * getServiceUnitPrice(a.service)} est.)</div>
               </div>
               <span class="status-tag">${escapeHTML(a.status)}</span>
             </div>
@@ -2566,7 +2583,7 @@
         if (created.ok) {
           renderAvailabilityAndSlots(false); renderAppointments();
           const wa = openWhatsAppForAppointment(created.appt, user);
-          return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`;
+          return `✅ Cita agendada [${created.appt.reportNumber}] (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`;
         }
         return created.error;
       }
