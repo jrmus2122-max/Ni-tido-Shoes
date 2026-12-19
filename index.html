@@ -153,12 +153,6 @@
       font-weight: 700; font-size: 0.94rem; box-shadow: 0 10px 24px rgba(36, 63, 247, 0.35);
     }
     .btn-primary:hover { filter: brightness(1.08); border-color: var(--volt); }
-    .btn-guest {
-      width: 100%; margin-top: 10px; padding: 11px 16px; border-radius: 12px;
-      background: var(--volt); border: 1px solid var(--volt); color: #161a1d;
-      font-weight: 800; font-size: 0.9rem;
-    }
-    .btn-guest:hover { filter: brightness(0.95); }
     .btn-secondary {
       padding: 10px 14px; border-radius: 12px; background: rgba(215, 216, 223, 0.12);
       border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--silver);
@@ -186,7 +180,9 @@
       display: inline-flex; align-items: center; gap: 6px;
     }
     .wa-inline-link { display: inline-block; margin-top: 6px; color: var(--volt); font-weight: 700; text-decoration: underline; }
-    .auth-footer-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    .auth-links-row {
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
     .alert-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; border: 1px solid transparent; }
     .alert-error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.42); color: #fecaca; }
     .alert-ok { background: rgba(36, 63, 247, 0.22); border-color: var(--volt); color: var(--silver); }
@@ -590,7 +586,8 @@
           <input id="loginPassword" class="input" type="password" placeholder="••••••••" required />
         </div>
         <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
-        <div style="text-align: right;">
+        <div class="auth-links-row">
+          <button id="syncImportVaultBtn" type="button" class="btn-link-subtle">📲 Traer mi cuenta desde otro dispositivo</button>
           <button id="forgotAccessBtn" type="button" class="btn-link-subtle">🔑 ¿Olvidaste tu contraseña?</button>
         </div>
       </form>
@@ -637,9 +634,6 @@
         <button type="submit" class="btn-primary">Registrarme y Activar Resguardo</button>
       </form>
 
-      <div class="auth-footer-actions">
-        <span id="authCountBadge" class="panel-sub"></span>
-      </div>
       <div id="authAlert" class="alert-box hidden"></div>
     </div>
   </section>
@@ -887,7 +881,7 @@
     </div>
   </section>
 
-  <!-- MODAL AJUSTES / REPROGRAMAR / RECUPERACIÓN -->
+  <!-- MODAL AJUSTES / REPROGRAMAR / RECUPERACIÓN / SINCRONIZACIÓN -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="panel-head">
@@ -909,8 +903,7 @@
       const STORAGE_KEYS = {
         USERS: "nitidos_shoes_users_v1",
         SESSION: "nitidos_shoes_session_v1",
-        APPTS: "nitidos_shoes_appts_v2",
-        GUEST_SESSION: "nitidos_shoes_guest_session_v1"
+        APPTS: "nitidos_shoes_appts_v2"
       };
 
       const TIME_SLOTS = [
@@ -1088,9 +1081,9 @@
         return legacyHashSecret(rawValue) === storedHash;
       }
 
-      function generateVaultId(isGuest = false) {
+      function generateVaultId() {
         const rand = Math.floor(100000 + Math.random() * 900000);
-        return isGuest ? `NS-GUEST-${rand}` : `NS-VAULT-${rand}`;
+        return `NS-VAULT-${rand}`;
       }
 
       function getDeviceFingerprint() {
@@ -1145,7 +1138,7 @@
       }
 
       function buildWhatsAppUrl(appt, user) {
-        const userPhone = user && !user.isGuest && user.phone ? user.phone : "No especificado";
+        const userPhone = user && user.phone ? user.phone : "No especificado";
         const deliveryLines = [];
         if (appt.address) deliveryLines.push(`Dirección / Referencia: ${appt.address}`);
         const cleanMapUrl = sanitizeHttpUrl(appt.location?.mapsUrl);
@@ -1200,31 +1193,13 @@
       function startCaracasClock() { updateCaracasClock(); if (clockIntervalId) clearInterval(clockIntervalId); clockIntervalId = setInterval(updateCaracasClock, 1000); }
       function stopCaracasClock() { if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; } }
 
-      let runtimeGuestUser = null;
-      function loadGuestSession() {
-        if (runtimeGuestUser && runtimeGuestUser.isGuest) return runtimeGuestUser;
-        try {
-          const parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.GUEST_SESSION) || "null");
-          if (parsed && parsed.isGuest) { runtimeGuestUser = parsed; return parsed; }
-          return null;
-        } catch { return null; }
-      }
-      function saveGuestSession(guestObj) {
-        runtimeGuestUser = guestObj;
-        try {
-          if (guestObj) sessionStorage.setItem(STORAGE_KEYS.GUEST_SESSION, JSON.stringify(guestObj));
-          else sessionStorage.removeItem(STORAGE_KEYS.GUEST_SESSION);
-        } catch {}
-      }
-
       // --- MANEJO SEGURO DE USUARIOS EN LOCALSTORAGE ---
       function loadUsers() {
         try {
           const stored = localStorage.getItem(STORAGE_KEYS.USERS);
-          if (!stored) {
-            return [];
-          }
-          return JSON.parse(stored);
+          if (!stored) return [];
+          const parsed = JSON.parse(stored);
+          return Array.isArray(parsed) ? parsed : [];
         } catch (err) {
           console.error("Error al leer usuarios de localStorage:", err);
           return [];
@@ -1239,6 +1214,130 @@
         }
       }
 
+      // --- LLAVE PORTÁTIL DE BÓVEDA (SINCRONIZACIÓN ENTRE DISPOSITIVOS SIN SERVIDOR) ---
+      function encodePortableVaultKey(user) {
+        if (!user) return "";
+        const userAppts = loadAppointments().filter((a) => a.userId === user.id);
+        const safeUser = {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          passwordHash: user.passwordHash,
+          securityVault: user.securityVault
+        };
+        const payload = JSON.stringify({ v: 1, u: safeUser, a: userAppts });
+        const bytes = new TextEncoder().encode(payload);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return `NSV1.${btoa(binary)}`;
+      }
+
+      function importPortableVaultData(rawInput) {
+        const trimmed = String(rawInput || "").trim();
+        if (!trimmed) {
+          throw new Error("Pega la Llave Maestra de Bóveda o selecciona un archivo .json válido.");
+        }
+        let parsed = null;
+
+        if (trimmed.startsWith("NSV1.")) {
+          try {
+            const b64 = trimmed.slice(5).replace(/\s+/g, "");
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            parsed = JSON.parse(new TextDecoder().decode(bytes));
+          } catch {
+            throw new Error("La Llave Maestra de Bóveda está corrupta o incompleta. Cópiala nuevamente.");
+          }
+        } else {
+          let jsonObj = null;
+          try {
+            jsonObj = JSON.parse(trimmed);
+          } catch {
+            throw new Error("El formato del archivo JSON o código no es válido.");
+          }
+          if (jsonObj && jsonObj.account && jsonObj.account.email && jsonObj.account.passwordHash) {
+            parsed = { v: 1, u: jsonObj.account, a: jsonObj.appointments || [] };
+          }
+        }
+
+        if (!parsed || !parsed.u || !parsed.u.email || !parsed.u.passwordHash) {
+          throw new Error("Respaldo incompleto: falta el correo o la bóveda cifrada SHA-256.");
+        }
+
+        const users = loadUsers();
+        const emailLower = parsed.u.email.trim().toLowerCase();
+        const existingIdx = users.findIndex((x) => x.email.toLowerCase() === emailLower);
+        const targetUserId = existingIdx !== -1 ? users[existingIdx].id : (parsed.u.id || `usr-${Date.now()}`);
+
+        const restoredUser = {
+          id: targetUserId,
+          name: String(parsed.u.name || "Cliente Nítido"),
+          photo: existingIdx !== -1 ? (users[existingIdx].photo || "") : "",
+          email: emailLower,
+          phone: String(parsed.u.phone || ""),
+          passwordHash: String(parsed.u.passwordHash),
+          securityVault: parsed.u.securityVault || {
+            vaultId: generateVaultId(),
+            pinHash: "",
+            securityQuestion: "¿Ciudad favorita para sneakers?",
+            securityAnswerHash: "",
+            pinRotatedAt: nowFullStamp(),
+            lastDevice: getDeviceFingerprint(),
+            failedAttempts: 0,
+            lockedUntil: null,
+            auditLogs: []
+          },
+          chatHistory: existingIdx !== -1 ? users[existingIdx].chatHistory : [{
+            sender: "bot",
+            text: `¡Cuenta sincronizada en este dispositivo, ${parsed.u.name}! Soy Vanessa Shoes.`,
+            time: nowTimeStr()
+          }]
+        };
+
+        restoredUser.securityVault.lastDevice = getDeviceFingerprint();
+        restoredUser.securityVault.auditLogs = Array.isArray(restoredUser.securityVault.auditLogs) ? restoredUser.securityVault.auditLogs : [];
+        restoredUser.securityVault.auditLogs.unshift({
+          time: nowFullStamp(),
+          event: `Bóveda SHA-256 sincronizada en nuevo dispositivo (${getDeviceFingerprint()}).`
+        });
+
+        if (existingIdx !== -1) users[existingIdx] = restoredUser;
+        else users.push(restoredUser);
+        saveUsers(users);
+
+        let importedAppts = 0;
+        if (Array.isArray(parsed.a)) {
+          const currentAppts = loadAppointments();
+          for (const item of parsed.a) {
+            if (item && item.date && item.time && item.service && !currentAppts.some((x) => x.id === item.id)) {
+              const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(item.shoeCount) || 1));
+              currentAppts.push({
+                id: String(item.id || `apt-sync-${Date.now()}-${importedAppts}`),
+                userId: targetUserId,
+                userName: restoredUser.name,
+                date: String(item.date),
+                time: String(item.time),
+                service: String(item.service),
+                shoeCount: count,
+                estimatedTotal: Number(item.estimatedTotal) || count * getServiceUnitPrice(item.service),
+                sneaker: String(item.sneaker || "Sneakers"),
+                material: String(item.material || "Cuero / Sintético"),
+                address: String(item.address || ""),
+                location: item.location && sanitizeHttpUrl(item.location.mapsUrl) ? item.location : null,
+                notes: String(item.notes || "Sincronizada"),
+                status: String(item.status || "Confirmada")
+              });
+              importedAppts++;
+            }
+          }
+          saveAppointments(currentAppts);
+        }
+
+        return { user: restoredUser, importedAppts };
+      }
+
       // Validación estricta para garantizar que nunca sobrescriba cuentas existentes
       async function seedInitialDataIfNeeded() {
         if (!localStorage.getItem(STORAGE_KEYS.APPTS)) {
@@ -1247,7 +1346,6 @@
 
         const existingUsers = loadUsers();
         if (existingUsers.length > 0) {
-          console.log("Ya existen usuarios registrados en el navegador. Saltando siembra inicial.");
           return;
         }
 
@@ -1273,7 +1371,7 @@
             lastDevice: getDeviceFingerprint(),
             failedAttempts: 0,
             lockedUntil: null,
-            auditLogs: [{ time: nowFullStamp(), event: "Resguardo SHA-256 inicializado para cuenta Demo VIP." }]
+            auditLogs: [{ time: nowFullStamp(), event: "Resguardo SHA-256 inicializado." }]
           },
           chatHistory: [{
             sender: "bot",
@@ -1285,13 +1383,18 @@
         saveUsers([defaultDemoUser]);
       }
 
-      function loadAppointments() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APPTS) || "[]"); } catch { return []; } }
+      function loadAppointments() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.APPTS) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
       function saveAppointments(appts) { localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
       function getSessionUserId() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
       function setSessionUserId(id) { if (id) localStorage.setItem(STORAGE_KEYS.SESSION, id); else localStorage.removeItem(STORAGE_KEYS.SESSION); }
       function getCurrentUser() {
-        const guest = loadGuestSession();
-        if (guest && guest.isGuest) return guest;
         const id = getSessionUserId();
         return id ? loadUsers().find((u) => u.id === id) || null : null;
       }
@@ -1299,13 +1402,6 @@
       function updateCurrentUserProfile({ name, photo, phone, securityQuestion }, logMessage) {
         const current = getCurrentUser();
         if (!current) return null;
-        if (current.isGuest) {
-          if (name?.trim()) current.name = name.trim();
-          if (typeof photo === "string") current.photo = photo;
-          if (logMessage) current.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
-          saveGuestSession(current);
-          return current;
-        }
         const users = loadUsers(), idx = users.findIndex((u) => u.id === current.id);
         if (idx === -1) return null;
         const oldName = users[idx].name;
@@ -1324,12 +1420,6 @@
       }
 
       function appendUserSecurityLog(userId, message) {
-        const guest = getCurrentUser();
-        if (guest && guest.isGuest && guest.id === userId) {
-          guest.securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
-          saveGuestSession(guest);
-          return;
-        }
         const users = loadUsers(), idx = users.findIndex((u) => u.id === userId);
         if (idx === -1) return;
         users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
@@ -1357,8 +1447,8 @@
         tabRegister: document.getElementById("tabRegister"),
         loginForm: document.getElementById("loginForm"),
         registerForm: document.getElementById("registerForm"),
+        syncImportVaultBtn: document.getElementById("syncImportVaultBtn"),
         forgotAccessBtn: document.getElementById("forgotAccessBtn"),
-        authCountBadge: document.getElementById("authCountBadge"),
         authAlert: document.getElementById("authAlert"),
         topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
         hamburgerMenuBtn: document.getElementById("hamburgerMenuBtn"),
@@ -1553,6 +1643,65 @@
       els.tabLogin.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabLogin.classList.add("active"); els.tabRegister.classList.remove("active"); els.loginForm.classList.remove("hidden"); els.registerForm.classList.add("hidden"); });
       els.tabRegister.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabRegister.classList.add("active"); els.tabLogin.classList.remove("active"); els.registerForm.classList.remove("hidden"); els.loginForm.classList.add("hidden"); });
 
+      /* SINCRONIZACIÓN DE BÓVEDA DESDE OTRO DISPOSITIVO (TELÉFONO <-> PC) */
+      els.syncImportVaultBtn.addEventListener("click", () => {
+        els.authAlert.classList.add("hidden");
+        els.modalTitle.textContent = "🛡️ Sincronizar Cuenta desde otro Dispositivo";
+        els.modalBody.innerHTML = `
+          <div class="vault-box">
+            Si creaste tu cuenta en el teléfono y abres por primera vez en esta computadora, pega aquí tu <strong>Llave Maestra de Bóveda</strong> (la obtienes en <em>Ajustes → Resguardo → Copiar Llave de Bóveda</em> en tu teléfono) o carga tu archivo <strong>.json</strong>.
+          </div>
+          <div class="form-group">
+            <label for="vaultKeyPasteInput">Pegar Llave Maestra de Bóveda (NSV1...)</label>
+            <textarea id="vaultKeyPasteInput" class="textarea" rows="3" placeholder="Pega aquí el código NSV1...."></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button id="applyVaultKeyBtn" type="button" class="btn-primary" style="flex:1;">Activar Cuenta en este Dispositivo</button>
+            <label class="btn-secondary" style="cursor:pointer; display:inline-flex; align-items:center;">📤 Subir .JSON<input id="authImportJsonInput" type="file" accept="application/json,.json" class="hidden" /></label>
+          </div>
+          <div id="syncVaultAlert" class="alert-box hidden"></div>
+        `;
+        els.modalBackdrop.classList.remove("hidden");
+
+        const syncAlert = document.getElementById("syncVaultAlert");
+        const showSyncMsg = (msg, isErr = true) => {
+          syncAlert.textContent = msg;
+          syncAlert.className = `alert-box ${isErr ? "alert-error" : "alert-ok"}`;
+          syncAlert.classList.remove("hidden");
+        };
+
+        document.getElementById("applyVaultKeyBtn").addEventListener("click", () => {
+          try {
+            const raw = document.getElementById("vaultKeyPasteInput").value;
+            const res = importPortableVaultData(raw);
+            document.getElementById("loginEmail").value = res.user.email;
+            closeModal();
+            showAuthAlert(`✅ Cuenta de ${res.user.name} (${res.user.email}) sincronizada con éxito. Ingresa tu contraseña para entrar.`, false);
+          } catch (err) {
+            showSyncMsg(err.message || "No se pudo validar la llave.");
+          }
+        });
+
+        document.getElementById("authImportJsonInput").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const res = importPortableVaultData(reader.result);
+              document.getElementById("loginEmail").value = res.user.email;
+              closeModal();
+              showAuthAlert(`✅ Cuenta de ${res.user.name} (${res.user.email}) restaurada desde respaldo JSON. Ingresa tu contraseña.`, false);
+            } catch (err) {
+              showSyncMsg(err.message || "Archivo JSON inválido.");
+            } finally {
+              e.target.value = "";
+            }
+          };
+          reader.readAsText(file);
+        });
+      });
+
       /* RECUPERACIÓN DE CONTRASEÑA MEDIANTE PREGUNTA SECRETA */
       els.forgotAccessBtn.addEventListener("click", () => {
         els.authAlert.classList.add("hidden");
@@ -1597,7 +1746,7 @@
           foundUserIndex = users.findIndex((u) => u.email.toLowerCase() === mail);
           if (foundUserIndex === -1) {
             document.getElementById("recStep2").classList.add("hidden");
-            return showRecMsg("No encontramos ninguna cuenta con ese correo.");
+            return showRecMsg("No encontramos ninguna cuenta en este navegador. Si la creaste en otro dispositivo, usa 'Traer mi cuenta desde otro dispositivo'.");
           }
           recAlert.classList.add("hidden");
           document.getElementById("recQuestionText").textContent = users[foundUserIndex].securityVault?.securityQuestion || "¿Ciudad favorita para sneakers?";
@@ -1631,7 +1780,9 @@
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
         const users = loadUsers(), idx = users.findIndex((u) => u.email.toLowerCase() === email);
-        if (idx === -1) return showAuthAlert("No existe ninguna cuenta registrada con ese correo.");
+        if (idx === -1) {
+          return showAuthAlert("No existe ninguna cuenta con ese correo en este dispositivo. Si la creaste en tu teléfono, presiona 'Traer mi cuenta desde otro dispositivo'.");
+        }
         const user = users[idx], vault = user.securityVault;
         if (vault.lockedUntil && Date.now() < vault.lockedUntil) return showAuthAlert(`Acceso bloqueado temporalmente. Espera ${Math.ceil((vault.lockedUntil - Date.now()) / 1000)}s.`);
         const passOk = await verifySecretHash(password, user.passwordHash);
@@ -1641,7 +1792,7 @@
           saveUsers(users);
           return showAuthAlert("Correo o contraseña incorrecta.");
         }
-        saveGuestSession(null); vault.failedAttempts = 0; vault.lockedUntil = null;
+        vault.failedAttempts = 0; vault.lockedUntil = null;
         vault.lastDevice = getDeviceFingerprint();
         vault.auditLogs.unshift({ time: nowFullStamp(), event: `Inicio de sesión validado (SHA-256) en ${vault.lastDevice}.` });
         saveUsers(users); setSessionUserId(user.id); renderApp();
@@ -1673,17 +1824,16 @@
         ]);
         const newUser = {
           id: `usr-${Date.now()}`, name, photo: photoDataUrl, email, phone, passwordHash,
-          securityVault: { vaultId: generateVaultId(false), pinHash, securityQuestion: question, securityAnswerHash, pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null, auditLogs: [{ time: nowFullStamp(), event: `Cuenta creada con cifrado SHA-256 (${getDeviceFingerprint()}).` }] },
+          securityVault: { vaultId: generateVaultId(), pinHash, securityQuestion: question, securityAnswerHash, pinRotatedAt: nowFullStamp(), lastDevice: getDeviceFingerprint(), failedAttempts: 0, lockedUntil: null, auditLogs: [{ time: nowFullStamp(), event: `Cuenta creada con cifrado SHA-256 (${getDeviceFingerprint()}).` }] },
           chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
         };
-        saveGuestSession(null); users.push(newUser); saveUsers(users); setSessionUserId(newUser.id); renderApp();
+        users.push(newUser); saveUsers(users); setSessionUserId(newUser.id); renderApp();
       });
 
       els.logoutBtn.addEventListener("click", () => {
         closeHamburgerMenu();
         const current = getCurrentUser();
-        if (current?.isGuest) saveGuestSession(null);
-        else if (current) appendUserSecurityLog(current.id, "Sesión cerrada manualmente.");
+        if (current) appendUserSecurityLog(current.id, "Sesión cerrada manualmente.");
         setSessionUserId(null); renderAuth();
       });
 
@@ -1989,14 +2139,22 @@
 
       function buildAiReportText() {
         const users = loadUsers(), appts = loadAppointments(), overview = getAvailabilityOverview(21);
-        return { usersCount: users.length, apptsCount: appts.length, busyDaysCount: overview.busyDays.length, text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Cuentas registradas: ${users.length}\n• Citas activas: ${appts.length}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544` };
+        return { usersCount: users.length, apptsCount: appts.length, busyDaysCount: overview.busyDays.length, text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Citas activas: ${appts.length}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544` };
       }
 
       function exportBackupJson(user) {
+        if (!user) return;
         const payload = {
           app: "NITIDOS SHOES — Sneaker Care & Spa",
           exportedAt: new Date().toISOString(),
-          profile: { id: user.id, name: user.name, email: user.email, phone: user.phone, isGuest: Boolean(user.isGuest) },
+          account: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            passwordHash: user.passwordHash,
+            securityVault: user.securityVault
+          },
           appointments: loadAppointments().filter((a) => a.userId === user.id)
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -2008,7 +2166,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        appendUserSecurityLog(user.id, "Respaldo JSON exportado manualmente.");
+        appendUserSecurityLog(user.id, "Respaldo JSON con bóveda SHA-256 exportado.");
       }
 
       function openSettingsAndProfileModal(initialTab = settingsActiveTab) {
@@ -2049,7 +2207,8 @@
               <div class="kv-row"><span class="kv-label">Dispositivo</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <button id="exportJsonBtn" type="button" class="btn-settings">📥 Exportar Respaldo JSON</button>
+              <button id="copyVaultKeyBtn" type="button" class="btn-settings">🔑 Copiar Llave de Bóveda (Para abrir en PC/otro móvil)</button>
+              <button id="exportJsonBtn" type="button" class="btn-secondary">📥 Exportar JSON</button>
               <label class="btn-secondary" style="cursor:pointer;">📤 Importar JSON<input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" /></label>
             </div>
             <div id="vaultBackupMsg" class="alert-box alert-ok hidden"></div>
@@ -2076,6 +2235,32 @@
         document.getElementById("stabProfile").addEventListener("click", () => setTab("profile"));
         document.getElementById("stabSecurity").addEventListener("click", () => setTab("security"));
         document.getElementById("stabReport").addEventListener("click", () => setTab("report"));
+
+        document.getElementById("copyVaultKeyBtn").addEventListener("click", async () => {
+          const msgEl = document.getElementById("vaultBackupMsg");
+          try {
+            const key = encodePortableVaultKey(user);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(key);
+            } else {
+              const tmp = document.createElement("textarea");
+              tmp.value = key;
+              document.body.appendChild(tmp);
+              tmp.select();
+              document.execCommand("copy");
+              tmp.remove();
+            }
+            appendUserSecurityLog(user.id, "Llave Maestra de Bóveda copiada para sincronización multi-dispositivo.");
+            msgEl.textContent = "✅ Llave Maestra copiada. En tu computadora, entra al inicio y presiona 'Traer mi cuenta desde otro dispositivo' para pegarla.";
+            msgEl.className = "alert-box alert-ok";
+            msgEl.classList.remove("hidden");
+          } catch {
+            msgEl.textContent = "No se pudo copiar automáticamente. Usa el botón Exportar JSON.";
+            msgEl.className = "alert-box alert-error";
+            msgEl.classList.remove("hidden");
+          }
+        });
+
         document.getElementById("exportJsonBtn").addEventListener("click", () => {
           exportBackupJson(user);
           const msgEl = document.getElementById("vaultBackupMsg");
@@ -2090,36 +2275,10 @@
           reader.onload = () => {
             const msgEl = document.getElementById("vaultBackupMsg");
             try {
-              const parsed = JSON.parse(String(reader.result || "{}"));
-              if (!Array.isArray(parsed.appointments)) throw new Error("Archivo JSON inválido.");
-              const currentAppts = loadAppointments();
-              let importedCount = 0;
-              for (const item of parsed.appointments) {
-                if (item && item.date && item.time && item.service && !getHolidayInfoForDate(String(item.date)) && !currentAppts.some((x) => x.id === item.id)) {
-                  const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(item.shoeCount) || 1));
-                  currentAppts.push({
-                    id: String(item.id || `apt-imp-${Date.now()}-${importedCount}`),
-                    userId: user.id,
-                    userName: user.name,
-                    date: String(item.date),
-                    time: String(item.time),
-                    service: String(item.service),
-                    shoeCount: count,
-                    estimatedTotal: Number(item.estimatedTotal) || count * getServiceUnitPrice(item.service),
-                    sneaker: String(item.sneaker || "Sneakers"),
-                    material: String(item.material || "Cuero / Sintético"),
-                    address: String(item.address || ""),
-                    location: item.location && sanitizeHttpUrl(item.location.mapsUrl) ? item.location : null,
-                    notes: String(item.notes || "Restaurada desde respaldo"),
-                    status: String(item.status || "Confirmada")
-                  });
-                  importedCount++;
-                }
-              }
-              saveAppointments(currentAppts);
+              const res = importPortableVaultData(reader.result);
               renderAvailabilityAndSlots(false);
               renderAppointments();
-              msgEl.textContent = `Respaldo importado: ${importedCount} cita(s) restaurada(s).`;
+              msgEl.textContent = `Respaldo importado: ${res.importedAppts} cita(s) restaurada(s).`;
               msgEl.className = "alert-box alert-ok";
               msgEl.classList.remove("hidden");
             } catch (err) {
@@ -2208,7 +2367,6 @@
       function saveUserChat(messages) {
         const user = getCurrentUser(); if (!user) return;
         const trimmed = messages.slice(-60);
-        if (user.isGuest) { user.chatHistory = trimmed; saveGuestSession(user); return; }
         const users = loadUsers(), idx = users.findIndex((u) => u.id === user.id);
         if (idx !== -1) { users[idx].chatHistory = trimmed; saveUsers(users); }
       }
@@ -2307,7 +2465,6 @@
         els.agendaApptsFloat.classList.add("hidden");
         els.authView.classList.remove("hidden");
         els.motionBackgroundLayer.classList.remove("hidden");
-        els.authCountBadge.textContent = `${loadUsers().length} cuenta(s) con resguardo activo`;
       }
 
       function renderApp() {
