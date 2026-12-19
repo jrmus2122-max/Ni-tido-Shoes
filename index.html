@@ -110,24 +110,41 @@
     .nitido-wordmark { font-weight: 900; letter-spacing: -0.03em; color: #f4f5f8; font-size: 1.02rem; }
     .nitido-submark { font-weight: 700; color: var(--volt); letter-spacing: 0.02em; font-size: 0.68rem; margin-top: 2px; }
 
-    /* ==================== AUTH PORTAL ==================== */
+    /* ==================== AUTH PORTAL (UN SOLO BOTÓN + FORMULARIO) ==================== */
     .auth-shell {
       position: relative; z-index: 2; min-height: 100vh;
       display: flex; justify-content: center; align-items: center;
       padding: 28px; max-width: 1280px; margin: 0 auto;
     }
     .auth-card {
-      width: 100%; max-width: 520px; background: rgba(52, 60, 66, 0.88);
+      width: 100%; max-width: 480px; background: rgba(52, 60, 66, 0.88);
       backdrop-filter: blur(12px); border: 1px solid var(--border);
-      border-radius: 26px; padding: 28px; box-shadow: var(--shadow);
+      border-radius: 26px; padding: 32px 28px; box-shadow: var(--shadow);
     }
-    .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(25, 30, 35, 0.85); padding: 5px; border-radius: 14px;
-      border: 1px solid var(--border); margin-bottom: 22px;
+    .auth-hero-brand {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 10px; margin-bottom: 22px;
     }
-    .tab-btn { padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; color: var(--silver); }
-    .tab-btn.active { background: var(--royal); color: #ffffff; }
+    .auth-hero-badge {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: rgba(25, 30, 35, 0.9); border: 1px solid var(--border-strong);
+      display: grid; place-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .auth-hero-title {
+      font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; color: #ffffff;
+    }
+    .auth-hero-sub {
+      font-size: 0.86rem; color: var(--volt); font-weight: 700;
+    }
+    .auth-start-btn {
+      width: 100%; padding: 15px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--royal), #182cd6);
+      border: 1px solid var(--volt); color: #ffffff;
+      font-weight: 800; font-size: 1.02rem; letter-spacing: 0.01em;
+      box-shadow: 0 12px 28px rgba(36, 63, 247, 0.42);
+    }
+    .auth-start-btn:hover { filter: brightness(1.08); }
 
     .settings-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
@@ -159,11 +176,6 @@
       border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--silver);
     }
     .btn-secondary:hover:not(:disabled) { background: rgba(215, 216, 223, 0.2); border-color: var(--silver); }
-    .btn-link-subtle {
-      display: inline-block; margin-top: 10px; font-size: 0.8rem; font-weight: 700;
-      color: var(--volt); text-decoration: underline; opacity: 0.92;
-    }
-    .btn-link-subtle:hover { opacity: 1; }
     .btn-settings {
       padding: 8px 13px; border-radius: 11px; background: rgba(226, 255, 4, 0.14);
       border: 1px solid var(--volt); color: var(--volt); font-size: 0.82rem; font-weight: 800;
@@ -185,9 +197,6 @@
       margin-top: 10px; padding: 9px 14px; border-radius: 11px;
       background: #22c55e; color: #0f172a; font-weight: 800; font-size: 0.84rem;
       text-decoration: none; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
-    }
-    .auth-links-row {
-      margin-top: 12px; display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .alert-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; border: 1px solid transparent; }
     .alert-error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.42); color: #fecaca; }
@@ -219,11 +228,6 @@
       border: 1px solid rgba(215, 216, 223, 0.35); color: #ffffff;
       font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-    .cloud-badge {
-      padding: 5px 10px; border-radius: 999px; background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45); color: #bbf7d0;
-      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
     }
 
     /* MENÚ DE TRES BARRITAS */
@@ -544,7 +548,7 @@
 
     @media (max-width: 480px) {
       .topbar-inner { padding: 10px 12px; }
-      .clock-chip, .cloud-badge { display: none; }
+      .clock-chip { display: none; }
       .fab-solo-appts {
         left: 12px;
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -579,69 +583,53 @@
     <svg class="motion-isotipo" style="--x: 86%; --y: 56%; --size: 140px; --op: 0.14; --dur: 16s; --spin-dur: 32s; --delay: -3s; --rot-start: -19deg;" viewBox="0 0 120 120" fill="none"><path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/><path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="40" r="8.5" fill="#243FF7"/></svg>
   </div>
 
-  <!-- PORTAL DE INICIO DE SESIÓN / REGISTRO -->
+  <!-- PORTAL DE INICIO DE SESIÓN (UN SOLO BOTÓN + FORMULARIO DE DATOS PERSONALES) -->
   <section id="authView" class="auth-shell">
     <div class="auth-card">
-      <div class="tabs">
-        <button id="tabLogin" class="tab-btn active" type="button">Iniciar Sesión</button>
-        <button id="tabRegister" class="tab-btn" type="button">Crear Cuenta</button>
+      <div class="auth-hero-brand">
+        <div class="auth-hero-badge" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 120 120" fill="none">
+            <path d="M28 74L54 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round"/>
+            <path d="M54 34L50 86" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 86L86 34" stroke="#E2FF04" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="85" cy="40" r="8.5" fill="#243FF7"/>
+          </svg>
+        </div>
+        <div class="auth-hero-title">NITIDOS SHOES</div>
+        <div class="auth-hero-sub">Sneaker Care &amp; Spa • Caracas</div>
       </div>
 
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginEmail">Correo electrónico</label>
-          <input id="loginEmail" class="input" type="email" placeholder="cliente@nitidosshoes.com" required />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Contraseña</label>
-          <input id="loginPassword" class="input" type="password" placeholder="••••••••" required />
-        </div>
-        <button id="loginSubmitBtn" type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
-        <div class="auth-links-row">
-          <button id="forgotAccessBtn" type="button" class="btn-link-subtle">🔑 ¿Olvidaste tu contraseña?</button>
-        </div>
-      </form>
+      <!-- PASO 1: SOLO EL BOTÓN INICIAR SESIÓN -->
+      <div id="authStartStep">
+        <button id="showPersonalFormBtn" type="button" class="auth-start-btn">Iniciar Sesión</button>
+      </div>
 
-      <form id="registerForm" class="hidden">
+      <!-- PASO 2: FORMULARIO DE INFORMACIÓN PERSONAL -->
+      <form id="personalInfoForm" class="hidden">
         <div class="form-group">
-          <label for="regName">Nombre completo</label>
-          <input id="regName" class="input" type="text" placeholder="Ej. Alejandro Rivas" required />
+          <label for="userFullName">Nombre completo</label>
+          <input id="userFullName" class="input" type="text" placeholder="Ej. Alejandro Rivas" required />
         </div>
+
         <div class="form-group">
-          <label for="regPhoto">Foto de perfil (opcional)</label>
-          <input id="regPhoto" class="input" type="file" accept="image/*" />
+          <label for="userEmail">Correo electrónico</label>
+          <input id="userEmail" class="input" type="email" placeholder="tu@correo.com" required />
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="regEmail">Correo electrónico</label>
-            <input id="regEmail" class="input" type="email" placeholder="tu@correo.com" required />
-          </div>
-          <div class="form-group">
-            <label for="regPhone">Teléfono / WhatsApp</label>
-            <input id="regPhone" class="input" type="tel" placeholder="+58 412-0000000" required />
-          </div>
+
+        <div class="form-group">
+          <label for="userPhone">Número de teléfono / WhatsApp</label>
+          <input id="userPhone" class="input" type="tel" placeholder="+58 412-0000000" required />
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="regPassword">Contraseña (mín. 6 caracteres)</label>
-            <input id="regPassword" class="input" type="password" minlength="6" placeholder="••••••••" required />
-          </div>
-          <div class="form-group">
-            <label for="regPin">Crear PIN de Resguardo (4–6 dígitos)</label>
-            <input id="regPin" class="input" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="Ej. 4829" required />
-          </div>
+
+        <div class="form-group">
+          <label for="userPhoto">Foto de perfil (opcional)</label>
+          <input id="userPhoto" class="input" type="file" accept="image/*" />
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="regQuestion">Pregunta secreta de resguardo</label>
-            <input id="regQuestion" class="input" type="text" placeholder="Ej. ¿Modelo de mis primeros sneakers?" required />
-          </div>
-          <div class="form-group">
-            <label for="regAnswer">Respuesta secreta</label>
-            <input id="regAnswer" class="input" type="text" placeholder="Tu respuesta clave" required />
-          </div>
+
+        <div style="display:flex; gap:10px; margin-top: 16px;">
+          <button id="backToStartBtn" type="button" class="btn-secondary">Volver</button>
+          <button type="submit" class="btn-primary">Entrar a NITIDOS SHOES</button>
         </div>
-        <button id="registerSubmitBtn" type="submit" class="btn-primary">Registrarme y Activar Resguardo</button>
       </form>
 
       <div id="authAlert" class="alert-box hidden"></div>
@@ -663,7 +651,6 @@
         </div>
 
         <div class="user-pill">
-          <span class="cloud-badge" title="Conectado a Firebase Cloud">☁️ Nube Activa</span>
           <span id="headerCaracasClock" class="clock-chip">🇻🇪 Caracas --:--:--</span>
           <button id="topbarUserPhotoBtn" type="button" class="user-photo-only" aria-label="Foto de perfil" title="Foto de perfil"></button>
           <div class="hamburger-wrap">
@@ -716,7 +703,7 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">📅 Calendario y Agenda (8:00 AM – 7:00 PM)</div>
-            <div class="panel-sub">Sincronizado en tiempo real • Días festivos bloqueados automáticamente</div>
+            <div class="panel-sub">Hora oficial Caracas • Días festivos bloqueados automáticamente</div>
           </div>
         </div>
 
@@ -740,8 +727,8 @@
           <div class="cal-legend">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--royal);"></span>Seleccionado</span>
             <span class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.8);"></span>Con citas</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: rgba(239,68,68,0.85);"></span>Lleno</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: rgba(168,85,247,0.85);"></span>Día festivo (Cerrado)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(239, 68, 68, 0.85);"></span>Lleno</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: rgba(168, 85, 247, 0.85);"></span>Día festivo (Cerrado)</span>
           </div>
         </div>
 
@@ -871,17 +858,17 @@
 
     <!-- BOTÓN Y MENSAJERÍA FLOTANTE 2: AGENDA DE CITAS -->
     <button id="toggleApptsFloatBtn" type="button" class="fab-solo-appts hidden" title="Abrir Agenda de Citas">
-      🧾 Mis Citas <span id="fabApptsBadge" class="fab-badge">0</span>
+      🧾 Citas <span id="fabApptsBadge" class="fab-badge">0</span>
     </button>
 
     <div id="agendaApptsFloat" class="float-box-appts hidden" role="dialog" aria-label="Agenda de Citas">
       <div class="floating-window-head">
         <div>
-          <div class="panel-title" style="font-size:0.92rem;">🧾 Mis Citas</div>
+          <div class="panel-title" style="font-size:0.92rem;">🧾 Agenda de Citas</div>
           <div class="panel-sub" style="font-size:0.72rem;">WhatsApp 0424-1995544</div>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button id="filterUpcomingBtn" type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.72rem;">Próximas</button>
+          <button id="filterMineBtn" type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.72rem;">Mis citas</button>
           <button id="filterAllBtn" type="button" class="btn-secondary" style="padding:5px 8px; font-size:0.72rem;">Todas</button>
           <button id="closeApptsFloatBtn" type="button" class="btn-secondary" style="padding:5px 9px;">✕</button>
         </div>
@@ -892,7 +879,7 @@
     </div>
   </section>
 
-  <!-- MODAL AJUSTES / REPROGRAMAR / RECUPERACIÓN -->
+  <!-- MODAL AJUSTES / REPROGRAMAR -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="panel-head">
@@ -903,48 +890,16 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc,
-      updateDoc,
-      collection,
-      query,
-      where,
-      onSnapshot,
-      runTransaction
-    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-
-    // ==================== CONFIGURACIÓN FIREBASE ====================
-    // REEMPLAZA ESTOS VALORES CON LOS DE TU PROYECTO EN FIREBASE CONSOLE
-    const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROYECTO",
-      storageBucket: "TU_PROYECTO.firebasestorage.app",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // ==================== CONSTANTES DE NEGOCIO ====================
+  <script>
     const CARACAS_TZ = "America/Caracas";
     const SHOP_WHATSAPP_NUMBER = "584241995544";
     const MAX_SHOE_PAIRS = 10;
+
+    const STORAGE_KEYS = {
+      USERS: "nitidos_shoes_users_v4",
+      SESSION: "nitidos_shoes_session_v4",
+      APPTS: "nitidos_shoes_appts_v4"
+    };
 
     const TIME_SLOTS = [
       "08:00", "09:00", "10:00", "11:00",
@@ -973,13 +928,6 @@
     };
 
     const holidayCacheByYear = new Map();
-
-    // Estado reactivo sincronizado con Firestore (separado por privacidad)
-    let currentUserProfile = null;
-    let myAppointmentsCache = [];
-    let bookedSlotsCache = [];
-    let unsubscribeMyAppts = null;
-    let unsubscribeBookedSlots = null;
 
     function pad2(n) { return String(n).padStart(2, "0"); }
 
@@ -1096,38 +1044,6 @@
       return new Date().toLocaleString("es-VE", { timeZone: CARACAS_TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
     }
 
-    function legacyHashSecret(str) {
-      let h1 = 0x811c9dc5, h2 = 0x01000193;
-      for (let i = 0; i < str.length; i++) {
-        const ch = str.charCodeAt(i);
-        h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
-        h2 ^= ch + i; h2 = Math.imul(h2, 0x85ebca6b);
-      }
-      return `${(h1 >>> 0).toString(16).padStart(8, "0")}-${(h2 >>> 0).toString(16).padStart(8, "0")}`;
-    }
-
-    async function hashSecretSHA256(str) {
-      const text = String(str ?? "");
-      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
-        const data = new TextEncoder().encode(text);
-        const digest = await window.crypto.subtle.digest("SHA-256", data);
-        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
-        return `sha256:${hex}`;
-      }
-      return `legacy:${legacyHashSecret(text)}`;
-    }
-
-    async function verifyHashedSecret(plainInput, storedHash) {
-      if (!storedHash) return false;
-      if (storedHash.startsWith("sha256:")) {
-        return (await hashSecretSHA256(plainInput)) === storedHash;
-      }
-      if (storedHash.startsWith("legacy:")) {
-        return `legacy:${legacyHashSecret(plainInput)}` === storedHash;
-      }
-      return legacyHashSecret(plainInput) === storedHash;
-    }
-
     function generateVaultId() {
       const rand = Math.floor(100000 + Math.random() * 900000);
       return `NS-VAULT-${rand}`;
@@ -1172,69 +1088,16 @@
       return n === 1 ? "1 par de zapatos" : `${n} pares de zapatos`;
     }
 
-    function getSlotsCoveredByBooking(startTime, span = 1) {
-      const idx = TIME_SLOTS.indexOf(startTime);
-      if (idx === -1) return [];
-      const result = [];
-      for (let k = 0; k < span && idx + k < TIME_SLOTS.length; k++) {
-        result.push(TIME_SLOTS[idx + k]);
-      }
-      return result;
-    }
-
     function readImageFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         if (!file) { resolve(""); return; }
         if (!file.type.startsWith("image/")) { reject(new Error("Selecciona un archivo de imagen válido.")); return; }
-        if (file.size > 4 * 1024 * 1024) { reject(new Error("La imagen no debe superar los 4 MB.")); return; }
+        if (file.size > 2.5 * 1024 * 1024) { reject(new Error("La imagen no debe superar los 2.5 MB.")); return; }
         const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 256;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.82));
-          };
-          img.onerror = () => reject(new Error("No se pudo procesar la imagen."));
-          img.src = String(reader.result || "");
-        };
+        reader.onload = () => resolve(String(reader.result || ""));
         reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
         reader.readAsDataURL(file);
       });
-    }
-
-    function mapFirebaseAuthError(err) {
-      const code = err?.code || "";
-      if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
-        return "Correo o contraseña incorrecta.";
-      }
-      if (code === "auth/email-already-in-use") {
-        return "Ese correo electrónico ya está registrado.";
-      }
-      if (code === "auth/weak-password") {
-        return "La contraseña debe tener al menos 6 caracteres.";
-      }
-      if (code === "auth/invalid-email") {
-        return "El formato del correo electrónico no es válido.";
-      }
-      if (code === "auth/too-many-requests") {
-        return "Demasiados intentos seguidos. Espera unos minutos e intenta de nuevo.";
-      }
-      if (code === "auth/unauthorized-domain") {
-        return "Dominio no autorizado en Firebase. Agrégalo en Authentication → Settings → Authorized domains.";
-      }
-      if (code === "auth/invalid-api-key") {
-        return "Falta configurar tu firebaseConfig real en el código HTML.";
-      }
-      if (code === "permission-denied") {
-        return "Permiso denegado por las reglas de Firestore. Publica las reglas de seguridad recomendadas.";
-      }
-      return err?.message || "Ocurrió un error al conectar con Firebase.";
     }
 
     function buildWhatsAppUrl(appt, user) {
@@ -1277,7 +1140,7 @@
       const waUrl = buildWhatsAppUrl(appt, user);
       const win = window.open(waUrl, "_blank", "noopener,noreferrer");
       if (user) {
-        appendUserSecurityLog(`Comprobante de cita (${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}) preparado para WhatsApp 0424-1995544.`);
+        appendUserSecurityLog(user.id, `Comprobante de cita (${formatPairsLabel(appt.shoeCount || 1)}, ${appt.sneaker}) enviado a WhatsApp 0424-1995544.`);
       }
       return { waUrl, opened: Boolean(win) };
     }
@@ -1293,130 +1156,103 @@
     function startCaracasClock() { updateCaracasClock(); if (clockIntervalId) clearInterval(clockIntervalId); clockIntervalId = setInterval(updateCaracasClock, 1000); }
     function stopCaracasClock() { if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; } }
 
-    // ==================== PERSISTENCIA EN FIRESTORE ====================
-    async function loadOrCreateUserProfile(firebaseUser) {
-      const userRef = doc(db, "users", firebaseUser.uid);
-      const snap = await getDoc(userRef);
-      const device = getDeviceFingerprint();
-
-      if (snap.exists()) {
-        const data = snap.data();
-        const vault = data.securityVault || {};
-        const logs = Array.isArray(vault.auditLogs) ? [...vault.auditLogs] : [];
-        logs.unshift({ time: nowFullStamp(), event: `Sesión iniciada en ${device}.` });
-        const updatedVault = { ...vault, lastDevice: device, auditLogs: logs.slice(0, 30) };
-
-        currentUserProfile = {
-          id: firebaseUser.uid,
-          name: data.name || firebaseUser.email.split("@")[0],
-          photo: data.photo || "",
-          email: firebaseUser.email || data.email || "",
-          phone: data.phone || "",
-          securityVault: updatedVault,
-          chatHistory: Array.isArray(data.chatHistory) && data.chatHistory.length
-            ? data.chatHistory
-            : [{ sender: "bot", text: `¡Hola ${data.name || ""}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
-        };
-
-        await updateDoc(userRef, { securityVault: updatedVault }).catch(() => {});
-        return currentUserProfile;
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
       }
+    }
 
-      const fallbackProfile = {
-        id: firebaseUser.uid,
-        name: firebaseUser.displayName || firebaseUser.email.split("@")[0],
-        photo: "",
-        email: firebaseUser.email || "",
-        phone: "",
-        securityVault: {
-          vaultId: generateVaultId(),
-          pinHash: "",
-          securityQuestion: "¿Ciudad favorita para sneakers?",
-          securityAnswerHash: "",
-          pinRotatedAt: nowFullStamp(),
-          lastDevice: device,
-          auditLogs: [{ time: nowFullStamp(), event: `Perfil sincronizado en Firebase Cloud (${device}).` }]
+    function loadUsers() {
+      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.USERS), []);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    function saveUsers(users) { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); }
+    function getSessionUserId() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
+    function setSessionUserId(id) { id ? localStorage.setItem(STORAGE_KEYS.SESSION, id) : localStorage.removeItem(STORAGE_KEYS.SESSION); }
+    function getCurrentUser() { return loadUsers().find((u) => u.id === getSessionUserId()) || null; }
+
+    function loadAppointments() {
+      const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.APPTS), []);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    function saveAppointments(appts) { localStorage.setItem(STORAGE_KEYS.APPTS, JSON.stringify(appts)); }
+
+    function appendUserSecurityLog(userId, message) {
+      const users = loadUsers(); const idx = users.findIndex((u) => u.id === userId); if (idx === -1) return;
+      if (!users[idx].securityVault) users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      if (!Array.isArray(users[idx].securityVault.auditLogs)) users[idx].securityVault.auditLogs = [];
+      users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: message });
+      users[idx].securityVault.auditLogs = users[idx].securityVault.auditLogs.slice(0, 30);
+      saveUsers(users);
+    }
+
+    function updateCurrentUserProfile({ name, photo, phone }, logMessage) {
+      const users = loadUsers(); const idx = users.findIndex((u) => u.id === getSessionUserId()); if (idx === -1) return null;
+      const oldName = users[idx].name;
+      if (name?.trim()) users[idx].name = name.trim();
+      if (phone?.trim()) users[idx].phone = phone.trim();
+      if (typeof photo === "string") users[idx].photo = photo;
+      if (!users[idx].securityVault) users[idx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+      if (!Array.isArray(users[idx].securityVault.auditLogs)) users[idx].securityVault.auditLogs = [];
+      if (logMessage) {
+        users[idx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: logMessage });
+        users[idx].securityVault.auditLogs = users[idx].securityVault.auditLogs.slice(0, 30);
+      }
+      saveUsers(users);
+      if (users[idx].name !== oldName) {
+        const appts = loadAppointments();
+        saveAppointments(appts.map((a) => (a.userId === users[idx].id ? { ...a, userName: users[idx].name } : a)));
+      }
+      return users[idx];
+    }
+
+    function exportBackupJson(user) {
+      if (!user) return;
+      const payload = {
+        app: "NITIDOS SHOES — Sneaker Care & Spa",
+        exportedAt: new Date().toISOString(),
+        account: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          securityVault: user.securityVault
         },
-        chatHistory: [{
-          sender: "bot",
-          text: "¡Bienvenido/a a NITIDOS SHOES! Soy Vanessa Shoes, tu asistente IA automática.",
-          time: nowTimeStr()
-        }]
+        appointments: loadAppointments().filter((a) => a.userId === user.id)
       };
-
-      await setDoc(userRef, fallbackProfile);
-      currentUserProfile = fallbackProfile;
-      return currentUserProfile;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nitidos-shoes-respaldo-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      appendUserSecurityLog(user.id, "Respaldo JSON descargado.");
     }
 
-    async function appendUserSecurityLog(message) {
-      if (!currentUserProfile) return;
-      const logs = Array.isArray(currentUserProfile.securityVault?.auditLogs)
-        ? [...currentUserProfile.securityVault.auditLogs]
-        : [];
-      logs.unshift({ time: nowFullStamp(), event: message });
-      currentUserProfile.securityVault = {
-        ...(currentUserProfile.securityVault || {}),
-        auditLogs: logs.slice(0, 30)
-      };
-      await updateDoc(doc(db, "users", currentUserProfile.id), {
-        securityVault: currentUserProfile.securityVault
-      }).catch(() => {});
+    function seedInitialDemoData() {
+      if (localStorage.getItem(STORAGE_KEYS.APPTS)) return;
+      const today = getTodayISO();
+      const firstWorkDay = getFirstAvailableWorkingDateISO();
+      const secondWorkDay = (() => {
+        let d = addDaysISO(firstWorkDay, 1);
+        while (getHolidayInfoForDate(d)) d = addDaysISO(d, 1);
+        return d;
+      })();
+      saveAppointments([
+        { id: "apt-101", userId: "demo-1", userName: "Carlos Méndez", date: firstWorkDay, time: "10:00", service: "Deep Spa & Ozone ($22)", shoeCount: 1, estimatedTotal: 22, sneaker: "Jordan 1 Retro High", material: "Cuero / Sintético", address: "Altamira, Caracas", notes: "Limpieza profunda de media suela", status: "Confirmada" },
+        { id: "apt-102", userId: "demo-2", userName: "Valeria Gómez", date: firstWorkDay, time: "15:00", service: "Suede & Nubuck Care ($26)", shoeCount: 2, estimatedTotal: 52, sneaker: "New Balance 550", material: "Gamuza / Nubuck", address: "Las Mercedes, Caracas", notes: "Impermeabilizante al finalizar", status: "Confirmada" },
+        { id: "apt-103", userId: "demo-3", userName: "Luis Herrera", date: secondWorkDay, time: "09:00", service: "Express Clean ($12)", shoeCount: 1, estimatedTotal: 12, sneaker: "Adidas Forum Low", material: "Cuero / Sintético", address: "Chacao, Caracas", notes: "Lavado de cordones blancos", status: "Confirmada" }
+      ]);
+      void today;
     }
 
-    async function updateCurrentUserProfile({ name, photo }, logMessage) {
-      if (!currentUserProfile) return null;
-      const oldName = currentUserProfile.name;
-      if (name?.trim()) currentUserProfile.name = name.trim();
-      if (typeof photo === "string") currentUserProfile.photo = photo;
-
-      const logs = Array.isArray(currentUserProfile.securityVault?.auditLogs)
-        ? [...currentUserProfile.securityVault.auditLogs]
-        : [];
-      if (logMessage) logs.unshift({ time: nowFullStamp(), event: logMessage });
-      currentUserProfile.securityVault.auditLogs = logs.slice(0, 30);
-
-      await updateDoc(doc(db, "users", currentUserProfile.id), {
-        name: currentUserProfile.name,
-        photo: currentUserProfile.photo,
-        securityVault: currentUserProfile.securityVault
-      });
-
-      if (currentUserProfile.name !== oldName) {
-        await Promise.all(
-          myAppointmentsCache.map((a) => updateDoc(doc(db, "appointments", a.id), { userName: currentUserProfile.name }).catch(() => {}))
-        );
-      }
-      return currentUserProfile;
-    }
-
-    function stopFirestoreListeners() {
-      if (unsubscribeMyAppts) { unsubscribeMyAppts(); unsubscribeMyAppts = null; }
-      if (unsubscribeBookedSlots) { unsubscribeBookedSlots(); unsubscribeBookedSlots = null; }
-    }
-
-    function subscribeToRealtimeData(uid) {
-      stopFirestoreListeners();
-
-      // 1. Escucha solo las citas del usuario actual (privacidad total)
-      const myApptsQuery = query(collection(db, "appointments"), where("userId", "==", uid));
-      unsubscribeMyAppts = onSnapshot(myApptsQuery, (snapshot) => {
-        myAppointmentsCache = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderAppointments();
-      }, (err) => {
-        console.error("Error sincronizando tus citas:", err);
-      });
-
-      // 2. Escucha los bloques horarios ocupados (anónimos: solo fecha y hora)
-      unsubscribeBookedSlots = onSnapshot(collection(db, "booked_slots"), (snapshot) => {
-        bookedSlotsCache = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderAvailabilityAndSlots(false);
-      }, (err) => {
-        console.error("Error sincronizando disponibilidad:", err);
-      });
-    }
-
-    let selectedSlot = null, selectedShoeCount = 1, apptFilterMode = "upcoming";
+    let selectedSlot = null, selectedShoeCount = 1, apptFilterMode = "mine";
     let capturedDeliveryLocation = null;
     const initParts = getTodayISO().split("-").map(Number);
     let calViewYear = initParts[0], calViewMonth = initParts[1] - 1;
@@ -1433,13 +1269,10 @@
       closeAiFloatBtn: document.getElementById("closeAiFloatBtn"),
       closeApptsFloatBtn: document.getElementById("closeApptsFloatBtn"),
       fabApptsBadge: document.getElementById("fabApptsBadge"),
-      tabLogin: document.getElementById("tabLogin"),
-      tabRegister: document.getElementById("tabRegister"),
-      loginForm: document.getElementById("loginForm"),
-      loginSubmitBtn: document.getElementById("loginSubmitBtn"),
-      registerForm: document.getElementById("registerForm"),
-      registerSubmitBtn: document.getElementById("registerSubmitBtn"),
-      forgotAccessBtn: document.getElementById("forgotAccessBtn"),
+      authStartStep: document.getElementById("authStartStep"),
+      showPersonalFormBtn: document.getElementById("showPersonalFormBtn"),
+      personalInfoForm: document.getElementById("personalInfoForm"),
+      backToStartBtn: document.getElementById("backToStartBtn"),
       authAlert: document.getElementById("authAlert"),
       topbarUserPhotoBtn: document.getElementById("topbarUserPhotoBtn"),
       hamburgerMenuBtn: document.getElementById("hamburgerMenuBtn"),
@@ -1475,7 +1308,7 @@
       busyDaysList: document.getElementById("busyDaysList"),
       freeDaysList: document.getElementById("freeDaysList"),
       appointmentsList: document.getElementById("appointmentsList"),
-      filterUpcomingBtn: document.getElementById("filterUpcomingBtn"),
+      filterMineBtn: document.getElementById("filterMineBtn"),
       filterAllBtn: document.getElementById("filterAllBtn"),
       chatBox: document.getElementById("chatBox"),
       chatForm: document.getElementById("chatForm"),
@@ -1486,6 +1319,74 @@
       modalBody: document.getElementById("modalBody"),
       closeModalBtn: document.getElementById("closeModalBtn")
     };
+
+    /* PANTALLA INICIAL: BOTÓN INICIAR SESIÓN -> FORMULARIO DE DATOS PERSONALES */
+    els.showPersonalFormBtn.addEventListener("click", () => {
+      els.authAlert.classList.add("hidden");
+      els.authStartStep.classList.add("hidden");
+      els.personalInfoForm.classList.remove("hidden");
+      document.getElementById("userFullName").focus();
+    });
+
+    els.backToStartBtn.addEventListener("click", () => {
+      els.authAlert.classList.add("hidden");
+      els.personalInfoForm.classList.add("hidden");
+      els.authStartStep.classList.remove("hidden");
+    });
+
+    els.personalInfoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.authAlert.classList.add("hidden");
+      const name = document.getElementById("userFullName").value.trim();
+      const email = document.getElementById("userEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("userPhone").value.trim();
+      const phoneDigits = phone.replace(/\D/g, "");
+
+      if (name.length < 2) return showAuthAlert("Por favor ingresa tu nombre completo.");
+      if (!email || !email.includes("@")) return showAuthAlert("Ingresa un correo electrónico válido.");
+      if (phoneDigits.length < 10) return showAuthAlert("Ingresa un número de teléfono / WhatsApp válido (mínimo 10 dígitos).");
+
+      let photoDataUrl = "";
+      try {
+        photoDataUrl = await readImageFileAsDataUrl(document.getElementById("userPhoto").files?.[0] || null);
+      } catch (err) {
+        return showAuthAlert(err.message);
+      }
+
+      const users = loadUsers();
+      const existingIdx = users.findIndex((u) => u.email === email);
+      const device = getDeviceFingerprint();
+
+      if (existingIdx !== -1) {
+        users[existingIdx].name = name;
+        users[existingIdx].phone = phone;
+        if (photoDataUrl) users[existingIdx].photo = photoDataUrl;
+        if (!users[existingIdx].securityVault) users[existingIdx].securityVault = { vaultId: generateVaultId(), auditLogs: [] };
+        users[existingIdx].securityVault.lastDevice = device;
+        users[existingIdx].securityVault.auditLogs.unshift({ time: nowFullStamp(), event: `Sesión iniciada (${device}).` });
+        saveUsers(users);
+        setSessionUserId(users[existingIdx].id);
+      } else {
+        const newUser = {
+          id: `usr-${Date.now()}`,
+          name,
+          photo: photoDataUrl,
+          email,
+          phone,
+          securityVault: {
+            vaultId: generateVaultId(),
+            lastDevice: device,
+            auditLogs: [{ time: nowFullStamp(), event: `Perfil iniciado en ${device}.` }]
+          },
+          chatHistory: [{ sender: "bot", text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`, time: nowTimeStr() }]
+        };
+        users.push(newUser);
+        saveUsers(users);
+        setSessionUserId(newUser.id);
+      }
+
+      renderApp();
+    });
 
     /* GEOLOCALIZACIÓN EXACTA PARA DELIVERY */
     function resetDeliveryLocationUI() {
@@ -1631,155 +1532,29 @@
       els.bookingAlert.classList.remove("hidden");
     }
 
-    els.tabLogin.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabLogin.classList.add("active"); els.tabRegister.classList.remove("active"); els.loginForm.classList.remove("hidden"); els.registerForm.classList.add("hidden"); });
-    els.tabRegister.addEventListener("click", () => { els.authAlert.classList.add("hidden"); els.tabRegister.classList.add("active"); els.tabLogin.classList.remove("active"); els.registerForm.classList.remove("hidden"); els.loginForm.classList.add("hidden"); });
-
-    /* RECUPERACIÓN DE CONTRASEÑA VÍA FIREBASE AUTH */
-    els.forgotAccessBtn.addEventListener("click", () => {
-      els.authAlert.classList.add("hidden");
-      const currentMail = document.getElementById("loginEmail").value.trim();
-      els.modalTitle.textContent = "🔑 Recuperar Contraseña";
-      els.modalBody.innerHTML = `
-        <div class="vault-box">
-          Ingresa tu correo registrado y Firebase te enviará un enlace oficial para restablecer tu contraseña en todos tus dispositivos.
-        </div>
-        <div class="form-group">
-          <label for="recEmail">Correo registrado</label>
-          <input id="recEmail" class="input" type="email" value="${escapeHTML(currentMail)}" placeholder="tu@correo.com" />
-        </div>
-        <button id="recSendBtn" type="button" class="btn-primary">Enviar correo de recuperación</button>
-        <div id="recAlert" class="alert-box hidden"></div>
-      `;
-      els.modalBackdrop.classList.remove("hidden");
-
-      const recAlert = document.getElementById("recAlert");
-      const showRecMsg = (msg, isErr = true) => {
-        recAlert.textContent = msg;
-        recAlert.className = `alert-box ${isErr ? "alert-error" : "alert-ok"}`;
-        recAlert.classList.remove("hidden");
-      };
-
-      document.getElementById("recSendBtn").addEventListener("click", async () => {
-        const mail = document.getElementById("recEmail").value.trim().toLowerCase();
-        if (!mail) return showRecMsg("Escribe tu correo electrónico.");
-        const btn = document.getElementById("recSendBtn");
-        btn.disabled = true;
-        btn.textContent = "Enviando enlace...";
-        try {
-          await sendPasswordResetEmail(auth, mail);
-          closeModal();
-          showAuthAlert(`✅ Te enviamos un correo a ${mail} para restablecer tu contraseña. Revisa tu bandeja de entrada o spam.`, false);
-        } catch (err) {
-          showRecMsg(mapFirebaseAuthError(err));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Enviar correo de recuperación";
-        }
-      });
-    });
-
-    /* INICIO DE SESIÓN CON FIREBASE AUTHENTICATION */
-    els.loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      els.authAlert.classList.add("hidden");
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-
-      els.loginSubmitBtn.disabled = true;
-      els.loginSubmitBtn.textContent = "Conectando...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        showAuthAlert(mapFirebaseAuthError(err));
-      } finally {
-        els.loginSubmitBtn.disabled = false;
-        els.loginSubmitBtn.textContent = "Entrar a NITIDOS SHOES";
-      }
-    });
-
-    /* REGISTRO CON FIREBASE AUTHENTICATION + FIRESTORE */
-    els.registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      els.authAlert.classList.add("hidden");
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const phone = document.getElementById("regPhone").value.trim();
-      const phoneDigits = phone.replace(/\D/g, "");
-      const password = document.getElementById("regPassword").value;
-      const pin = document.getElementById("regPin").value.replace(/\D/g, "").slice(0, 6);
-      document.getElementById("regPin").value = pin;
-      const question = document.getElementById("regQuestion").value.trim();
-      const answer = document.getElementById("regAnswer").value.trim().toLowerCase();
-
-      if (name.length < 2) return showAuthAlert("Ingresa tu nombre completo.");
-      if (phoneDigits.length < 10) return showAuthAlert("Ingresa un número de teléfono / WhatsApp válido (mínimo 10 dígitos).");
-      if (!/^\d{4,6}$/.test(pin)) return showAuthAlert("El PIN debe tener entre 4 y 6 dígitos numéricos.");
-
-      let photoDataUrl = "";
-      try {
-        photoDataUrl = await readImageFileAsDataUrl(document.getElementById("regPhoto").files?.[0] || null);
-      } catch (err) {
-        return showAuthAlert(err.message);
-      }
-
-      els.registerSubmitBtn.disabled = true;
-      els.registerSubmitBtn.textContent = "Creando cuenta en la nube...";
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        const [pinHash, securityAnswerHash] = await Promise.all([
-          hashSecretSHA256(pin),
-          hashSecretSHA256(answer)
-        ]);
-
-        const newProfile = {
-          id: cred.user.uid,
-          name,
-          photo: photoDataUrl,
-          email,
-          phone,
-          securityVault: {
-            vaultId: generateVaultId(),
-            pinHash,
-            securityQuestion: question,
-            securityAnswerHash,
-            pinRotatedAt: nowFullStamp(),
-            lastDevice: getDeviceFingerprint(),
-            auditLogs: [{ time: nowFullStamp(), event: `Cuenta creada en Firebase Cloud (${getDeviceFingerprint()}).` }]
-          },
-          chatHistory: [{
-            sender: "bot",
-            text: `¡Bienvenido/a a NITIDOS SHOES, ${name}! Soy Vanessa Shoes, tu asistente IA automática.`,
-            time: nowTimeStr()
-          }]
-        };
-
-        await setDoc(doc(db, "users", cred.user.uid), newProfile);
-        currentUserProfile = newProfile;
-      } catch (err) {
-        showAuthAlert(mapFirebaseAuthError(err));
-      } finally {
-        els.registerSubmitBtn.disabled = false;
-        els.registerSubmitBtn.textContent = "Registrarme y Activar Resguardo";
-      }
-    });
-
-    els.logoutBtn.addEventListener("click", async () => {
+    els.logoutBtn.addEventListener("click", () => {
       closeHamburgerMenu();
-      await appendUserSecurityLog("Sesión cerrada manualmente.");
-      await signOut(auth);
+      const u = getCurrentUser();
+      if (u) appendUserSecurityLog(u.id, "Sesión cerrada manualmente.");
+      setSessionUserId(null);
+      renderAuth();
     });
 
-    function getBlockedSlotsForDate(dateStr, ignoreApptId = null, requiredSlots = 1) {
+    function getBlockedSlotsForDate(dateStr, ignoreId = null, requiredSlots = 1) {
       if (getHolidayInfoForDate(dateStr)) {
         return [...TIME_SLOTS];
       }
 
-      const dayBlocks = bookedSlotsCache.filter((b) => b.date === dateStr && b.apptId !== ignoreApptId);
+      const dayAppts = loadAppointments().filter((a) => a.date === dateStr && a.status !== "Cancelada" && a.id !== ignoreId);
       const blocked = new Set();
 
-      for (const blk of dayBlocks) {
-        if (TIME_SLOTS.includes(blk.time)) {
-          blocked.add(blk.time);
+      for (const appt of dayAppts) {
+        const idx = TIME_SLOTS.indexOf(appt.time);
+        const span = getServiceMeta(appt.service).slots || 1;
+        if (idx !== -1) {
+          for (let k = 0; k < span && idx + k < TIME_SLOTS.length; k++) {
+            blocked.add(TIME_SLOTS[idx + k]);
+          }
         }
       }
 
@@ -1959,28 +1734,17 @@
 
     els.apptDate.addEventListener("change", () => { selectedSlot = null; renderAvailabilityAndSlots(true); });
 
-    // CREACIÓN ATÓMICA DE CITA CON TRANSACCIÓN EN FIRESTORE (EVITA DOBLE RESERVA)
-    async function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, address = "", location = null, notes }, currentUser) {
+    function createAppointment({ date, time, service, shoeCount = 1, sneaker, material, address = "", location = null, notes }, currentUser) {
       if (!date || !time || !sneaker.trim()) return { ok: false, error: "Selecciona una fecha laborable, un horario libre e indica el modelo del calzado." };
       if (date < getTodayISO()) return { ok: false, error: "No se pueden agendar citas en fechas pasadas." };
       const holiday = getHolidayInfoForDate(date);
       if (holiday) return { ok: false, error: `El ${formatReadableDate(date)} es día festivo (${holiday.name}) y no se trabaja.` };
-
       const requiredSlots = getServiceMeta(service).slots || 1;
-      if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) {
-        return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
-      }
+      if (getBlockedSlotsForDate(date, null, requiredSlots).includes(time)) return { ok: false, error: "Ese horario ya está ocupado o no tiene bloques consecutivos libres." };
 
-      const slotsToLock = getSlotsCoveredByBooking(time, requiredSlots);
-      if (slotsToLock.length < requiredSlots) {
-        return { ok: false, error: "No hay suficientes horas consecutivas antes del cierre (7:00 PM)." };
-      }
-
-      const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1));
-      const total = count * getServiceUnitPrice(service);
-      const apptId = `apt-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const count = Math.max(1, Math.min(MAX_SHOE_PAIRS, Number(shoeCount) || 1)), total = count * getServiceUnitPrice(service);
       const appt = {
-        id: apptId,
+        id: `apt-${Date.now()}`,
         userId: currentUser.id,
         userName: currentUser.name,
         date,
@@ -1995,84 +1759,36 @@
         notes: (notes || "Sin notas extra").trim(),
         status: "Confirmada"
       };
-
-      try {
-        await runTransaction(db, async (transaction) => {
-          const slotRefs = slotsToLock.map((s) => doc(db, "booked_slots", `${date}_${s}`));
-          const slotSnaps = await Promise.all(slotRefs.map((ref) => transaction.get(ref)));
-          for (const snap of slotSnaps) {
-            if (snap.exists()) {
-              throw new Error("SLOT_TAKEN");
-            }
-          }
-          slotRefs.forEach((ref, idx) => {
-            transaction.set(ref, {
-              date,
-              time: slotsToLock[idx],
-              apptId,
-              userId: currentUser.id
-            });
-          });
-          transaction.set(doc(db, "appointments", apptId), appt);
-        });
-      } catch (err) {
-        if (err?.message === "SLOT_TAKEN") {
-          return { ok: false, error: "Otro cliente acaba de tomar ese horario hace un instante. Elige otra hora libre." };
-        }
-        throw err;
-      }
-
-      await appendUserSecurityLog(`Cita agendada: ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
+      const appts = loadAppointments(); appts.push(appt); saveAppointments(appts);
+      appendUserSecurityLog(currentUser.id, `Cita agendada: ${formatPairsLabel(count)} — ${service} ($${total} est.)`);
       return { ok: true, appt };
     }
 
-    els.createApptBtn.addEventListener("click", async () => {
-      if (!currentUserProfile) return;
-      els.createApptBtn.disabled = true;
-      els.createApptBtn.textContent = "Guardando cita...";
-      try {
-        const res = await createAppointment({
-          date: els.apptDate.value,
-          time: selectedSlot,
-          service: els.apptService.value,
-          shoeCount: selectedShoeCount,
-          sneaker: els.apptSneaker.value,
-          material: els.apptMaterial.value,
-          address: els.apptAddress.value,
-          location: capturedDeliveryLocation,
-          notes: els.apptNotes.value
-        }, currentUserProfile);
-
-        if (!res.ok) return showBookingAlert(res.error, true);
-        const waInfo = openWhatsAppForAppointment(res.appt, currentUserProfile);
-        showBookingAlert(
-          `Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`,
-          false,
-          waInfo.waUrl,
-          !waInfo.opened
-        );
-        els.apptSneaker.value = ""; els.apptNotes.value = ""; els.apptAddress.value = "";
-        resetDeliveryLocationUI();
-        selectedSlot = null; selectedShoeCount = 1;
-        renderAvailabilityAndSlots(true);
-      } catch (err) {
-        showBookingAlert(mapFirebaseAuthError(err), true);
-      } finally {
-        els.createApptBtn.disabled = false;
-        els.createApptBtn.textContent = "Confirmar Cita y Enviar a WhatsApp";
-      }
+    els.createApptBtn.addEventListener("click", () => {
+      const user = getCurrentUser(); if (!user) return;
+      const res = createAppointment({
+        date: els.apptDate.value,
+        time: selectedSlot,
+        service: els.apptService.value,
+        shoeCount: selectedShoeCount,
+        sneaker: els.apptSneaker.value,
+        material: els.apptMaterial.value,
+        address: els.apptAddress.value,
+        location: capturedDeliveryLocation,
+        notes: els.apptNotes.value
+      }, user);
+      if (!res.ok) return showBookingAlert(res.error, true);
+      const waInfo = openWhatsAppForAppointment(res.appt, user);
+      showBookingAlert(`Cita confirmada (${formatPairsLabel(res.appt.shoeCount)}) para ${res.appt.sneaker} el ${formatReadableDate(res.appt.date)} a las ${formatTime12h(res.appt.time)}. Total est.: $${res.appt.estimatedTotal}.`, false, waInfo.waUrl, !waInfo.opened);
+      els.apptSneaker.value = ""; els.apptNotes.value = ""; els.apptAddress.value = "";
+      resetDeliveryLocationUI();
+      selectedSlot = null; selectedShoeCount = 1;
+      renderAvailabilityAndSlots(true); renderAppointments();
     });
 
-    async function cancelAppointment(appt) {
-      const span = getServiceMeta(appt.service).slots || 1;
-      const slotsToFree = getSlotsCoveredByBooking(appt.time, span);
-      await runTransaction(db, async (transaction) => {
-        slotsToFree.forEach((s) => {
-          transaction.delete(doc(db, "booked_slots", `${appt.date}_${s}`));
-        });
-        transaction.delete(doc(db, "appointments", appt.id));
-      });
-      await appendUserSecurityLog(`Cita cancelada (${appt.sneaker} • ${formatReadableDate(appt.date)}).`);
+    function cancelAppointment(apptId) {
+      saveAppointments(loadAppointments().filter((a) => a.id !== apptId));
+      renderAvailabilityAndSlots(false); renderAppointments();
     }
 
     function openRescheduleModal(appt) {
@@ -2101,7 +1817,7 @@
         timeSelect.innerHTML = renderTimeOptions(dateInput.value, timeSelect.value);
       });
       document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
-      document.getElementById("saveReschBtn").addEventListener("click", async () => {
+      document.getElementById("saveReschBtn").addEventListener("click", () => {
         const nextDate = dateInput.value;
         const nextTime = timeSelect.value;
         const holiday = getHolidayInfoForDate(nextDate);
@@ -2116,89 +1832,22 @@
           errBox.classList.remove("hidden");
           return;
         }
-        const saveBtn = document.getElementById("saveReschBtn");
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Guardando...";
-        try {
-          const oldSlots = getSlotsCoveredByBooking(appt.time, requiredSlots);
-          const newSlots = getSlotsCoveredByBooking(nextTime, requiredSlots);
-          const oldSlotKeys = new Set(oldSlots.map((s) => `${appt.date}_${s}`));
-          const newSlotKeys = new Set(newSlots.map((s) => `${nextDate}_${s}`));
-
-          await runTransaction(db, async (transaction) => {
-            const toCheck = [...newSlotKeys].filter((k) => !oldSlotKeys.has(k));
-            const snaps = await Promise.all(toCheck.map((k) => transaction.get(doc(db, "booked_slots", k))));
-            for (const snap of snaps) {
-              if (snap.exists()) throw new Error("SLOT_TAKEN");
-            }
-            oldSlotKeys.forEach((k) => {
-              if (!newSlotKeys.has(k)) transaction.delete(doc(db, "booked_slots", k));
-            });
-            newSlots.forEach((s) => {
-              const k = `${nextDate}_${s}`;
-              if (!oldSlotKeys.has(k)) {
-                transaction.set(doc(db, "booked_slots", k), {
-                  date: nextDate,
-                  time: s,
-                  apptId: appt.id,
-                  userId: currentUserProfile.id
-                });
-              }
-            });
-            transaction.update(doc(db, "appointments", appt.id), {
-              date: nextDate,
-              time: nextTime,
-              status: "Reprogramada"
-            });
-          });
-          await appendUserSecurityLog(`Cita reprogramada a ${formatReadableDate(nextDate)} ${formatTime12h(nextTime)}.`);
-          closeModal();
-        } catch (err) {
-          errBox.textContent = err?.message === "SLOT_TAKEN"
-            ? "Ese nuevo horario acaba de ser ocupado por otro cliente."
-            : "No se pudo reprogramar. Revisa tu conexión.";
-          errBox.classList.remove("hidden");
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Guardar cambio";
-        }
+        saveAppointments(loadAppointments().map((a) => (a.id === appt.id ? { ...a, date: nextDate, time: nextTime, status: "Reprogramada" } : a)));
+        closeModal(); renderAvailabilityAndSlots(false); renderAppointments();
       });
     }
 
     function buildAiReportText() {
-      const overview = getAvailabilityOverview(21);
+      const overview = getAvailabilityOverview(21), appts = loadAppointments();
       return {
-        text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Sincronización: Firebase Cloud (Privacidad Blindada)\n• Tus citas activas: ${myAppointmentsCache.length}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544`
+        apptsCount: appts.length,
+        busyDaysCount: overview.busyDays.length,
+        text: `🧠 REPORTE IA (${nowFullStamp()} Caracas)\n• Citas activas totales: ${appts.length}\n• Días festivos bloqueados (próximos 21 días): ${overview.holidayDays.length}\n• Días 100% llenos: ${overview.busyDays.length}\n• WhatsApp oficial: 0424-1995544`
       };
-    }
-
-    function exportBackupJson(user) {
-      if (!user) return;
-      const payload = {
-        app: "NITIDOS SHOES — Sneaker Care & Spa",
-        exportedAt: new Date().toISOString(),
-        account: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          phone: user.phone,
-          securityVault: user.securityVault
-        },
-        appointments: myAppointmentsCache
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `nitidos-shoes-respaldo-${getTodayISO()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      appendUserSecurityLog("Respaldo JSON descargado.");
     }
 
     function openSettingsAndProfileModal(initialTab = settingsActiveTab) {
-      const user = currentUserProfile; if (!user) return;
+      const user = getCurrentUser(); if (!user) return;
       settingsActiveTab = initialTab;
       const v = user.securityVault || {};
       let draftPhoto = user.photo || "";
@@ -2213,14 +1862,15 @@
           <div class="profile-avatar-row">
             <div id="modalAvatarPreview" class="profile-avatar-preview">${draftPhoto ? `<img src="${escapeHTML(draftPhoto)}" alt="" />` : `<span>📷</span>`}</div>
             <div style="flex:1;">
-              <div style="font-weight:700; color:var(--volt);">Foto y Nombre del Perfil</div>
+              <div style="font-weight:700; color:var(--volt);">Foto y Datos del Perfil</div>
               <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
                 <label class="btn-secondary" style="cursor:pointer;">Cambiar foto<input id="editPhotoInput" type="file" accept="image/*" class="hidden" /></label>
                 <button id="removePhotoBtn" type="button" class="btn-danger">Quitar foto</button>
               </div>
             </div>
           </div>
-          <div class="form-group"><label>Nombre guardado</label><input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" /></div>
+          <div class="form-group"><label>Nombre completo</label><input id="editProfileName" class="input" type="text" value="${escapeHTML(user.name)}" /></div>
+          <div class="form-group"><label>Teléfono / WhatsApp</label><input id="editProfilePhone" class="input" type="tel" value="${escapeHTML(user.phone || "")}" /></div>
           <div id="settingsProfileError" class="alert-box alert-error hidden"></div>
           <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
             <button id="closeSettingsBtn" type="button" class="btn-secondary">Cerrar</button>
@@ -2230,15 +1880,10 @@
         <div id="spanelSecurity" class="${settingsActiveTab === "security" ? "" : "hidden"}">
           <div class="vault-box">
             <div class="kv-row"><span class="kv-label">ID de Resguardo</span><span class="kv-val">${escapeHTML(v.vaultId || "N/A")}</span></div>
-            <div class="kv-row"><span class="kv-label">Nube sincronizada</span><span class="kv-val" style="color:var(--volt);">Firebase Auth + Firestore</span></div>
-            <div class="kv-row"><span class="kv-label">Última rotación PIN</span><span class="kv-val">${escapeHTML(v.pinRotatedAt || "N/A")}</span></div>
+            <div class="kv-row"><span class="kv-label">Titular</span><span class="kv-val">${escapeHTML(user.name)}</span></div>
+            <div class="kv-row"><span class="kv-label">Correo</span><span class="kv-val">${escapeHTML(user.email)}</span></div>
+            <div class="kv-row"><span class="kv-label">Teléfono</span><span class="kv-val">${escapeHTML(user.phone || "N/A")}</span></div>
             <div class="kv-row"><span class="kv-label">Último dispositivo</span><span class="kv-val">${escapeHTML(v.lastDevice || "N/A")}</span></div>
-          </div>
-          <div class="vault-box">
-            <div style="font-weight:700; color:var(--volt); margin-bottom:8px;">🔐 Rotar PIN de Resguardo (SHA-256)</div>
-            <div class="form-group"><label>Pregunta secreta: <em>${escapeHTML(v.securityQuestion || "Sin pregunta")}</em></label><input id="rotatePinAnswer" class="input" type="text" placeholder="Tu respuesta secreta" /></div>
-            <div class="form-group"><label>Nuevo PIN (4–6 dígitos)</label><input id="rotateNewPin" class="input" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="Ej. 9152" /></div>
-            <button id="rotatePinBtn" type="button" class="btn-settings">Actualizar PIN en Bóveda</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
             <button id="exportJsonBtn" type="button" class="btn-secondary">📥 Exportar JSON</button>
@@ -2268,36 +1913,6 @@
       document.getElementById("stabSecurity").addEventListener("click", () => setTab("security"));
       document.getElementById("stabReport").addEventListener("click", () => setTab("report"));
 
-      document.getElementById("rotatePinBtn").addEventListener("click", async () => {
-        const msgEl = document.getElementById("vaultBackupMsg");
-        const ans = document.getElementById("rotatePinAnswer").value.trim().toLowerCase();
-        const nextPin = document.getElementById("rotateNewPin").value.replace(/\D/g, "").slice(0, 6);
-        if (!/^\d{4,6}$/.test(nextPin)) {
-          msgEl.textContent = "El nuevo PIN debe tener entre 4 y 6 dígitos numéricos.";
-          msgEl.className = "alert-box alert-error";
-          msgEl.classList.remove("hidden");
-          return;
-        }
-        if (v.securityAnswerHash) {
-          const validAns = await verifyHashedSecret(ans, v.securityAnswerHash);
-          if (!validAns) {
-            msgEl.textContent = "La respuesta secreta no coincide.";
-            msgEl.className = "alert-box alert-error";
-            msgEl.classList.remove("hidden");
-            return;
-          }
-        }
-        const nextPinHash = await hashSecretSHA256(nextPin);
-        currentUserProfile.securityVault.pinHash = nextPinHash;
-        currentUserProfile.securityVault.pinRotatedAt = nowFullStamp();
-        await appendUserSecurityLog("PIN de resguardo rotado con éxito (SHA-256).");
-        msgEl.textContent = "✅ PIN actualizado y sincronizado en Firebase.";
-        msgEl.className = "alert-box alert-ok";
-        msgEl.classList.remove("hidden");
-        document.getElementById("rotatePinAnswer").value = "";
-        document.getElementById("rotateNewPin").value = "";
-      });
-
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         exportBackupJson(user);
         const msgEl = document.getElementById("vaultBackupMsg");
@@ -2322,20 +1937,13 @@
         document.getElementById("modalAvatarPreview").innerHTML = `<span>📷</span>`;
       });
       document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
-      document.getElementById("saveSettingsProfileBtn").addEventListener("click", async () => {
-        const saveBtn = document.getElementById("saveSettingsProfileBtn");
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Guardando...";
-        try {
-          await updateCurrentUserProfile({ name: document.getElementById("editProfileName").value.trim(), photo: draftPhoto }, "Perfil actualizado desde Ajustes.");
-          renderTopbarUserPhotoOnly(currentUserProfile);
-          closeModal();
-        } catch {
-          profileErr.textContent = "No se pudo guardar el perfil. Intenta con una foto más ligera.";
-          profileErr.classList.remove("hidden");
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Guardar";
-        }
+      document.getElementById("saveSettingsProfileBtn").addEventListener("click", () => {
+        const updated = updateCurrentUserProfile({
+          name: document.getElementById("editProfileName").value.trim(),
+          phone: document.getElementById("editProfilePhone").value.trim(),
+          photo: draftPhoto
+        }, "Perfil actualizado desde Ajustes.");
+        renderTopbarUserPhotoOnly(updated); renderAppointments(); closeModal();
       });
     }
 
@@ -2351,21 +1959,17 @@
     els.closeModalBtn.addEventListener("click", closeModal);
     els.modalBackdrop.addEventListener("click", (e) => { if (e.target === els.modalBackdrop) closeModal(); });
 
-    els.filterUpcomingBtn.addEventListener("click", () => { apptFilterMode = "upcoming"; renderAppointments(); });
+    els.filterMineBtn.addEventListener("click", () => { apptFilterMode = "mine"; renderAppointments(); });
     els.filterAllBtn.addEventListener("click", () => { apptFilterMode = "all"; renderAppointments(); });
 
     function renderAppointments() {
-      const todayISO = getTodayISO();
-      const appts = myAppointmentsCache
-        .filter((a) => apptFilterMode === "all" || a.date >= todayISO)
-        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      const u = getCurrentUser(), uid = u ? u.id : null;
+      const appts = loadAppointments().filter((a) => apptFilterMode === "all" || a.userId === uid).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
       els.fabApptsBadge.textContent = String(appts.length);
-      els.filterUpcomingBtn.style.borderColor = apptFilterMode === "upcoming" ? "var(--volt)" : "";
+      els.fabApptsBadge.title = apptFilterMode === "mine" ? `${appts.length} cita(s) en Mis citas` : `${appts.length} cita(s) en Todas`;
+      els.filterMineBtn.style.borderColor = apptFilterMode === "mine" ? "var(--volt)" : "";
       els.filterAllBtn.style.borderColor = apptFilterMode === "all" ? "var(--volt)" : "";
-      if (!appts.length) {
-        els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">No tienes citas registradas en esta vista.</div>`;
-        return;
-      }
+      if (!appts.length) { els.appointmentsList.innerHTML = `<div class="vault-box" style="text-align:center;">No hay citas registradas en esta vista.</div>`; return; }
       els.appointmentsList.innerHTML = appts.map((a) => {
         const cleanMapUrl = sanitizeHttpUrl(a.location?.mapsUrl);
         return `
@@ -2379,29 +1983,26 @@
             </div>
             <div class="appt-meta">Cliente: ${escapeHTML(a.userName)} • 🧵 ${escapeHTML(a.material)}</div>
             ${a.address || cleanMapUrl ? `<div class="appt-meta">📍 ${escapeHTML(a.address || "Ubicación GPS")} ${cleanMapUrl ? `• <a href="${escapeHTML(cleanMapUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--volt);font-weight:700;">Ver mapa</a>` : ""}</div>` : ""}
-            <div class="appt-actions">
+            ${a.userId === uid ? `<div class="appt-actions">
               <button type="button" class="btn-whatsapp" data-wa-id="${escapeHTML(a.id)}">💬 WhatsApp 0424-1995544</button>
               <button type="button" class="btn-secondary" data-resch-id="${escapeHTML(a.id)}">Reprogramar</button>
               <button type="button" class="btn-danger" data-cancel-id="${escapeHTML(a.id)}">Cancelar</button>
-            </div>
+            </div>` : ""}
           </div>
         `;
       }).join("");
-      els.appointmentsList.querySelectorAll("[data-wa-id]").forEach((b) => b.addEventListener("click", () => { const f = myAppointmentsCache.find((x) => x.id === b.getAttribute("data-wa-id")); if (f) openWhatsAppForAppointment(f, currentUserProfile); }));
-      els.appointmentsList.querySelectorAll("[data-resch-id]").forEach((b) => b.addEventListener("click", () => { const f = myAppointmentsCache.find((x) => x.id === b.getAttribute("data-resch-id")); if (f) openRescheduleModal(f); }));
-      els.appointmentsList.querySelectorAll("[data-cancel-id]").forEach((b) => b.addEventListener("click", () => { const f = myAppointmentsCache.find((x) => x.id === b.getAttribute("data-cancel-id")); if (f) cancelAppointment(f); }));
+      els.appointmentsList.querySelectorAll("[data-wa-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-wa-id")); if (f) openWhatsAppForAppointment(f, getCurrentUser()); }));
+      els.appointmentsList.querySelectorAll("[data-resch-id]").forEach((b) => b.addEventListener("click", () => { const f = loadAppointments().find((x) => x.id === b.getAttribute("data-resch-id")); if (f) openRescheduleModal(f); }));
+      els.appointmentsList.querySelectorAll("[data-cancel-id]").forEach((b) => b.addEventListener("click", () => cancelAppointment(b.getAttribute("data-cancel-id"))));
     }
 
-    async function saveUserChat(messages) {
-      if (!currentUserProfile) return;
-      const trimmed = messages.slice(-60);
-      currentUserProfile.chatHistory = trimmed;
-      await updateDoc(doc(db, "users", currentUserProfile.id), { chatHistory: trimmed }).catch(() => {});
+    function saveUserChat(uid, messages) {
+      const users = loadUsers(), i = users.findIndex((u) => u.id === uid);
+      if (i !== -1) { users[i].chatHistory = messages.slice(-60); saveUsers(users); }
     }
-
     function renderChat() {
-      const history = currentUserProfile?.chatHistory || [];
-      els.chatBox.innerHTML = history.map((m) => `<div class="msg ${m.sender === "user" ? "user" : "bot"}"><div>${formatChatMessageHTML(m.text)}</div><div class="msg-meta">${escapeHTML(m.time || "")}</div></div>`).join("");
+      const u = getCurrentUser(); if (!u) return;
+      els.chatBox.innerHTML = (u.chatHistory || []).map((m) => `<div class="msg ${m.sender === "user" ? "user" : "bot"}"><div>${formatChatMessageHTML(m.text)}</div><div class="msg-meta">${escapeHTML(m.time || "")}</div></div>`).join("");
       els.chatBox.scrollTop = els.chatBox.scrollHeight;
     }
 
@@ -2419,7 +2020,7 @@
       return null;
     }
 
-    async function generateAutomatedAiReply(rawPrompt, user) {
+    function generateAutomatedAiReply(rawPrompt, user) {
       const q = rawPrompt.toLowerCase(), today = getTodayISO(), overview = getAvailabilityOverview(21);
       if (/(agend|reserv|cita|apart|program)/.test(q)) {
         const targetDate = parseFlexibleDateToISO(rawPrompt, today) || getFirstAvailableWorkingDateISO();
@@ -2437,7 +2038,7 @@
           return `El ${formatReadableDate(targetDate)} no tiene libre ese horario. Disponibles: ${free.map(formatTime12h).join(", ") || "ninguno"}.`;
         }
         const sneakerName = els.apptSneaker.value.trim() || "Sneakers Seleccionados";
-        const created = await createAppointment({
+        const created = createAppointment({
           date: targetDate,
           time: chosenTime,
           service: svc.name,
@@ -2449,6 +2050,7 @@
           notes: els.apptNotes.value.trim() || "Agendado vía Vanessa Shoes IA"
         }, user);
         if (created.ok) {
+          renderAvailabilityAndSlots(false); renderAppointments();
           const wa = openWhatsAppForAppointment(created.appt, user);
           return `✅ Cita agendada (${formatPairsLabel(created.appt.shoeCount)}) el ${formatReadableDate(targetDate)} a las ${formatTime12h(chosenTime)}.\nWhatsApp: ${wa.waUrl}`;
         }
@@ -2469,45 +2071,35 @@
       return `Soy Vanessa Shoes 🤖. Pregúntame por precios, horarios, días festivos o cupos disponibles, o escríbeme "Agéndame un Deep Spa mañana a las 11:00".`;
     }
 
-    els.chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = els.chatInput.value.trim();
-      if (!text || !currentUserProfile) return;
-      const history = Array.isArray(currentUserProfile.chatHistory) ? [...currentUserProfile.chatHistory] : [];
-      history.push({ sender: "user", text, time: nowTimeStr() });
+    els.chatForm.addEventListener("submit", (e) => {
+      e.preventDefault(); const u = getCurrentUser(), text = els.chatInput.value.trim(); if (!u || !text) return;
+      const h = Array.isArray(u.chatHistory) ? [...u.chatHistory] : [];
+      h.push({ sender: "user", text, time: nowTimeStr() });
       els.chatInput.value = "";
-      currentUserProfile.chatHistory = history;
-      renderChat();
-
-      const botReply = await generateAutomatedAiReply(text, currentUserProfile);
-      history.push({ sender: "bot", text: botReply, time: nowTimeStr() });
-      await saveUserChat(history);
-      renderChat();
+      const botReply = generateAutomatedAiReply(text, u);
+      h.push({ sender: "bot", text: botReply, time: nowTimeStr() });
+      saveUserChat(u.id, h); renderChat();
     });
     document.querySelectorAll(".q-chip").forEach((chip) => chip.addEventListener("click", () => { els.chatInput.value = chip.getAttribute("data-q") || ""; els.chatForm.dispatchEvent(new Event("submit", { cancelable: true })); }));
-    els.clearChatBtn.addEventListener("click", async () => {
-      await saveUserChat([{ sender: "bot", text: "Chat reiniciado. Soy Vanessa Shoes, ¿en qué te ayudo?", time: nowTimeStr() }]);
-      renderChat();
-    });
+    els.clearChatBtn.addEventListener("click", () => { const u = getCurrentUser(); if (!u) return; saveUserChat(u.id, [{ sender: "bot", text: "Chat reiniciado. Soy Vanessa Shoes, ¿en qué te ayudo?", time: nowTimeStr() }]); renderChat(); });
 
     function renderAuth() {
       stopCaracasClock();
       closeHamburgerMenu();
-      stopFirestoreListeners();
-      currentUserProfile = null;
-      myAppointmentsCache = [];
-      bookedSlotsCache = [];
       els.appView.classList.add("hidden");
       els.toggleAiFloatBtn.classList.add("hidden");
       els.toggleApptsFloatBtn.classList.add("hidden");
       els.agendaVanessaAiColumn.classList.add("hidden");
       els.agendaApptsFloat.classList.add("hidden");
+      els.authAlert.classList.add("hidden");
+      els.personalInfoForm.classList.add("hidden");
+      els.authStartStep.classList.remove("hidden");
       els.authView.classList.remove("hidden");
       els.motionBackgroundLayer.classList.remove("hidden");
     }
 
     function renderApp() {
-      if (!currentUserProfile) return renderAuth();
+      const u = getCurrentUser(); if (!u) return renderAuth();
       closeHamburgerMenu();
       els.motionBackgroundLayer.classList.add("hidden");
       els.authView.classList.add("hidden");
@@ -2516,30 +2108,15 @@
       els.toggleApptsFloatBtn.classList.remove("hidden");
       els.agendaVanessaAiColumn.classList.add("hidden");
       els.agendaApptsFloat.classList.add("hidden");
-      renderTopbarUserPhotoOnly(currentUserProfile);
+      renderTopbarUserPhotoOnly(u);
       startCaracasClock();
       els.apptDate.value = getFirstAvailableWorkingDateISO();
       renderAvailabilityAndSlots(true);
       renderAppointments();
       renderChat();
-      subscribeToRealtimeData(currentUserProfile.id);
     }
 
-    // Observador de sesión automático de Firebase (funciona en PC y teléfono simultáneamente)
-    onAuthStateChanged(auth, async (firebaseUser) => {
-      if (!firebaseUser) {
-        renderAuth();
-        return;
-      }
-      try {
-        await loadOrCreateUserProfile(firebaseUser);
-        renderApp();
-      } catch (err) {
-        console.error("Error cargando perfil desde Firestore:", err);
-        showAuthAlert(mapFirebaseAuthError(err));
-        renderAuth();
-      }
-    });
+    seedInitialDemoData(); getCurrentUser() ? renderApp() : renderAuth();
   </script>
 </body>
 </html>
